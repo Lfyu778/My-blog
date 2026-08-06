@@ -13,9 +13,3 @@ title: 留言板
 :::
 
 <GiscusComment />
-
-<style>
-.vp-doc .custom-block {
-  border-radius: 6px;
-}
-</style>

@@ -31,6 +31,7 @@ title: 关于
   <span class="tech-tag">TypeScript</span>
   <span class="tech-tag">MySQL</span>
 </div>
+
 ## 博客本身
 
 用 VitePress 搭建，Vercel 托管，纯静态、零成本。
@@ -42,51 +43,3 @@ title: 关于
 - 邮箱: llhu13@163.com
 - GitHub: [lfyu778](https://github.com/lfyu778)
 - 想交流？去 [留言板](/guestbook) 留个言吧
-
-<style>
-.about-card {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  padding: 28px 32px;
-  border-radius: 6px;
-  border: 1px solid var(--vp-c-border);
-  border-left: 3px solid var(--vp-c-brand-2);
-  background: var(--vp-c-bg-soft);
-  margin: 24px 0 32px;
-}
-.about-avatar {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: var(--vp-c-bg) url('/avatar.jpg') center / cover no-repeat;
-  border: 2px solid var(--vp-c-border);
-  flex-shrink: 0;
-}
-.about-info h2 {
-  margin: 0 0 6px;
-  font-size: 1.2rem;
-  font-family: var(--vp-font-family-heading);
-  font-weight: 600;
-}
-.about-info p {
-  margin: 3px 0;
-  color: var(--vp-c-text-2);
-  font-size: 0.92rem;
-}
-.tech-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 16px 0;
-}
-.tech-tag {
-  padding: 4px 12px;
-  border-radius: 4px;
-  font-size: 0.82rem;
-  font-weight: 500;
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  border: 1px solid var(--vp-c-border);
-}
-</style>

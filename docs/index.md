@@ -1,5 +1,6 @@
 ---
-layout: home
+layout: HomeLayout
+pageClass: home-custom
 
 hero:
   name: "我的技术博客"
@@ -36,84 +37,33 @@ features:
     linkText: 去留言
 ---
 
-<style>
-/* 最近文章区域 */
-.recent-posts {
-  max-width: 1152px;
-  margin: 0 auto;
-  padding: 48px 24px 72px;
-}
-
-.recent-posts h2 {
-  font-family: var(--vp-font-family-heading);
-  font-size: 1.35rem;
-  font-weight: 600;
-  margin-bottom: 28px;
-  letter-spacing: -0.005em;
-  color: var(--vp-c-text-1);
-}
-
-.post-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 16px;
-}
-
-.post-card {
-  border: 1px solid var(--vp-c-border);
-  border-left: 3px solid transparent;
-  border-radius: 6px;
-  padding: 22px 24px;
-  transition: border-left-color 0.2s, background 0.2s;
-  text-decoration: none;
-  color: inherit;
-  display: block;
-  background: var(--vp-c-bg);
-}
-
-.post-card:hover {
-  border-left-color: var(--vp-c-brand-2);
-  background: var(--vp-c-bg-soft);
-}
-
-.post-card .tag {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 2px 10px;
-  border-radius: 3px;
-  margin-bottom: 12px;
-  color: var(--vp-c-brand-1);
-  background: var(--vp-c-brand-soft);
-}
-
-.post-card h3 {
-  font-family: var(--vp-font-family-heading);
-  font-size: 1rem;
-  font-weight: 600;
-  margin: 0 0 8px;
-  color: var(--vp-c-text-1);
-}
-
-.post-card p {
-  font-size: 0.88rem;
-  color: var(--vp-c-text-2);
-  line-height: 1.6;
-  margin: 0;
-}
-
-.post-card .date {
-  font-size: 0.78rem;
-  color: var(--vp-c-text-3);
-  margin-top: 14px;
-}
-</style>
-
 <div class="recent-posts">
   <h2>最近文章</h2>
   <div class="post-grid">
+    <a class="post-card" href="/posts/agent/agent-concept-model">
+      <span class="tag">Agent</span>
+      <h3>AI Agent 概念模型：从大模型到完整系统</h3>
+      <p>把 Agent 拆成感知、决策、记忆、工具、行动五层，理解状态如何流转。</p>
+      <div class="date">2026-08-06</div>
+    </a>
+    <a class="post-card" href="/posts/agent/agent-dev-prep">
+      <span class="tag">Agent</span>
+      <h3>如何开发一个 Agent：前置准备清单</h3>
+      <p>从知识、环境、需求到最小闭环，整理 Agent 开发前必须补齐的东西。</p>
+      <div class="date">2026-08-06</div>
+    </a>
+    <a class="post-card" href="/posts/projects/education-agent">
+      <span class="tag">项目</span>
+      <h3>教育类 Agent：我的下一个项目规划</h3>
+      <p>我计划开发一个教育类 Agent，先写清目标、核心能力和技术选型。</p>
+      <div class="date">2026-08-06</div>
+    </a>
+    <a class="post-card" href="/posts/cs/dns">
+      <span class="tag">CS</span>
+      <h3>DNS 概念与应用：从域名解析到 CDN</h3>
+      <p>从域名层级、解析过程到缓存、CDN 与面试追问，系统理解 DNS。</p>
+      <div class="date">2026-08-06</div>
+    </a>
     <a class="post-card" href="/posts/agent/what-is-agent">
       <span class="tag">Agent</span>
       <h3>什么是 AI Agent？从概念到实践</h3>

@@ -8,6 +8,10 @@ export default defineConfig({
 
   // 主题配置
   themeConfig: {
+    // 站点标识
+    logo: '/favicon.svg',
+    siteTitle: '我的技术博客',
+
     // 导航栏
     nav: [
       { text: '首页', link: '/' },
@@ -31,6 +35,8 @@ export default defineConfig({
           items: [
             { text: '什么是 AI Agent？从概念到实践', link: '/posts/agent/what-is-agent' },
             { text: '提示词工程：让 AI 听懂你的话', link: '/posts/agent/prompt-engineering' },
+            { text: 'AI Agent 概念模型：从大模型到完整系统', link: '/posts/agent/agent-concept-model' },
+            { text: '如何开发一个 Agent：前置准备清单', link: '/posts/agent/agent-dev-prep' },
           ]
         }
       ],
@@ -40,6 +46,7 @@ export default defineConfig({
           items: [
             { text: 'TCP 三次握手与四次挥手', link: '/posts/cs/tcp-handshake' },
             { text: '进程与线程：到底有什么区别', link: '/posts/cs/process-vs-thread' },
+            { text: 'DNS 概念与应用：从域名解析到 CDN', link: '/posts/cs/dns' },
           ]
         }
       ],
@@ -48,6 +55,7 @@ export default defineConfig({
           text: '🔧 项目实战',
           items: [
             { text: 'VitePress 个人博客从零搭建', link: '/posts/projects/vitepress-blog' },
+            { text: '教育类 Agent：我的下一个项目规划', link: '/posts/projects/education-agent' },
           ]
         }
       ]
@@ -102,7 +110,7 @@ export default defineConfig({
     ],
     [
       'link',
-      { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap' }
+      { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap' }
     ]
   ]
 })
