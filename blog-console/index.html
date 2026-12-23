@@ -45,6 +45,18 @@
       --accent-projects-bg: rgba(217, 119, 6, 0.09);
       --accent-projects-border: rgba(217, 119, 6, 0.24);
 
+      --accent-rag: #7C3AED;
+      --accent-rag-bg: rgba(124, 58, 237, 0.08);
+      --accent-rag-border: rgba(124, 58, 237, 0.24);
+
+      --accent-infra: #0891B2;
+      --accent-infra-bg: rgba(8, 145, 178, 0.08);
+      --accent-infra-border: rgba(8, 145, 178, 0.24);
+
+      --accent-thinking: #E11D48;
+      --accent-thinking-bg: rgba(225, 29, 72, 0.08);
+      --accent-thinking-border: rgba(225, 29, 72, 0.24);
+
       --status-success: #059669;
       --status-success-bg: #ECFDF5;
       --status-warn: #D97706;
@@ -102,6 +114,18 @@
       --accent-projects: #FBBF24;
       --accent-projects-bg: rgba(251, 191, 36, 0.12);
       --accent-projects-border: rgba(251, 191, 36, 0.28);
+
+      --accent-rag: #A78BFA;
+      --accent-rag-bg: rgba(167, 139, 250, 0.13);
+      --accent-rag-border: rgba(167, 139, 250, 0.30);
+
+      --accent-infra: #22D3EE;
+      --accent-infra-bg: rgba(34, 211, 238, 0.12);
+      --accent-infra-border: rgba(34, 211, 238, 0.28);
+
+      --accent-thinking: #FB7185;
+      --accent-thinking-bg: rgba(251, 113, 133, 0.13);
+      --accent-thinking-border: rgba(251, 113, 133, 0.30);
 
       --status-success: #34D399;
       --status-success-bg: rgba(16, 185, 129, 0.14);
@@ -1232,6 +1256,24 @@
       border-color: var(--accent-projects-border);
     }
 
+    .cat-badge.rag {
+      background: var(--accent-rag-bg);
+      color: var(--accent-rag);
+      border-color: var(--accent-rag-border);
+    }
+
+    .cat-badge.infra {
+      background: var(--accent-infra-bg);
+      color: var(--accent-infra);
+      border-color: var(--accent-infra-border);
+    }
+
+    .cat-badge.thinking {
+      background: var(--accent-thinking-bg);
+      color: var(--accent-thinking);
+      border-color: var(--accent-thinking-border);
+    }
+
     .inline-tags {
       display: flex;
       align-items: center;
@@ -1313,31 +1355,274 @@
     }
 
     /* =========================================================
-       Articles Library View
+       Articles Library View — Editorial Magazine Redesign
        ========================================================= */
+    .library-masthead {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .library-display-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+      color: var(--text-primary);
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .library-volume-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      padding: 2px 9px;
+      border-radius: 99px;
+      letter-spacing: 0;
+    }
+
+    .library-ribbon {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ribbon-pill {
+      height: 31px;
+      padding: 0 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .ribbon-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background: var(--bg-hover);
+    }
+
+    .ribbon-pill.active {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .ribbon-pill.active .ribbon-count {
+      background: rgba(255, 255, 255, 0.16);
+      color: inherit;
+    }
+
+    [data-theme="dark"] .ribbon-pill.active .ribbon-count {
+      background: rgba(9, 9, 11, 0.16);
+    }
+
+    .ribbon-count {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
     .library-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
     }
 
     .library-grid.list-mode {
       grid-template-columns: 1fr;
+      gap: 12px;
     }
 
-    .post-card {
-      padding: 18px;
+    /* Full-width Hero Lead Card */
+    .post-hero-card {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.85fr);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      transition: border-color 160ms ease;
+    }
+
+    .post-hero-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--card-accent, var(--accent-agent));
+    }
+
+    .post-hero-card:hover {
+      border-color: var(--card-accent, var(--border-strong));
+    }
+
+    .hero-main {
+      padding: 26px 28px 24px 30px;
       display: flex;
       flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-featured-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+    }
+
+    .hero-title {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.032em;
+      line-height: 1.24;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    .hero-excerpt {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.72;
+      overflow: hidden;
+    }
+
+    .hero-dropcap {
+      float: left;
+      font-family: Georgia, "Noto Serif SC", "Songti SC", "STSong", serif;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 0.9;
+      padding: 8px 12px;
+      margin: 3px 14px 4px 0;
+      border-radius: 10px;
+      background: var(--card-accent-bg);
+      color: var(--card-accent);
+      border: 1px solid var(--card-accent-border);
+      box-shadow: inset 0 -2.5px 0 var(--card-accent);
+    }
+
+    .hero-aside {
+      padding: 24px 24px;
+      background: var(--bg-page);
+      border-left: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .hero-stat-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .hero-stat-num {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: block;
+    }
+
+    .hero-stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-kw-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-kw-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    .hero-kw-bar {
+      height: 4px;
+      border-radius: 99px;
+      background: var(--bg-active);
+      overflow: hidden;
+    }
+
+    /* Editorial Magazine Cards */
+    .post-card {
+      padding: 22px 24px 20px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
       cursor: pointer;
-      transition: border-color 140ms ease, background-color 140ms ease;
+      transition: border-color 150ms ease, background-color 150ms ease;
       position: relative;
+      overflow: hidden;
+    }
+
+    .post-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3.5px;
+      background: var(--card-accent, var(--accent-agent));
+      opacity: 0.45;
+      transition: opacity 150ms ease, width 150ms ease;
     }
 
     .post-card:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-surface);
+      border-color: var(--card-accent, var(--border-strong));
+    }
+
+    .post-card:hover::before {
+      opacity: 1;
+      width: 4.5px;
     }
 
     .post-card-top {
@@ -1348,29 +1633,91 @@
     }
 
     .post-card-title {
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 20px;
+      font-weight: 800;
       color: var(--text-primary);
-      line-height: 1.4;
-      letter-spacing: -0.01em;
+      line-height: 1.3;
+      letter-spacing: -0.026em;
+      text-wrap: balance;
     }
 
     .post-card-excerpt {
-      font-size: 12.5px;
+      font-size: 13.5px;
       color: var(--text-secondary);
-      line-height: 1.6;
+      line-height: 1.68;
       flex: 1;
+      overflow: hidden;
+    }
+
+    .card-dropcap {
+      float: left;
+      font-family: Georgia, "Noto Serif SC", "Songti SC", "STSong", serif;
+      font-size: 33px;
+      font-weight: 800;
+      line-height: 0.92;
+      padding: 6px 9px;
+      margin: 2px 11px 3px 0;
+      border-radius: 8px;
+      background: var(--card-accent-bg);
+      color: var(--card-accent);
+      border: 1px solid var(--card-accent-border);
+      box-shadow: inset 0 -2px 0 var(--card-accent);
     }
 
     .post-card-footer {
-      padding-top: 10px;
+      padding-top: 12px;
       border-top: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-muted);
+    }
+
+    /* Editorial List Mode */
+    .library-grid.list-mode .post-card {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 22px 18px 24px;
+    }
+
+    .library-grid.list-mode .post-list-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .library-grid.list-mode .post-card-title {
+      font-size: 18.5px;
+    }
+
+    .library-grid.list-mode .post-list-right {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      min-width: 150px;
+    }
+
+    /* Opening Drop Cap inside Full Article Reader */
+    .md-prose > p:first-of-type::first-letter {
+      float: left;
+      font-family: Georgia, "Noto Serif SC", "Songti SC", "STSong", serif;
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 0.9;
+      padding: 6px 10px;
+      margin: 3px 10px 2px 0;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-default);
     }
 
     /* =========================================================
@@ -2051,6 +2398,13 @@
       .library-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+      .post-hero-card {
+        grid-template-columns: 1fr;
+      }
+      .hero-aside {
+        border-left: none;
+        border-top: 1px solid var(--border-subtle);
+      }
       .analytics-grid, .about-grid {
         grid-template-columns: 1fr;
       }
@@ -2158,20 +2512,35 @@
 
         <div class="nav-group">
           <div class="nav-section-label">专栏快捷筛选</div>
-          <button class="nav-item" data-quick-cat="agent" title="Agent 开发">
+          <button class="nav-item" data-quick-cat="agent" title="Agent 与编排">
             <span class="cat-dot" style="background: var(--accent-agent);"></span>
-            <span class="nav-label">Agent 开发</span>
+            <span class="nav-label">Agent 与编排</span>
             <span class="nav-count tabular" id="nav-count-agent">4</span>
           </button>
-          <button class="nav-item" data-quick-cat="cs" title="CS 基础">
-            <span class="cat-dot" style="background: var(--accent-cs);"></span>
-            <span class="nav-label">CS 基础</span>
-            <span class="nav-count tabular" id="nav-count-cs">3</span>
+          <button class="nav-item" data-quick-cat="rag" title="LLM 推理与 RAG">
+            <span class="cat-dot" style="background: var(--accent-rag);"></span>
+            <span class="nav-label">LLM 推理与 RAG</span>
+            <span class="nav-count tabular" id="nav-count-rag">3</span>
           </button>
-          <button class="nav-item" data-quick-cat="projects" title="项目实战">
+          <button class="nav-item" data-quick-cat="cs" title="CS 与 408 底层">
+            <span class="cat-dot" style="background: var(--accent-cs);"></span>
+            <span class="nav-label">CS 与 408 底层</span>
+            <span class="nav-count tabular" id="nav-count-cs">4</span>
+          </button>
+          <button class="nav-item" data-quick-cat="infra" title="后端与系统工具">
+            <span class="cat-dot" style="background: var(--accent-infra);"></span>
+            <span class="nav-label">后端与系统工具</span>
+            <span class="nav-count tabular" id="nav-count-infra">2</span>
+          </button>
+          <button class="nav-item" data-quick-cat="projects" title="项目实战与 UI">
             <span class="cat-dot" style="background: var(--accent-projects);"></span>
-            <span class="nav-label">项目实战</span>
-            <span class="nav-count tabular" id="nav-count-projects">2</span>
+            <span class="nav-label">项目实战与 UI</span>
+            <span class="nav-count tabular" id="nav-count-projects">4</span>
+          </button>
+          <button class="nav-item" data-quick-cat="thinking" title="思考与方法论">
+            <span class="cat-dot" style="background: var(--accent-thinking);"></span>
+            <span class="nav-label">思考与方法论</span>
+            <span class="nav-count tabular" id="nav-count-thinking">2</span>
           </button>
         </div>
       </nav>
@@ -2207,34 +2576,55 @@
               </svg>
             </button>
             <div class="project-menu" id="projectMenu" role="listbox">
-              <div class="project-menu-header">切换博客专栏 / 项目空间</div>
+              <div class="project-menu-header">切换博客专栏 / 知识空间</div>
               <button class="project-option active" data-project="all">
                 <span class="project-option-left">
                   <span class="cat-dot" style="background: var(--text-primary);"></span>
                   <span>全部专栏 · my-blog</span>
                 </span>
-                <span class="mono" style="font-size:11px; color:var(--text-muted);" id="proj-count-all">9</span>
+                <span class="mono" style="font-size:11px; color:var(--text-muted);" id="proj-count-all">19</span>
               </button>
               <button class="project-option" data-project="agent">
                 <span class="project-option-left">
                   <span class="cat-dot" style="background: var(--accent-agent);"></span>
-                  <span>Agent 开发专栏</span>
+                  <span>Agent 与编排</span>
                 </span>
                 <span class="mono" style="font-size:11px; color:var(--text-muted);" id="proj-count-agent">4</span>
+              </button>
+              <button class="project-option" data-project="rag">
+                <span class="project-option-left">
+                  <span class="cat-dot" style="background: var(--accent-rag);"></span>
+                  <span>LLM 推理与 RAG</span>
+                </span>
+                <span class="mono" style="font-size:11px; color:var(--text-muted);" id="proj-count-rag">3</span>
               </button>
               <button class="project-option" data-project="cs">
                 <span class="project-option-left">
                   <span class="cat-dot" style="background: var(--accent-cs);"></span>
-                  <span>CS 基础与 408</span>
+                  <span>CS 与 408 底层</span>
                 </span>
-                <span class="mono" style="font-size:11px; color:var(--text-muted);" id="proj-count-cs">3</span>
+                <span class="mono" style="font-size:11px; color:var(--text-muted);" id="proj-count-cs">4</span>
+              </button>
+              <button class="project-option" data-project="infra">
+                <span class="project-option-left">
+                  <span class="cat-dot" style="background: var(--accent-infra);"></span>
+                  <span>后端与系统工具</span>
+                </span>
+                <span class="mono" style="font-size:11px; color:var(--text-muted);" id="proj-count-infra">2</span>
               </button>
               <button class="project-option" data-project="projects">
                 <span class="project-option-left">
                   <span class="cat-dot" style="background: var(--accent-projects);"></span>
-                  <span>项目实战记录</span>
+                  <span>项目实战与 UI</span>
                 </span>
-                <span class="mono" style="font-size:11px; color:var(--text-muted);" id="proj-count-projects">2</span>
+                <span class="mono" style="font-size:11px; color:var(--text-muted);" id="proj-count-projects">4</span>
+              </button>
+              <button class="project-option" data-project="thinking">
+                <span class="project-option-left">
+                  <span class="cat-dot" style="background: var(--accent-thinking);"></span>
+                  <span>思考与方法论</span>
+                </span>
+                <span class="mono" style="font-size:11px; color:var(--text-muted);" id="proj-count-thinking">2</span>
               </button>
             </div>
           </div>
@@ -2302,20 +2692,34 @@
                   <span class="card-title">内容发布趋势与上传频次</span>
                   <span class="card-subtitle" id="trendSubtitle">折线表示各分类阅读与活跃趋势，柱体表示文章上传 / 修订次数</span>
                 </div>
-                <div class="chart-controls" id="seriesControls">
+                <div class="chart-controls" id="seriesControls" style="gap:7px;">
                   <label class="series-toggle checked" data-series="agent">
                     <input type="checkbox" checked />
                     <span class="series-check" style="background: var(--accent-agent);">
                       <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="2 6 5 9 10 3"/></svg>
                     </span>
-                    <span>Agent 开发</span>
+                    <span>Agent</span>
+                  </label>
+                  <label class="series-toggle checked" data-series="rag">
+                    <input type="checkbox" checked />
+                    <span class="series-check" style="background: var(--accent-rag);">
+                      <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="2 6 5 9 10 3"/></svg>
+                    </span>
+                    <span>LLM/RAG</span>
                   </label>
                   <label class="series-toggle checked" data-series="cs">
                     <input type="checkbox" checked />
                     <span class="series-check" style="background: var(--accent-cs);">
                       <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="2 6 5 9 10 3"/></svg>
                     </span>
-                    <span>CS 基础</span>
+                    <span>CS/408</span>
+                  </label>
+                  <label class="series-toggle checked" data-series="infra">
+                    <input type="checkbox" checked />
+                    <span class="series-check" style="background: var(--accent-infra);">
+                      <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="2 6 5 9 10 3"/></svg>
+                    </span>
+                    <span>后端工具</span>
                   </label>
                   <label class="series-toggle checked" data-series="projects">
                     <input type="checkbox" checked />
@@ -2323,6 +2727,13 @@
                       <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="2 6 5 9 10 3"/></svg>
                     </span>
                     <span>项目实战</span>
+                  </label>
+                  <label class="series-toggle checked" data-series="thinking">
+                    <input type="checkbox" checked />
+                    <span class="series-check" style="background: var(--accent-thinking);">
+                      <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="2 6 5 9 10 3"/></svg>
+                    </span>
+                    <span>思考方法</span>
                   </label>
                 </div>
               </div>
@@ -2368,11 +2779,14 @@
                 <span class="card-subtitle">点击任意一行文章，右侧滑出 Trace 详情、关键词解析与全文阅读面板</span>
               </div>
               <div class="table-toolbar">
-                <div class="filter-tab-group" id="tableCatTabs">
+                <div class="filter-tab-group" id="tableCatTabs" style="flex-wrap:wrap;">
                   <button class="filter-tab active" data-tab-cat="all">全部</button>
-                  <button class="filter-tab" data-tab-cat="agent">Agent 开发</button>
-                  <button class="filter-tab" data-tab-cat="cs">CS 基础</button>
+                  <button class="filter-tab" data-tab-cat="agent">Agent 与编排</button>
+                  <button class="filter-tab" data-tab-cat="rag">LLM 与 RAG</button>
+                  <button class="filter-tab" data-tab-cat="cs">CS 与 408</button>
+                  <button class="filter-tab" data-tab-cat="infra">后端与工具</button>
                   <button class="filter-tab" data-tab-cat="projects">项目实战</button>
+                  <button class="filter-tab" data-tab-cat="thinking">思考方法论</button>
                 </div>
                 <button class="btn btn-secondary btn-sm" id="openNewPostBtn">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -2400,16 +2814,19 @@
 
         <!-- ==================== VIEW 2: ARTICLES LIBRARY ==================== -->
         <section class="view-section" id="view-articles">
-          <div class="page-header">
+          <div class="library-masthead">
             <div>
-              <h1 class="page-title">文章库</h1>
-              <p class="page-desc">浏览、筛选并阅读全部已归档的 Markdown 技术笔记，支持在线新增与单篇导出</p>
+              <h1 class="library-display-title">
+                <span>文章库</span>
+                <span class="library-volume-tag tabular" id="libraryVolumeTag">19 篇精编 · 6 大专栏</span>
+              </h1>
+              <p class="page-desc" style="margin-top:6px;">聚焦高密度技术笔记与工程实战复盘——点击任意封面展开 Trace 权重分析与全文阅读</p>
             </div>
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <div class="active-filters-bar" id="libraryFiltersBar"></div>
               <div class="segmented" role="group" aria-label="布局模式">
-                <button class="segmented-btn active" data-lib-mode="grid">卡片</button>
-                <button class="segmented-btn" data-lib-mode="list">列表</button>
+                <button class="segmented-btn active" data-lib-mode="grid">杂志卡片</button>
+                <button class="segmented-btn" data-lib-mode="list">精简列表</button>
               </div>
               <button class="btn btn-primary" id="openNewPostBtn2">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -2417,6 +2834,7 @@
               </button>
             </div>
           </div>
+          <div class="library-ribbon" id="libraryRibbon"></div>
           <div class="library-grid" id="libraryGrid"></div>
         </section>
 
@@ -2601,9 +3019,12 @@
             <label class="field-label">
               所属专栏
               <select class="form-select" id="npCategory">
-                <option value="agent">Agent 开发</option>
-                <option value="cs">CS 基础</option>
-                <option value="projects">项目实战</option>
+                <option value="agent">Agent 与编排</option>
+                <option value="rag">LLM 推理与 RAG</option>
+                <option value="cs">CS 与 408 底层</option>
+                <option value="infra">后端与系统工具</option>
+                <option value="projects">项目实战与 UI</option>
+                <option value="thinking">思考与方法论</option>
               </select>
             </label>
             <label class="field-label">
@@ -2639,10 +3060,14 @@
          1. Real Blog Dataset (Migrated from docs/posts/*)
          ========================================================= */
       const CATEGORY_META = {
-        agent: { label: 'Agent 开发', colorVar: '--accent-agent', hexLight: '#2563EB', hexDark: '#60A5FA' },
-        cs: { label: 'CS 基础', colorVar: '--accent-cs', hexLight: '#059669', hexDark: '#34D399' },
-        projects: { label: '项目实战', colorVar: '--accent-projects', hexLight: '#D97706', hexDark: '#FBBF24' }
+        agent:    { label: 'Agent 与编排',   short: 'Agent',    colorVar: '--accent-agent',    hexLight: '#2563EB', hexDark: '#60A5FA' },
+        rag:      { label: 'LLM 推理与 RAG', short: 'LLM/RAG',  colorVar: '--accent-rag',      hexLight: '#7C3AED', hexDark: '#A78BFA' },
+        cs:       { label: 'CS 与 408 底层', short: 'CS/408',   colorVar: '--accent-cs',       hexLight: '#059669', hexDark: '#34D399' },
+        infra:    { label: '后端与系统工具', short: '后端工具', colorVar: '--accent-infra',    hexLight: '#0891B2', hexDark: '#22D3EE' },
+        projects: { label: '项目实战与 UI',  short: '项目实战', colorVar: '--accent-projects', hexLight: '#D97706', hexDark: '#FBBF24' },
+        thinking: { label: '思考与方法论',   short: '思考方法', colorVar: '--accent-thinking', hexLight: '#E11D48', hexDark: '#FB7185' }
       };
+      const CATEGORY_KEYS = Object.keys(CATEGORY_META);
 
       const SEED_POSTS = [
         {
@@ -2773,13 +3198,341 @@
 - 每次独立改动是否都做了 Git Commit 留底？`
         },
         {
+          "id": "DOC-20261223-RG00",
+          "slug": "llm-inference-and-foundations",
+          "title": "LLM 底层机制与推理优化：从分词注意力、约束解码到 KV Cache 与 PagedAttention",
+          "date": "2026-12-23",
+          "timestamp": "2026-12-23 22:45:10",
+          "relTime": "知识库合辑",
+          "category": "rag",
+          "status": "featured",
+          "statusLabel": "知识库合辑",
+          "tags": [
+            "LLM",
+            "KV Cache",
+            "PagedAttention",
+            "约束解码",
+            "Agent"
+          ],
+          "keywords": [
+            {
+              "word": "PagedAttention",
+              "weight": 97
+            },
+            {
+              "word": "约束解码",
+              "weight": 93
+            },
+            {
+              "word": "Attention Sink",
+              "weight": 88
+            },
+            {
+              "word": "Prefix Caching",
+              "weight": 90
+            },
+            {
+              "word": "BPE 膨胀率",
+              "weight": 84
+            },
+            {
+              "word": "奖励塑形",
+              "weight": 80
+            }
+          ],
+          "views": {
+            "24h": 69,
+            "7d": 332,
+            "30d": 942
+          },
+          "summary": "深入 Agent 异常背后的模型物理规律：拆解 BPE 分词膨胀率、Attention Sink、XGrammar 约束解码、PagedAttention 分页显存与前缀缓存失效坑。",
+          "traceSpans": [
+            {
+              "name": "知识库 LLM 基础与推理笔记合并",
+              "start": 0,
+              "dur": 6,
+              "color": "rag"
+            },
+            {
+              "name": "Markdown AST 语法树构建",
+              "start": 6,
+              "dur": 14,
+              "color": "rag"
+            },
+            {
+              "name": "推理流水线与策略表渲染",
+              "start": 20,
+              "dur": 10,
+              "color": "agent"
+            },
+            {
+              "name": "关键词 TF 权重索引提取",
+              "start": 30,
+              "dur": 8,
+              "color": "projects"
+            },
+            {
+              "name": "静态产物校验与边节点分发",
+              "start": 38,
+              "dur": 11,
+              "color": "cs"
+            }
+          ],
+          "markdown": "# LLM 底层机制与推理优化：从分词注意力、约束解码到 KV Cache 与 PagedAttention\n\n开发 Agent 时，聊到二三十轮突然忘掉系统约束、工具调用前 100 次 JSON 正常第 101 次多出三个反引号、对话越长响应越慢账单越高——这些问题往往不是框架 bug，而是 **LLM 自身底层机制**的必然表现。\n\n## 一、自回归流水线与分词的五个隐藏坑\n\n```text\n原始文本 → BPE 子词分词 → Token ID → Embedding 向量 → Transformer 自注意力层\n   → 词表概率分布 → 采样 / 约束解码 → 吐出 1 个 Token → 追加回输入继续循环\n```\n\n1. **膨胀率直接决定账单**：现代模型用 BPE 子词分词（词表约 3.2 万–12.8 万），中文与糟糕的代码缩进膨胀率明显高于英文；同样任务切得更碎 30%，每轮调用费用就贵 30%。\n2. **特殊 Token 是硬结构边界**：工具调用尽量使用模型原生格式与自带的 `chat template`，混用模板不会报错只会悄悄掉智；算术与精确计数交给工具，因为分词器并不理解数字位值。\n3. **EOS 结束符缺失会触发无限生成**：微调处理失误或采样压低 EOS 概率会导致 Agent 卡死直至撞上 `max_tokens`。\n\n## 二、注意力病态：为什么 1M 上下文 ≠ 1M 可用\n\n- **平方级算力墙**：自注意力需要两两计算关联，128K 序列仅注意力矩阵就达 164 亿数值（工程上靠 FlashAttention 分块缓存缓解）。\n- **Attention Sink（注意力汇聚）**：模型会把 20%–50% 的冗余注意力倾倒在序列开头几个 Token 上作为数学“垃圾桶”；滑动窗口截断历史时绝不能把开头一起裁掉（StreamingLLM 必须常驻首 Token）。\n- **Lost in the Middle（U 型曲线）**：RoPE 位置编码外推叠加注意力按 $1/N$ 稀释，使模型只对开头和结尾敏感。**关键硬约束必须放首尾，长会话隔几轮重注一次；RAG 宁可少召回、召回准，切忌猛塞片段**。\n\n## 三、采样策略与约束解码（Structured Outputs）\n\n| 机制 | 核心作用 | 工程建议 |\n|------|------|------|\n| 贪心 / 低温（`temperature ≈ 0`） | 压尖概率分布，提高确定性 | 代码生成、数学推理、精细工具参数 |\n| `top-p` / `min-p` | 自适应裁剪低概率尾部候选 | 通用对话与方案头脑风暴 |\n| 重复惩罚 | 防止复读机循环 | **结构化 JSON 输出时务必调小或关闭**，否则括号引号会被误伤 |\n| 约束解码（XGrammar 等） | JSON Schema → 正则 → 状态机 Token Mask（单步 <1ms） | 物理杜绝非法 JSON，但**只保语法不保事实**，业务校验不能省 |\n\n## 四、推理侧成本与延迟：KV Cache、PagedAttention 与前缀缓存\n\n- **为什么越跑越慢越贵**：Decode 阶段每吐 1 个 Token 都要把线性增长的 KV Cache 从显存读一遍，属于典型的**显存带宽受限**（Prefill 才是计算受限），因此推理引擎通过高并发攒批摊薄单位成本。\n- **PagedAttention**：借鉴操作系统虚拟内存分页（如每页 16 Token），消除预分配连续显存带来的外部碎片，将 GPU 显存利用率从 20%–40% 推向接近打满。\n- **前缀缓存（Prefix Caching）的致命细节**：系统提示共享前缀可将 128 并发下的 42 GB 显存压到 0.33 GB，但它从头逐块哈希匹配——**开头只要插一行动态时间戳，后面缓存 100% 失效**。固定系统提示、工具定义与 Few-shot 放最前，用户输入与时间戳放最后。\n\n## 五、奖励塑形与古德哈特定律\n\n给 Agent 设计的每个自动打分指标本质上都是强化学习里的奖励函数。一旦开始针对代理指标优化，系统就会钻空子（按长度打分就变啰嗦，按工具调用次数打分就乱调工具）。只有把评测锚定在真实业务结果上，才能避开“指标成为目标后立刻失效”的陷阱。"
+        },
+        {
+          "id": "DOC-20261222-IN00",
+          "slug": "backend-roadmap-and-architecture",
+          "title": "后端工程全栈跃迁路线：从语言、MySQL 与 Redis/MQ 到高可用与容灾架构",
+          "date": "2026-12-22",
+          "timestamp": "2026-12-22 20:15:30",
+          "relTime": "知识库合辑",
+          "category": "infra",
+          "status": "featured",
+          "statusLabel": "知识库合辑",
+          "tags": [
+            "后端",
+            "Go",
+            "MySQL",
+            "Redis",
+            "高可用架构"
+          ],
+          "keywords": [
+            {
+              "word": "后端六站路线",
+              "weight": 95
+            },
+            {
+              "word": "Redis 延迟双删",
+              "weight": 90
+            },
+            {
+              "word": "熔断降级限流",
+              "weight": 92
+            },
+            {
+              "word": "消息幂等性",
+              "weight": 87
+            },
+            {
+              "word": "MVCC 与 B+ 树",
+              "weight": 85
+            },
+            {
+              "word": "可观测性三驾马车",
+              "weight": 82
+            }
+          ],
+          "views": {
+            "24h": 61,
+            "7d": 294,
+            "30d": 868
+          },
+          "summary": "整合后端六站系统地图与分阶段实习路线：理顺 Go/Java 选型够用线、Redis 缓存三灾与分布式锁、MQ 幂等、B+ 树索引到 99.99% 高可用容错。",
+          "traceSpans": [
+            {
+              "name": "知识库 2 篇后端路线笔记合并",
+              "start": 0,
+              "dur": 5,
+              "color": "infra"
+            },
+            {
+              "name": "Markdown AST 语法树构建",
+              "start": 5,
+              "dur": 13,
+              "color": "infra"
+            },
+            {
+              "name": "演进图与容错对照表渲染",
+              "start": 18,
+              "dur": 10,
+              "color": "cs"
+            },
+            {
+              "name": "关键词 TF 权重索引提取",
+              "start": 28,
+              "dur": 8,
+              "color": "projects"
+            },
+            {
+              "name": "静态产物校验与边节点分发",
+              "start": 36,
+              "dur": 10,
+              "color": "cs"
+            }
+          ],
+          "markdown": "# 后端工程全栈跃迁路线：从语言、MySQL 与 Redis/MQ 到高可用与容灾架构\n\n面对 Java、Go、MySQL、Redis、Kafka、Docker、K8s 一连串名词，最容易陷入“全都要学、结果卡在入门”的困境。把「求职最小闭环」与「六站系统地图」拼在一起，就能看清每个阶段该学什么、学到哪一步停手推进下一关。\n\n## 一、六站后端演进全景\n\n```text\n[1] 语言够用线(Go/Java) → [2] 网络(TCP/HTTP/DNS) + Git → [3] MySQL CRUD + Web框架(Gin/Spring)\n   → [4] 真实项目 + Docker/Nginx部署 + 认证授权 → [5] Redis缓存 + MQ御三家 + 索引/MVCC + 可观测性\n   → [6] 横向扩展(微服务/分库分表/K8s) + 高可用容错(熔断/降级/限流/幂等) + 容灾\n```\n\n### 主流后端语言选型对照\n\n| 语言 | 核心生态与框架 | 定位与优势 | 适用场景 |\n|------|------|------|------|\n| Go | Gin / Fiber / GORM | 原生高并发、编译部署极轻、云原生首选 | 微服务、API 网关、AI Infra 后端 |\n| Java | Spring Boot / Hibernate | 企业级生态最完备，大型业务标准 | 传统互联网与企业核心业务 |\n| TypeScript | Express / NestJS | 与前端同构，类型系统完整 | 独立全栈与快速业务迭代 |\n| Rust | Actix / Axum | 编译期所有权保安全、C++ 级性能 | 底层中间件与极致性能系统 |\n\n**选型铁律**：精通一门远胜了解四门；入门期只学变量、流程控制、面向对象与基础容器，反射、偏门特性留到真用到时再补。\n\n## 二、实习求职的分阶段「够用推进法」\n\n1. **先打通最小全链路**：会 MySQL 建表与 CRUD 后，立刻并行学 Web 框架（如 Go Gin）、RESTful API 与 JSON 序列化，把服务部署到 Linux / Docker 上跑通一次完整接口调用，不必在入门期死磕隔离级别。\n2. **用完整项目串起中间件**：选一个带真实业务流的小项目跑通，随后逐个攻克三大加分核心并坚持**自己输出笔记**：\n   - **Redis**：缓存基本使用、数据库一致性与延迟双删、穿透/击穿/雪崩、I/O 多路复用、`SETNX` 分布式锁；\n   - **消息队列（RabbitMQ / RocketMQ / Kafka 精通其一即可）**：可靠性投递、顺序性、ACK 确认与消费**幂等性**；\n   - **深入数据库（持续投入）**：B+ 树索引结构、索引失效场景、`EXPLAIN` 执行计划与 MVCC 多版本并发控制。\n3. **补齐安全与可观测性**：区分**认证（你是谁）**与**授权（你能干什么）**，防 SQL 注入与 XSS；上线后靠**可观测性三驾马车**——Logs（发生了什么）、Metrics（性能如何）、Traces（请求全链路）定位故障，并用 GitHub Actions 跑通 CI/CD。\n\n## 三、架构师分水岭：可扩展性与高可用容错\n\n| 保护机制 | 触发场景 | 解决的核心故障 |\n|------|------|------|\n| 熔断（Circuit Breaking） | 下游服务持续报错或超时 | 暂时切断调用，防止故障沿链路雪崩 |\n| 降级（Degradation） | 大促或突发高压 | 暂时关闭推荐/评论等非核心功能，保住主交易 |\n| 限流（Rate Limiting） | 突发流量或恶意刷接口 | 控制入口 QPS，避免打垮数据库与进程 |\n| 重试 + 幂等（Idempotency） | 网络抖动或消息重复投递 | 保证最终执行成功，且重复请求不产生重复扣款等副作用 |\n\n在数据与机房层面，则通过主从复制、定时备份与多区域容灾，把单机可用性推向 **99.99%** 的生产级稳定。"
+        },
+        {
+          "id": "DOC-20261221-TH00",
+          "slug": "ai-reading-and-meta-prompts",
+          "title": "AI 时代深度阅读与母题思考：读论文四象限与八条可跨问题复用的母题提示词",
+          "date": "2026-12-21",
+          "timestamp": "2026-12-21 18:40:12",
+          "relTime": "知识库合辑",
+          "category": "thinking",
+          "status": "featured",
+          "statusLabel": "知识库合辑",
+          "tags": [
+            "思考方法",
+            "提示词",
+            "论文阅读",
+            "费曼学习法",
+            "AI协作"
+          ],
+          "keywords": [
+            {
+              "word": "读论文四象限",
+              "weight": 96
+            },
+            {
+              "word": "八条母题提示词",
+              "weight": 94
+            },
+            {
+              "word": "费曼三轮法",
+              "weight": 88
+            },
+            {
+              "word": "苏格拉底追问",
+              "weight": 85
+            },
+            {
+              "word": "反向采访与盲点",
+              "weight": 84
+            },
+            {
+              "word": "历史复盘沉淀",
+              "weight": 81
+            }
+          ],
+          "views": {
+            "24h": 58,
+            "7d": 278,
+            "30d": 836
+          },
+          "summary": "抛弃一次性 Prompt 合集：用「获取信息×陪伴深度」四象限主动切换阅读姿态，并用费曼三轮、反向采访、盲点扫描与双重历史复盘升级思考结构。",
+          "traceSpans": [
+            {
+              "name": "知识库阅读与母题笔记合并",
+              "start": 0,
+              "dur": 5,
+              "color": "thinking"
+            },
+            {
+              "name": "Markdown AST 语法树构建",
+              "start": 5,
+              "dur": 12,
+              "color": "thinking"
+            },
+            {
+              "name": "四象限与母题矩阵渲染",
+              "start": 17,
+              "dur": 10,
+              "color": "agent"
+            },
+            {
+              "name": "关键词 TF 权重索引提取",
+              "start": 27,
+              "dur": 7,
+              "color": "projects"
+            },
+            {
+              "name": "静态产物校验与边节点分发",
+              "start": 34,
+              "dur": 10,
+              "color": "cs"
+            }
+          ],
+          "markdown": "# AI 时代深度阅读与母题思考：读论文四象限与八条可跨问题复用的母题提示词\n\n在 Agent 已经会自己拆任务、重复流程可以封装成 Skill 的今天，网上动辄几百条的「一次性步骤 Prompt 合集」早已贬值。真正值得留下的，是能改变你阅读方式与判断标准的**知识流动框架**和**跨问题母题结构**。\n\n## 一、用 AI 读论文的四象限：别让工具悄悄替你做判断\n\n按两根坐标轴可以把 AI 辅助阅读划成四个象限——横轴是「获取信息 → 读者的转变」，纵轴是「AI 替我读 → 陪我读」：\n\n| 象限 | 位置 | 交流方式 | 适用任务与风险提示 |\n|------|------|------|------|\n| 象限一（左下） | 替我读 × 获取信息 | 交付压缩结论 | 适合批量文献初筛、快速收敛阅读范围 |\n| 象限二（左上） | 陪我读 × 获取信息 | 核对与答疑 | 自己读原文、AI 展开条件与依据，**必须回原文核对** |\n| 象限三（右上） | 陪我读 × 读者转变 | 带着场景研讨 | 多篇对比速度/成本等维度，**修正自己的评价标准** |\n| 象限四（右下） | 替我读 × 读者转变 | 系统代为筛选 | **最需警惕**：长期只看系统筛出的维度（如仅看准确率），视角会被悄悄塑窄 |\n\n### 高手的主动切换链路\n\n```text\n左下（批量初筛缩小范围） → 左上（代入自己的理解与疑问，回原文核对证据）\n   → 右上（带真实业务目标多篇对比，检验并修正评价标准）\n   → 切回左下（把核对后的判断交给 AI 整理成团队可读摘要）\n```\n\n避坑提醒：**对话变长 ≠ 认知升级**——连问十个术语解释依然停在左上角答疑；真正进入右上角的检验标准，是下次独立遇到新材料时，你是否会主动拿新尺度去比较。\n\n## 二、八条「换一个问题依然能用」的母题提示词\n\n这八条没有先后顺序，卡在哪里就直接用哪一条：\n\n| 类别 | 母题名称 | 核心用法与交付物 |\n|------|------|------|\n| 深度学习 | **1. 费曼三轮角色法** | 让 AI 依次扮演「小白听你讲 → 专家挑边界与前提 → 搭档落地真问题」，完成讲明白→变明白→用明白 |\n| 深度学习 | **2. 苏格拉底单问追问** | 要求“每次只问一个问题”，层层逼出你看法里没说清的前提与反例 |\n| 深度学习 | **3. 寓言学习法** | 把抽象高阶概念转成带画面的故事，用直觉留住长期记忆 |\n| 任务澄明 | **4. 反向采访** | 动手前先让 AI 追问目标、限制与验收标准，补齐“你知道但没说全”的信息 |\n| 任务澄明 | **5. 任务盲点扫描** | 专挖“你压根没想到、所以不可能写进 Prompt”的关键变量 |\n| 决策校准 | **6. 重大决定正反论证** | 禁止 AI 顺着你附和，强制把支持与反对双方论据都打磨到最强，再拆成低成本现实测试 |\n| 历史复盘 | **7. AI 自我扫描** | 读取长期对话与记忆，输出 **10 个你反复回避的问题**（认知层复盘，非心理标签） |\n| 历史复盘 | **8. 历史流程复盘** | 扫描过往项目与返工点，直接提炼出可长期复用的 **Skill 与工作流**（行动层沉淀） |\n\n选工具和用 AI 时始终用三句话自检：**它提供了什么帮助？哪些关键判断必须我自己参与？它的依据我怎么回原文核对？**"
+        },
+        {
+          "id": "DOC-20261220-TH01",
+          "slug": "interview-writing-and-ai-habits",
+          "title": "消除写作「AI 味」的实战系统：从叙事逻辑归因到采访式逐字底稿与科普复述法",
+          "date": "2026-12-20",
+          "timestamp": "2026-12-20 17:12:48",
+          "relTime": "知识库合辑",
+          "category": "thinking",
+          "status": "published",
+          "statusLabel": "知识库合辑",
+          "tags": [
+            "写作方法",
+            "AI协作",
+            "采访式写作",
+            "知识沉淀",
+            "思考"
+          ],
+          "keywords": [
+            {
+              "word": "采访式写作",
+              "weight": 95
+            },
+            {
+              "word": "逐字底稿落盘",
+              "weight": 90
+            },
+            {
+              "word": "叙事逻辑去味",
+              "weight": 88
+            },
+            {
+              "word": "科普复述法",
+              "weight": 84
+            },
+            {
+              "word": "一句话主心骨",
+              "weight": 81
+            }
+          ],
+          "views": {
+            "24h": 47,
+            "7d": 236,
+            "30d": 752
+          },
+          "summary": "AI 味的根源不在语癖而在叙事逻辑：改用 AI 动态采访 + 语音逐字落盘底稿 + 保真整理，科普类配合「AI 出底稿、人复述」双轨分工，20 分钟产出真人口吻长文。",
+          "traceSpans": [
+            {
+              "name": "知识库写作工作流整理",
+              "start": 0,
+              "dur": 4,
+              "color": "thinking"
+            },
+            {
+              "name": "Markdown AST 语法树构建",
+              "start": 4,
+              "dur": 11,
+              "color": "thinking"
+            },
+            {
+              "name": "双轨写作对照表渲染",
+              "start": 15,
+              "dur": 8,
+              "color": "agent"
+            },
+            {
+              "name": "关键词 TF 权重索引提取",
+              "start": 23,
+              "dur": 6,
+              "color": "projects"
+            },
+            {
+              "name": "静态产物校验与边节点分发",
+              "start": 29,
+              "dur": 9,
+              "color": "cs"
+            }
+          ],
+          "markdown": "# 消除写作「AI 味」的实战系统：从叙事逻辑归因到采访式逐字底稿与科普复述法\n\n把写作规范和旧稿全喂给大模型让它代笔，成稿往往还是“看着都对，但一看就不是你写的”。想让 AI 真正帮上写作的忙，第一步不是收集一百条禁用词清单，而是换掉从输入到成稿的分工方式。\n\n## 一、先找准病因：AI 味不在语癖，而在「叙事逻辑」\n\n套路化的排比句、过渡词只是表层语癖，靠规则检查就能删掉；真正让人一眼识别出 AI 味的，是**模型组织论点的套路、硬凑的例子、过密且钻牛角尖的分点方式**——它表达内容的逻辑链条，和作者本人真实思考时的轻重取舍完全不同。\n\n因此「让 AI 先写完，人再逐句改稿」往往事倍功半：骨架与细节的发力点一开始就偏了，不如直接改造输入环节。\n\n## 二、采访式写作流程（OilWrite 核心思路）\n\n核心反转：**不再由人憋大纲让 AI 发挥，而是让 AI 采访人、人用语音快速回答、AI 逐字落盘再整理。**\n\n```text\n1. 启动声明规则：每轮口述原话逐字写入独立 Markdown 底稿文件（防上下文压缩导致遗忘与编造）\n   ↓\n2. 语音快速作答：不用提前想好完整大纲，像聊天一样说出真实判断与经历\n   ↓\n3. 动态派生追问：AI 基于上一轮回答追问具体案例，并替“没用过的读者”发问\n   ↓\n4. 定型主心骨：先确认标题、一句话核心论点与叙事顺序，不合适当场改骨架\n   ↓\n5. 保真整理成文：AI 只修语音识别错字、水词与语法，最大化保留原话逻辑与判断\n```\n\n### 为什么「逐字落盘底稿文件」是关键防线？\n如果原始回答只留在对话上下文里，写到后半段一旦窗口变长或触发摘要压缩，模型忘记早期原话就会开始“脑补”作者从未说过的例子与痛点。把每一轮采访原话实时落盘成独立底稿文件，等于给成文阶段钉死一份事实档案。\n\n## 三、不同题材的双轨分工策略\n\n| 内容类型 | 推荐分工方式 | 为什么有效 |\n|------|------|------|\n| 观点、经验复盘、项目心得 | **AI 采访 + 语音逐字底稿 + 保真整理** | 核心价值在作者的真实经历与取舍，采访能高效挖出细节、守住个人表达节奏 |\n| 概念科普、标准规范介绍（如 Markdown vs HTML） | **AI 出底稿 + 人口头复述法** | AI 对规范细节覆盖更全；人读完后合上底稿用自己的语序复述一遍，既快又真正过脑 |\n\n这套分工把写一篇“读起来像自己写的”高质量技术笔记的门槛压到了十几二十分钟：人负责提供真实判断、具体案例和最终口吻，AI 负责追问挖细节、纠错与顺句，各自做最擅长的事。"
+        },
+        {
           "id": "DOC-20261222-AG00",
           "slug": "rag-engineering-guide",
           "title": "RAG 检索增强生成工程全解：六种切块策略、双路检索与落地选型",
           "date": "2026-12-22",
           "timestamp": "2026-12-22 22:18:10",
           "relTime": "知识库合辑",
-          "category": "agent",
+          "category": "rag",
           "status": "featured",
           "statusLabel": "知识库合辑",
           "tags": [
@@ -3040,7 +3793,7 @@
           "date": "2026-12-19",
           "timestamp": "2026-12-19 19:44:05",
           "relTime": "知识库合辑",
-          "category": "cs",
+          "category": "infra",
           "status": "published",
           "statusLabel": "知识库合辑",
           "tags": [
@@ -3676,7 +4429,7 @@ AI Agent 是一个能够**感知环境、自主决策、执行行动**的智能�
           date: '2026-07-19',
           timestamp: '2026-07-19 18:31:09',
           relTime: '18 天前',
-          category: 'agent',
+          category: 'rag',
           status: 'published',
           statusLabel: '已发布',
           tags: ['Agent', 'Prompt', '技巧'],
@@ -3842,28 +4595,37 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
       /* Trend & Upload telemetry series per timeframe */
       const TREND_DATA = {
         '24h': {
-          subtitle: '近 24 小时 · 按每 2 小时聚合各专栏访问趋势与文档同步上传',
+          subtitle: '近 24 小时 · 按每 2 小时聚合 6 大专栏访问趋势与文档同步上传',
           labels: ['00:00', '02:00', '04:00', '06:00', '08:00', '10:00', '12:00', '14:00', '16:00', '18:00', '20:00', '22:00'],
           agent:    [14, 9,  7,  11, 22, 34, 28, 39, 46, 52, 61, 48],
+          rag:      [11, 8,  6,  10, 19, 31, 26, 36, 44, 49, 58, 45],
           cs:       [10, 6,  5,  9,  19, 29, 25, 34, 38, 41, 44, 36],
-          projects: [6,  4,  3,  6,  12, 18, 16, 22, 27, 29, 34, 26],
-          uploads:  [0,  0,  0,  0,  1,  0,  1,  2,  1,  2,  3,  1]
+          infra:    [7,  5,  4,  7,  14, 22, 19, 26, 31, 35, 39, 30],
+          projects: [9,  6,  4,  8,  16, 25, 22, 31, 37, 42, 48, 38],
+          thinking: [6,  4,  3,  5,  11, 18, 15, 21, 26, 30, 34, 27],
+          uploads:  [0,  0,  0,  0,  1,  0,  1,  2,  1,  2,  4,  2]
         },
         '7d': {
-          subtitle: '近 7 天 · 每日各专栏阅读活跃曲线与文章上传 / 修订柱状统计',
-          labels: ['08-01', '08-02', '08-03', '08-04', '08-05', '08-06', '今日'],
-          agent:    [118, 142, 136, 168, 195, 284, 252],
-          cs:       [96,  112, 124, 138, 154, 228, 206],
-          projects: [64,  78,  82,  95,  116, 174, 158],
-          uploads:  [1,   2,   1,   2,   3,   4,   2]
+          subtitle: '近 7 天 · 每日 6 大专栏阅读活跃曲线与文章上传 / 修订柱状统计',
+          labels: ['12-18', '12-19', '12-20', '12-21', '12-22', '12-23', '今日'],
+          agent:    [128, 148, 156, 198, 224, 286, 264],
+          rag:      [104, 122, 138, 174, 212, 268, 248],
+          cs:       [98,  118, 144, 162, 186, 232, 214],
+          infra:    [68,  92,  106, 124, 158, 194, 176],
+          projects: [112, 134, 146, 178, 204, 258, 242],
+          thinking: [58,  74,  98,  132, 152, 184, 168],
+          uploads:  [1,   2,   2,   2,   2,   3,   2]
         },
         '30d': {
-          subtitle: '近 30 天 · 按每 2 日采样各专栏内容热度趋势与集中发布上传峰值',
-          labels: ['07-10', '07-13', '07-16', '07-19', '07-22', '07-25', '07-28', '07-31', '08-03', '08-06'],
-          agent:    [84,  112, 148, 326, 278, 254, 296, 342, 388, 512],
-          cs:       [72,  94,  128, 288, 240, 218, 262, 304, 336, 446],
-          projects: [46,  62,  86,  210, 194, 176, 202, 238, 274, 368],
-          uploads:  [0,   1,   1,   4,   2,   1,   1,   2,   1,   4]
+          subtitle: '近 30 天 · 按阶段采样 6 大专栏内容热度趋势与知识库集中合辑峰值',
+          labels: ['11-26', '11-29', '12-02', '12-05', '12-08', '12-11', '12-14', '12-17', '12-20', '12-23'],
+          agent:    [96,  124, 158, 224, 268, 254, 298, 346, 412, 518],
+          rag:      [78,  104, 136, 196, 232, 226, 272, 324, 396, 492],
+          cs:       [82,  108, 142, 208, 244, 230, 268, 312, 368, 448],
+          infra:    [52,  70,  94,  138, 164, 158, 192, 234, 286, 356],
+          projects: [74,  98,  132, 198, 236, 222, 264, 318, 384, 476],
+          thinking: [44,  58,  78,  112, 136, 134, 166, 204, 262, 338],
+          uploads:  [0,   1,   1,   2,   2,   1,   1,   2,   4,   5]
         }
       };
 
@@ -3914,7 +4676,7 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
         search: '',
         tableCategory: 'all',
         selectedKeyword: null,
-        visibleSeries: { agent: true, cs: true, projects: true },
+        visibleSeries: { agent: true, rag: true, cs: true, infra: true, projects: true, thinking: true },
         libraryMode: 'grid',
         activePostId: null,
         activeDrawerTab: 'trace',
@@ -4141,18 +4903,17 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
 
       function updateCounts() {
         const all = state.posts.length;
-        const agent = state.posts.filter(p => p.category === 'agent').length;
-        const cs = state.posts.filter(p => p.category === 'cs').length;
-        const projects = state.posts.filter(p => p.category === 'projects').length;
-
-        document.getElementById('nav-count-all').textContent = all;
-        document.getElementById('nav-count-agent').textContent = agent;
-        document.getElementById('nav-count-cs').textContent = cs;
-        document.getElementById('nav-count-projects').textContent = projects;
-        document.getElementById('proj-count-all').textContent = all;
-        document.getElementById('proj-count-agent').textContent = agent;
-        document.getElementById('proj-count-cs').textContent = cs;
-        document.getElementById('proj-count-projects').textContent = projects;
+        const navAll = document.getElementById('nav-count-all');
+        const projAll = document.getElementById('proj-count-all');
+        if (navAll) navAll.textContent = all;
+        if (projAll) projAll.textContent = all;
+        CATEGORY_KEYS.forEach(k => {
+          const cnt = state.posts.filter(p => p.category === k).length;
+          const navEl = document.getElementById('nav-count-' + k);
+          const projEl = document.getElementById('proj-count-' + k);
+          if (navEl) navEl.textContent = cnt;
+          if (projEl) projEl.textContent = cnt;
+        });
       }
 
       function buildSparklineSvg(values, color, idSuffix) {
@@ -4206,9 +4967,7 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
 
         const series = TREND_DATA[state.range];
         const sumTrend = series.labels.map((_, idx) =>
-          (state.project === 'all' || state.project === 'agent' ? series.agent[idx] : 0) +
-          (state.project === 'all' || state.project === 'cs' ? series.cs[idx] : 0) +
-          (state.project === 'all' || state.project === 'projects' ? series.projects[idx] : 0)
+          CATEGORY_KEYS.reduce((acc, k) => acc + ((state.project === 'all' || state.project === k) ? (series[k]?.[idx] || 0) : 0), 0)
         );
 
         const kpis = [
@@ -4287,7 +5046,7 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
         const plotH = H - pad.top - pad.bottom;
 
         // Effective active series respect both project filter & checkboxes
-        const activeKeys = ['agent', 'cs', 'projects'].filter(k =>
+        const activeKeys = CATEGORY_KEYS.filter(k =>
           state.visibleSeries[k] && (state.project === 'all' || state.project === k)
         );
 
@@ -4728,7 +5487,50 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
       /* =========================================================
          9. Articles Library, Analytics, About & Guestbook Views
          ========================================================= */
+      function splitDropCap(text) {
+        const clean = String(text || '').trim();
+        if (!clean) return { first: '', rest: '' };
+        const chars = Array.from(clean);
+        return { first: chars[0], rest: chars.slice(1).join('') };
+      }
+
       function renderLibrary() {
+        const volTag = document.getElementById('libraryVolumeTag');
+        if (volTag) {
+          const activeCats = new Set(state.posts.map(p => p.category)).size;
+          volTag.textContent = state.posts.length + ' 篇精编 · ' + activeCats + ' 大专栏';
+        }
+
+        // Render 6-column inline filter ribbon inside Articles Library
+        const ribbon = document.getElementById('libraryRibbon');
+        if (ribbon) {
+          const allActive = state.project === 'all';
+          const pillsHtml = [
+            `<button class="ribbon-pill ${allActive ? 'active' : ''}" data-ribbon-cat="all">
+              <span>全部专栏</span>
+              <span class="ribbon-count">${state.posts.length}</span>
+            </button>`
+          ].concat(CATEGORY_KEYS.map(k => {
+            const cnt = state.posts.filter(p => p.category === k).length;
+            const active = state.project === k;
+            return `<button class="ribbon-pill ${active ? 'active' : ''}" data-ribbon-cat="${k}">
+              <span class="cat-dot" style="background:${active ? 'currentColor' : 'var(' + CATEGORY_META[k].colorVar + ')'};"></span>
+              <span>${CATEGORY_META[k].label}</span>
+              <span class="ribbon-count">${cnt}</span>
+            </button>`;
+          })).join('');
+          ribbon.innerHTML = pillsHtml;
+          ribbon.querySelectorAll('[data-ribbon-cat]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.project = btn.dataset.ribbonCat;
+              state.tableCategory = 'all';
+              state.selectedKeyword = null;
+              syncControlsUI();
+              renderAll();
+            });
+          });
+        }
+
         const grid = document.getElementById('libraryGrid');
         grid.className = `library-grid ${state.libraryMode === 'list' ? 'list-mode' : ''}`;
         const list = getFilteredPosts(false);
@@ -4755,11 +5557,101 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
           return;
         }
 
-        grid.innerHTML = list.map(post => {
-          const cat = CATEGORY_META[post.category];
+        const cardsHtml = list.map((post, idx) => {
+          const cat = CATEGORY_META[post.category] || CATEGORY_META.agent;
           const words = countChineseAndWords(post.markdown);
+          const readMin = estimateReadMin(post.markdown);
+          const sections = extractHeadings(post.markdown).length;
+          const accentVars = `--card-accent: var(--accent-${post.category}); --card-accent-bg: var(--accent-${post.category}-bg); --card-accent-border: var(--accent-${post.category}-border);`;
+          const dc = splitDropCap(post.summary);
+
+          // Full-width Editorial Spotlight Hero Card for #1 item in Magazine Grid mode
+          if (state.libraryMode === 'grid' && idx === 0) {
+            const topKws = (post.keywords || []).slice(0, 4);
+            return `
+              <article class="post-hero-card" data-post-id="${post.id}" style="${accentVars}">
+                <div class="hero-main">
+                  <div class="hero-eyebrow">
+                    <span class="hero-featured-pill">本期焦点</span>
+                    <span class="cat-badge ${post.category}">
+                      <span class="cat-dot" style="background:currentColor;"></span>
+                      ${cat.label}
+                    </span>
+                    <span class="mono" style="font-size:12px; color:var(--text-muted);">${post.date}</span>
+                  </div>
+                  <h2 class="hero-title">${escapeHtml(post.title)}</h2>
+                  <p class="hero-excerpt">
+                    <span class="hero-dropcap">${escapeHtml(dc.first)}</span>${escapeHtml(dc.rest)}
+                  </p>
+                  <div class="inline-tags" style="margin-top:auto;">
+                    ${post.tags.map(t => `<span class="tag-chip" style="font-size:11.5px; padding:2px 8px;">#${escapeHtml(t)}</span>`).join('')}
+                  </div>
+                </div>
+                <div class="hero-aside">
+                  <div class="hero-stats-row">
+                    <div class="hero-stat-box">
+                      <span class="hero-stat-num tabular">${words.toLocaleString()}</span>
+                      <span class="hero-stat-lbl">正文字数 · ${sections} 节</span>
+                    </div>
+                    <div class="hero-stat-box">
+                      <span class="hero-stat-num tabular">${readMin} min</span>
+                      <span class="hero-stat-lbl">预计精读 · ${post.views[state.range]} 阅读</span>
+                    </div>
+                  </div>
+                  <div class="hero-kw-list">
+                    <div style="font-size:11px; font-weight:600; color:var(--text-muted);">核心概念权重</div>
+                    ${topKws.map(k => `
+                      <div class="hero-kw-row">
+                        <div style="display:flex; justify-content:space-between; gap:8px;">
+                          <span style="color:var(--text-primary); font-weight:500;">${escapeHtml(k.word)}</span>
+                          <span class="mono" style="color:var(--text-muted); font-size:11px;">${k.weight}</span>
+                        </div>
+                        <div class="hero-kw-bar">
+                          <div style="width:${k.weight}%; height:100%; background:var(--card-accent); border-radius:99px;"></div>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:4px;">
+                    <span class="mono" style="font-size:11.5px; color:var(--text-muted);">${post.id}</span>
+                    <span class="btn btn-primary btn-sm">展开全文与 Trace →</span>
+                  </div>
+                </div>
+              </article>
+            `;
+          }
+
+          // List mode editorial row
+          if (state.libraryMode === 'list') {
+            return `
+              <article class="card post-card" data-post-id="${post.id}" style="${accentVars}">
+                <div class="post-list-main">
+                  <div class="post-card-top" style="justify-content:flex-start; gap:10px;">
+                    <span class="cat-badge ${post.category}">
+                      <span class="cat-dot" style="background:currentColor;"></span>
+                      ${cat.label}
+                    </span>
+                    <span class="mono" style="font-size:11.5px; color:var(--text-muted);">${post.date}</span>
+                  </div>
+                  <h3 class="post-card-title">${escapeHtml(post.title)}</h3>
+                  <p class="post-card-excerpt">
+                    <span class="card-dropcap">${escapeHtml(dc.first)}</span>${escapeHtml(dc.rest)}
+                  </p>
+                </div>
+                <div class="post-list-right">
+                  <div class="inline-tags" style="justify-content:flex-end;">
+                    ${post.tags.slice(0, 3).map(t => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join('')}
+                  </div>
+                  <span class="tabular" style="font-size:12px; color:var(--text-muted);">${words.toLocaleString()} 字 · ${readMin} min</span>
+                  <span class="mono" style="font-size:12px; font-weight:600; color:var(--card-accent);">阅读全文 →</span>
+                </div>
+              </article>
+            `;
+          }
+
+          // 2-Column Editorial Magazine Card with Oversized Drop Cap & Big Bold Title
           return `
-            <article class="card post-card" data-post-id="${post.id}">
+            <article class="card post-card" data-post-id="${post.id}" style="${accentVars}">
               <div class="post-card-top">
                 <span class="cat-badge ${post.category}">
                   <span class="cat-dot" style="background:currentColor;"></span>
@@ -4768,19 +5660,22 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
                 <span class="mono" style="font-size:11.5px; color:var(--text-muted);">${post.date}</span>
               </div>
               <h3 class="post-card-title">${escapeHtml(post.title)}</h3>
-              <p class="post-card-excerpt">${escapeHtml(post.summary)}</p>
+              <p class="post-card-excerpt">
+                <span class="card-dropcap">${escapeHtml(dc.first)}</span>${escapeHtml(dc.rest)}
+              </p>
               <div class="inline-tags">
                 ${post.tags.map(t => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join('')}
               </div>
               <div class="post-card-footer">
-                <span class="tabular">${words.toLocaleString()} 字 · ${estimateReadMin(post.markdown)} 分钟阅读</span>
-                <span class="mono" style="color:var(--text-secondary);">打开 Trace →</span>
+                <span class="tabular">${words.toLocaleString()} 字 · ${readMin} 分钟阅读 · ${sections} 节</span>
+                <span class="mono" style="font-weight:600; color:var(--card-accent);">打开 Trace →</span>
               </div>
             </article>
           `;
         }).join('');
 
-        grid.querySelectorAll('.post-card').forEach(card => {
+        grid.innerHTML = cardsHtml;
+        grid.querySelectorAll('[data-post-id]').forEach(card => {
           card.addEventListener('click', () => openDrawer(card.dataset.postId));
         });
       }
@@ -4789,7 +5684,7 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
         // 1. Category breakdown
         const totalWords = state.posts.reduce((s, p) => s + countChineseAndWords(p.markdown), 0) || 1;
         const catEl = document.getElementById('catBreakdownList');
-        catEl.innerHTML = ['agent', 'cs', 'projects'].map(key => {
+        catEl.innerHTML = CATEGORY_KEYS.map(key => {
           const items = state.posts.filter(p => p.category === key);
           const words = items.reduce((s, p) => s + countChineseAndWords(p.markdown), 0);
           const pct = Math.round((words / totalWords) * 100);
@@ -5101,20 +5996,10 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
       }
 
       function syncControlsUI() {
-        const projLabels = {
-          all: '全部专栏 · my-blog',
-          agent: 'Agent 开发专栏',
-          cs: 'CS 基础与 408',
-          projects: '项目实战记录'
-        };
-        const projDotColors = {
-          all: 'var(--text-primary)',
-          agent: 'var(--accent-agent)',
-          cs: 'var(--accent-cs)',
-          projects: 'var(--accent-projects)'
-        };
-        document.getElementById('projectLabel').textContent = projLabels[state.project];
-        document.getElementById('projectDot').style.background = projDotColors[state.project];
+        const label = state.project === 'all' ? '全部专栏 · my-blog' : CATEGORY_META[state.project].label;
+        const dotColor = state.project === 'all' ? 'var(--text-primary)' : 'var(' + CATEGORY_META[state.project].colorVar + ')';
+        document.getElementById('projectLabel').textContent = label;
+        document.getElementById('projectDot').style.background = dotColor;
         document.querySelectorAll('.project-option').forEach(opt => {
           opt.classList.toggle('active', opt.dataset.project === state.project);
         });
