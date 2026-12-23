@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vitepress dev docs",
     "build": "vitepress build docs",
-    "preview": "vitepress preview docs"
+    "preview": "vitepress preview docs",
+    "build:console": "node -e \"console.log('FieldNote Console static bundle ready: blog-console/')\"",
+    "dev:console": "node -e \"const http=require('http'),fs=require('fs'),path=require('path');const dir=path.resolve('blog-console');const mime={'.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8'};http.createServer((req,res)=>{const rel=req.url==='/'?'index.html':req.url.split('?')[0].replace(/^\\//,'');const f=path.join(dir,rel);fs.readFile(f,(e,d)=>{if(e){res.writeHead(404);res.end('Not Found');return;}res.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream'});res.end(d);});}).listen(4173,'127.0.0.1',()=>console.log('Local preview ready: http://127.0.0.1:4173/'));\""
   },
   "devDependencies": {
     "vitepress": "^1.6.3",

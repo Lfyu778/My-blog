@@ -1,0 +1,4809 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Cpath d='M8 10h16M8 16h10M8 22h14' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='16' r='2.4' fill='%2360A5FA'/%3E%3C/svg%3E" />
+  <title>FieldNote Console — 个人技术博客与知识内容工作台</title>
+  <style>
+    /* =========================================================
+       Design System Tokens — Linear / Vercel / Stripe Inspired
+       Default: Crisp Light Mode (#FAFAFA / #FFFFFF / #E5E7EB)
+       ========================================================= */
+    :root {
+      --bg-page: #FAFAFA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F4F5F7;
+      --bg-hover: #F3F4F6;
+      --bg-active: #EEF0F4;
+      --bg-code: #F8F9FA;
+      --bg-drawer-backdrop: rgba(17, 24, 39, 0.24);
+
+      --border-default: #E5E7EB;
+      --border-subtle: #EFEFF2;
+      --border-strong: #D1D5DB;
+
+      --text-primary: #111827;
+      --text-secondary: #6B7280;
+      --text-muted: #9CA3AF;
+      --text-inverse: #FFFFFF;
+
+      --btn-primary-bg: #111827;
+      --btn-primary-hover: #1F2937;
+      --btn-primary-text: #FFFFFF;
+
+      /* Restrained semantic & series palette */
+      --accent-agent: #2563EB;
+      --accent-agent-bg: rgba(37, 99, 235, 0.08);
+      --accent-agent-border: rgba(37, 99, 235, 0.22);
+
+      --accent-cs: #059669;
+      --accent-cs-bg: rgba(5, 150, 105, 0.08);
+      --accent-cs-border: rgba(5, 150, 105, 0.22);
+
+      --accent-projects: #D97706;
+      --accent-projects-bg: rgba(217, 119, 6, 0.09);
+      --accent-projects-border: rgba(217, 119, 6, 0.24);
+
+      --status-success: #059669;
+      --status-success-bg: #ECFDF5;
+      --status-warn: #D97706;
+      --status-warn-bg: #FFFBEB;
+      --status-error: #DC2626;
+      --status-error-bg: #FEF2F2;
+
+      --shadow-popover: 0 4px 16px rgba(17, 24, 39, 0.08), 0 1px 3px rgba(17, 24, 39, 0.04);
+      --shadow-drawer: -12px 0 36px rgba(17, 24, 39, 0.10), -1px 0 0 rgba(17, 24, 39, 0.05);
+
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
+
+      --sidebar-w: 236px;
+      --sidebar-collapsed-w: 64px;
+      --topbar-h: 56px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #09090B;
+      --bg-surface: #111113;
+      --bg-subtle: #18181B;
+      --bg-hover: #1C1C20;
+      --bg-active: #232329;
+      --bg-code: #141417;
+      --bg-drawer-backdrop: rgba(0, 0, 0, 0.56);
+
+      --border-default: #27272A;
+      --border-subtle: #1E1E22;
+      --border-strong: #3F3F46;
+
+      --text-primary: #F4F4F5;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --text-inverse: #09090B;
+
+      --btn-primary-bg: #F4F4F5;
+      --btn-primary-hover: #E4E4E7;
+      --btn-primary-text: #09090B;
+
+      --accent-agent: #60A5FA;
+      --accent-agent-bg: rgba(96, 165, 250, 0.12);
+      --accent-agent-border: rgba(96, 165, 250, 0.28);
+
+      --accent-cs: #34D399;
+      --accent-cs-bg: rgba(52, 211, 153, 0.12);
+      --accent-cs-border: rgba(52, 211, 153, 0.28);
+
+      --accent-projects: #FBBF24;
+      --accent-projects-bg: rgba(251, 191, 36, 0.12);
+      --accent-projects-border: rgba(251, 191, 36, 0.28);
+
+      --status-success: #34D399;
+      --status-success-bg: rgba(16, 185, 129, 0.14);
+      --status-warn: #FBBF24;
+      --status-warn-bg: rgba(245, 158, 11, 0.14);
+      --status-error: #F87171;
+      --status-error-bg: rgba(239, 68, 68, 0.14);
+
+      --shadow-popover: 0 8px 28px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.05);
+      --shadow-drawer: -16px 0 48px rgba(0, 0, 0, 0.62);
+    }
+
+    /* =========================================================
+       Base Reset & Typography
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent-agent);
+      outline-offset: 1px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    /* =========================================================
+       App Shell Layout
+       ========================================================= */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Left Collapsible Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 30;
+      transition: width 220ms var(--ease-out), background-color 180ms ease, border-color 180ms ease;
+      overflow: hidden;
+    }
+
+    .sidebar.collapsed {
+      width: var(--sidebar-collapsed-w);
+    }
+
+    .sidebar-brand {
+      height: var(--topbar-h);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      white-space: nowrap;
+      opacity: 1;
+      transition: opacity 150ms ease;
+    }
+
+    .sidebar.collapsed .brand-meta,
+    .sidebar.collapsed .nav-section-label,
+    .sidebar.collapsed .nav-label,
+    .sidebar.collapsed .nav-count,
+    .sidebar.collapsed .sidebar-footer-info {
+      opacity: 0;
+      pointer-events: none;
+      width: 0;
+      overflow: hidden;
+    }
+
+    .brand-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 14px 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-section-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 4px 10px 6px;
+      white-space: nowrap;
+    }
+
+    .nav-item {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease;
+      position: relative;
+      text-align: left;
+      width: 100%;
+    }
+
+    .sidebar.collapsed .nav-item {
+      justify-content: center;
+      padding: 0;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--bg-active);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      bottom: 7px;
+      width: 2.5px;
+      border-radius: 0 2px 2px 0;
+      background: var(--text-primary);
+    }
+
+    .nav-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: inherit;
+    }
+
+    .nav-label {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-count {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      background: var(--bg-subtle);
+      padding: 1px 6px;
+      border-radius: 99px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .cat-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      padding: 12px 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .sidebar.collapsed .sidebar-footer {
+      justify-content: center;
+      padding: 12px 0;
+    }
+
+    .author-avatar-mini {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-subtle);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .sidebar-footer-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .author-name-mini {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .author-role-mini {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =========================================================
+       Main Column & Sticky Global Topbar
+       ========================================================= */
+    .main-column {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: var(--topbar-h);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-default);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    [data-theme="dark"] .icon-btn {
+      color: #D4D4D8;
+    }
+
+    /* Custom Project Switcher Dropdown */
+    .project-switcher {
+      position: relative;
+    }
+
+    .project-trigger {
+      height: 32px;
+      padding: 0 10px 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: border-color 140ms ease, background-color 140ms ease;
+      white-space: nowrap;
+    }
+
+    .project-trigger:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .project-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 240px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-popover);
+      padding: 5px;
+      display: none;
+      z-index: 50;
+    }
+
+    .project-menu.open {
+      display: block;
+    }
+
+    .project-menu-header {
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 6px 8px 4px;
+      font-weight: 500;
+    }
+
+    .project-option {
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      text-align: left;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .project-option:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .project-option.active {
+      background: var(--bg-active);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .project-option-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Segmented Time Range Switcher */
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      height: 32px;
+    }
+
+    .segmented-btn {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background-color 140ms ease, color 140ms ease;
+      white-space: nowrap;
+    }
+
+    .segmented-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .segmented-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.06);
+    }
+
+    /* Global Search Input */
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 240px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      width: 14px;
+      height: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 32px;
+      padding: 0 42px 0 31px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      background: var(--bg-page);
+      font-size: 12.5px;
+      color: var(--text-primary);
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
+      outline: none;
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 7px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 4px;
+      padding: 1px 5px;
+      pointer-events: none;
+    }
+
+    /* Buttons */
+    .btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border: 1px solid transparent;
+    }
+
+    .btn-primary:hover {
+      background: var(--btn-primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-default);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-sm {
+      height: 28px;
+      padding: 0 9px;
+      font-size: 12px;
+    }
+
+    /* =========================================================
+       Main Content Container & Views
+       ========================================================= */
+    .content-wrap {
+      padding: 22px 24px 36px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .view-section {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .view-section.active {
+      display: flex;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .page-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .active-filters-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 99px;
+      font-size: 12px;
+      background: var(--accent-agent-bg);
+      color: var(--accent-agent);
+      border: 1px solid var(--accent-agent-border);
+      font-weight: 500;
+    }
+
+    .filter-pill button {
+      display: inline-flex;
+      align-items: center;
+      color: inherit;
+      opacity: 0.75;
+    }
+    .filter-pill button:hover {
+      opacity: 1;
+    }
+
+    /* =========================================================
+       Card Primitive
+       ========================================================= */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .card-body {
+      padding: 16px 18px;
+    }
+
+    /* =========================================================
+       KPI 4-Card Grid
+       ========================================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kpi-badge {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .kpi-badge.positive {
+      background: var(--status-success-bg);
+      color: var(--status-success);
+    }
+
+    .kpi-badge.warn {
+      background: var(--status-warn-bg);
+      color: var(--status-warn);
+    }
+
+    .kpi-badge.neutral {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .kpi-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kpi-value-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .kpi-value {
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-sparkline {
+      width: 74px;
+      height: 30px;
+      flex-shrink: 0;
+      overflow: visible;
+    }
+
+    /* =========================================================
+       Main Two-Column Charts Section
+       ========================================================= */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .chart-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .series-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-page);
+      transition: border-color 120ms ease, color 120ms ease, opacity 120ms ease;
+    }
+
+    .series-toggle:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .series-toggle.unchecked {
+      opacity: 0.48;
+    }
+
+    .series-toggle input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .series-check {
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      border: 1.5px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+
+    .series-toggle.checked .series-check {
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+
+    .trend-stage {
+      position: relative;
+      width: 100%;
+      height: 276px;
+    }
+
+    .trend-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      top: 12px;
+      left: 0;
+      min-width: 184px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-popover);
+      padding: 10px 12px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 120ms ease, transform 120ms ease;
+      z-index: 15;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tooltip-date {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tooltip-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      padding: 2px 0;
+    }
+
+    .tooltip-row-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+    }
+
+    .tooltip-row-val {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .chart-legend-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    /* Keyword Cloud Card */
+    .wordcloud-stage {
+      position: relative;
+      width: 100%;
+      height: 276px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wordcloud-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .cloud-word {
+      cursor: pointer;
+      transition: opacity 140ms ease;
+      user-select: none;
+    }
+
+    .cloud-word:hover {
+      opacity: 1 !important;
+    }
+
+    .cloud-tooltip {
+      position: absolute;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-popover);
+      padding: 6px 10px;
+      font-size: 11.5px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 110ms ease;
+      z-index: 15;
+      white-space: nowrap;
+    }
+
+    .cloud-tooltip.visible {
+      opacity: 1;
+    }
+
+    /* =========================================================
+       Recent Uploads / Content Log Table
+       ========================================================= */
+    .table-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .filter-tab {
+      height: 27px;
+      padding: 0 9px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+
+    .filter-tab:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .filter-tab.active {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-default);
+      font-weight: 600;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 760px;
+    }
+
+    .data-table th {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-default);
+      background: var(--bg-page);
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+      font-size: 13px;
+    }
+
+    .data-table tbody tr {
+      cursor: pointer;
+      transition: background-color 120ms ease;
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:hover {
+      background: var(--bg-hover);
+    }
+
+    .data-table tbody tr.selected-row {
+      background: var(--bg-active);
+    }
+
+    .ts-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      white-space: nowrap;
+    }
+
+    .ts-main {
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+
+    .ts-rel {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .article-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      max-width: 440px;
+    }
+
+    .article-cell-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .article-cell-excerpt {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .cat-badge.agent {
+      background: var(--accent-agent-bg);
+      color: var(--accent-agent);
+      border-color: var(--accent-agent-border);
+    }
+
+    .cat-badge.cs {
+      background: var(--accent-cs-bg);
+      color: var(--accent-cs);
+      border-color: var(--accent-cs-border);
+    }
+
+    .cat-badge.projects {
+      background: var(--accent-projects-bg);
+      color: var(--accent-projects);
+      border-color: var(--accent-projects-border);
+    }
+
+    .inline-tags {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .tag-chip {
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .status-pill.published {
+      background: var(--status-success-bg);
+      color: var(--status-success);
+    }
+
+    .status-pill.featured {
+      background: var(--accent-agent-bg);
+      color: var(--accent-agent);
+    }
+
+    .status-pill.updated {
+      background: var(--status-warn-bg);
+      color: var(--status-warn);
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .row-action-btn {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+
+    .row-action-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .empty-state {
+      padding: 44px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================
+       Articles Library View
+       ========================================================= */
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .library-grid.list-mode {
+      grid-template-columns: 1fr;
+    }
+
+    .post-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+      position: relative;
+    }
+
+    .post-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface);
+    }
+
+    .post-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .post-card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+
+    .post-card-excerpt {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .post-card-footer {
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================
+       Analytics View
+       ========================================================= */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .cat-bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cat-bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cat-bar-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+
+    .cat-bar-track {
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .cat-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 360ms var(--ease-out);
+    }
+
+    .heatmap-wrap {
+      overflow-x: auto;
+      padding: 6px 0;
+    }
+
+    /* =========================================================
+       About & Guestbook View
+       ========================================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .profile-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
+    }
+
+    .profile-avatar-lg {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-subtle);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .tech-stack-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .tech-pill {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-page);
+      color: var(--text-primary);
+    }
+
+    .guestbook-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      border: 1px solid var(--border-default);
+      background: var(--bg-page);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 13px;
+      color: var(--text-primary);
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
+      outline: none;
+    }
+
+    .form-textarea {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .guestbook-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gb-item {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .gb-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    /* =========================================================
+       Right Slide-over Trace & Article Detail Drawer
+       ========================================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-drawer-backdrop);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+      z-index: 60;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(680px, 94vw);
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-default);
+      box-shadow: var(--shadow-drawer);
+      transform: translateX(100%);
+      transition: transform 260ms var(--ease-out), background-color 180ms ease;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+      background: var(--bg-surface);
+    }
+
+    .drawer-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .trace-id-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .trace-id-code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .drawer-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .drawer-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .drawer-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding: 12px 20px;
+      background: var(--bg-page);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .meta-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-cell-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .meta-cell-val {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .drawer-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      flex-shrink: 0;
+    }
+
+    .drawer-tab {
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 120ms ease, border-color 120ms ease;
+    }
+
+    .drawer-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .drawer-tab.active {
+      color: var(--text-primary);
+      font-weight: 600;
+      border-bottom-color: var(--text-primary);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .drawer-panel {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .drawer-panel.active {
+      display: flex;
+    }
+
+    .drawer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Keyword Weight List inside Drawer */
+    .kw-weight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .kw-weight-item {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      transition: border-color 120ms ease;
+    }
+
+    .kw-weight-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .kw-weight-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .kw-weight-bar {
+      height: 4px;
+      background: var(--bg-active);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .kw-weight-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--accent-agent);
+    }
+
+    /* Trace Waterfall Timeline */
+    .trace-waterfall {
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .trace-span-row {
+      display: grid;
+      grid-template-columns: 152px 1fr 56px;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 12px;
+    }
+
+    .trace-span-row:last-child {
+      border-bottom: none;
+    }
+
+    .trace-span-name {
+      color: var(--text-primary);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .trace-bar-track {
+      position: relative;
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 3px;
+    }
+
+    .trace-bar-seg {
+      position: absolute;
+      top: 1px;
+      bottom: 1px;
+      border-radius: 2px;
+    }
+
+    .trace-span-ms {
+      text-align: right;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+    }
+
+    /* Outline Tree */
+    .outline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      background: var(--bg-page);
+    }
+
+    .outline-item {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      padding: 3px 6px;
+      border-radius: 4px;
+      text-align: left;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .outline-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .outline-item.lvl-3 {
+      padding-left: 20px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Related Articles inside Drawer */
+    .related-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .related-item {
+      padding: 9px 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: border-color 120ms ease, background-color 120ms ease;
+    }
+
+    .related-item:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+    }
+
+    /* Rendered Markdown Prose */
+    .md-prose {
+      color: var(--text-primary);
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+
+    .md-prose h1 {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .md-prose h2 {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin: 22px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border-subtle);
+      letter-spacing: -0.01em;
+    }
+
+    .md-prose h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 16px 0 6px;
+    }
+
+    .md-prose p {
+      margin: 8px 0;
+      color: var(--text-primary);
+    }
+
+    .md-prose ul, .md-prose ol {
+      margin: 8px 0;
+      padding-left: 20px;
+    }
+
+    .md-prose li {
+      margin: 4px 0;
+    }
+
+    .md-prose strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .md-prose code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .md-prose pre {
+      background: var(--bg-code);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      overflow-x: auto;
+      margin: 12px 0;
+      line-height: 1.55;
+    }
+
+    .md-prose pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 12px;
+    }
+
+    .md-prose table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 12.5px;
+    }
+
+    .md-prose th, .md-prose td {
+      border: 1px solid var(--border-default);
+      padding: 7px 10px;
+      text-align: left;
+    }
+
+    .md-prose th {
+      background: var(--bg-subtle);
+      font-weight: 600;
+    }
+
+    .raw-md-box {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      background: var(--bg-code);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text-primary);
+    }
+
+    /* Modal for Creating New Post */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-drawer-backdrop);
+      display: none;
+      place-items: center;
+      z-index: 80;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-card {
+      width: min(560px, 100%);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-popover);
+      overflow: hidden;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field-label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Toast Notification */
+    .toast-host {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-popover);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: toastIn 200ms var(--ease-out);
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       Responsive Adjustments
+       ========================================================= */
+    @media (max-width: 1180px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+      .library-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .analytics-grid, .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar {
+        padding: 0 16px;
+        gap: 8px;
+      }
+      .topbar-left, .topbar-right {
+        gap: 7px;
+      }
+      .search-box {
+        width: 168px;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        width: var(--sidebar-collapsed-w);
+      }
+      .sidebar .brand-meta,
+      .sidebar .nav-section-label,
+      .sidebar .nav-label,
+      .sidebar .nav-count,
+      .sidebar .sidebar-footer-info {
+        opacity: 0;
+        width: 0;
+        overflow: hidden;
+      }
+      .sidebar .nav-item {
+        justify-content: center;
+        padding: 0;
+      }
+      .search-box {
+        width: 150px;
+      }
+      .topbar {
+        padding: 0 14px;
+      }
+      .content-wrap {
+        padding: 16px 14px 28px;
+      }
+      .library-grid {
+        grid-template-columns: 1fr;
+      }
+      .drawer-meta-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== LEFT COLLAPSIBLE SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16M4 12h10M4 18h14" />
+            <circle cx="19" cy="12" r="2" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <span class="brand-name">FieldNote Console</span>
+          <span class="brand-sub">lfyu778 · 技术博客工作台</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-section-label">工作台视图</div>
+          <button class="nav-item active" data-view="overview" title="总览看板">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            <span class="nav-label">总览看板</span>
+          </button>
+          <button class="nav-item" data-view="articles" title="文章库">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="8" y1="13" x2="16" y2="13" />
+              <line x1="8" y1="17" x2="13" y2="17" />
+            </svg>
+            <span class="nav-label">文章库</span>
+            <span class="nav-count tabular" id="nav-count-all">9</span>
+          </button>
+          <button class="nav-item" data-view="analytics" title="知识图谱与统计">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18" />
+              <path d="m7 14 4-4 4 3 5-6" />
+            </svg>
+            <span class="nav-label">知识图谱与统计</span>
+          </button>
+          <button class="nav-item" data-view="about" title="关于与留言板">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M5 20a7 7 0 0 1 14 0" />
+            </svg>
+            <span class="nav-label">关于与留言板</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-section-label">专栏快捷筛选</div>
+          <button class="nav-item" data-quick-cat="agent" title="Agent 开发">
+            <span class="cat-dot" style="background: var(--accent-agent);"></span>
+            <span class="nav-label">Agent 开发</span>
+            <span class="nav-count tabular" id="nav-count-agent">4</span>
+          </button>
+          <button class="nav-item" data-quick-cat="cs" title="CS 基础">
+            <span class="cat-dot" style="background: var(--accent-cs);"></span>
+            <span class="nav-label">CS 基础</span>
+            <span class="nav-count tabular" id="nav-count-cs">3</span>
+          </button>
+          <button class="nav-item" data-quick-cat="projects" title="项目实战">
+            <span class="cat-dot" style="background: var(--accent-projects);"></span>
+            <span class="nav-label">项目实战</span>
+            <span class="nav-count tabular" id="nav-count-projects">2</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="author-avatar-mini" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5" opacity="0.25" />
+            <path d="M7 15.5c1.5-2.8 3.8-4.2 7-4.2 1.1 0 2.1.2 3 .6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            <circle cx="9.5" cy="9" r="1.5" fill="currentColor" />
+            <circle cx="15" cy="9" r="1.5" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="sidebar-footer-info">
+          <span class="author-name-mini">罗非鱼778</span>
+          <span class="author-role-mini">CS 本科 · 写下即思考</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN COLUMN ==================== -->
+    <div class="main-column">
+      <!-- TOP GLOBAL TOOLBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="sidebarToggleBtn" title="折叠 / 展开导航栏" aria-label="折叠导航栏">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <line x1="9" y1="4" x2="9" y2="20" />
+            </svg>
+          </button>
+
+          <!-- Project / Column Switcher Dropdown -->
+          <div class="project-switcher" id="projectSwitcher">
+            <button class="project-trigger" id="projectTrigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="cat-dot" id="projectDot" style="background: var(--text-primary);"></span>
+              <span id="projectLabel">全部专栏 · my-blog</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="project-menu" id="projectMenu" role="listbox">
+              <div class="project-menu-header">切换博客专栏 / 项目空间</div>
+              <button class="project-option active" data-project="all">
+                <span class="project-option-left">
+                  <span class="cat-dot" style="background: var(--text-primary);"></span>
+                  <span>全部专栏 · my-blog</span>
+                </span>
+                <span class="mono" style="font-size:11px; color:var(--text-muted);" id="proj-count-all">9</span>
+              </button>
+              <button class="project-option" data-project="agent">
+                <span class="project-option-left">
+                  <span class="cat-dot" style="background: var(--accent-agent);"></span>
+                  <span>Agent 开发专栏</span>
+                </span>
+                <span class="mono" style="font-size:11px; color:var(--text-muted);" id="proj-count-agent">4</span>
+              </button>
+              <button class="project-option" data-project="cs">
+                <span class="project-option-left">
+                  <span class="cat-dot" style="background: var(--accent-cs);"></span>
+                  <span>CS 基础与 408</span>
+                </span>
+                <span class="mono" style="font-size:11px; color:var(--text-muted);" id="proj-count-cs">3</span>
+              </button>
+              <button class="project-option" data-project="projects">
+                <span class="project-option-left">
+                  <span class="cat-dot" style="background: var(--accent-projects);"></span>
+                  <span>项目实战记录</span>
+                </span>
+                <span class="mono" style="font-size:11px; color:var(--text-muted);" id="proj-count-projects">2</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Time Range Segmented Control -->
+          <div class="segmented" role="group" aria-label="时间范围">
+            <button class="segmented-btn" data-range="24h">24 小时</button>
+            <button class="segmented-btn" data-range="7d">7 天</button>
+            <button class="segmented-btn active" data-range="30d">30 天</button>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" class="search-input" id="globalSearch" placeholder="搜索文章、关键词、标签..." autocomplete="off" />
+            <span class="search-kbd">/</span>
+          </div>
+
+          <button class="btn btn-primary" id="exportMdBtn" title="导出当前筛选范围为 Markdown 文档">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>导出 MD</span>
+          </button>
+
+          <button class="icon-btn" id="themeToggleBtn" title="切换浅色 / 深色模式" aria-label="切换浅色或深色模式">
+            <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN SCROLLABLE WORKSPACE -->
+      <main class="content-wrap">
+        <!-- ==================== VIEW 1: OVERVIEW DASHBOARD ==================== -->
+        <section class="view-section active" id="view-overview">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">总览看板</h1>
+              <p class="page-desc" id="overviewSubtitle">统计区间：近 30 天 · Agent 开发 / CS 基础 / 项目实战内容监控与发布流水</p>
+            </div>
+            <div class="active-filters-bar" id="activeFiltersBar"></div>
+          </div>
+
+          <!-- 4 Core KPI Cards -->
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <!-- Two-Column Main Charts Area -->
+          <div class="charts-grid">
+            <!-- Left: Publishing Trend & Upload Bar Chart -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <span class="card-title">内容发布趋势与上传频次</span>
+                  <span class="card-subtitle" id="trendSubtitle">折线表示各分类阅读与活跃趋势，柱体表示文章上传 / 修订次数</span>
+                </div>
+                <div class="chart-controls" id="seriesControls">
+                  <label class="series-toggle checked" data-series="agent">
+                    <input type="checkbox" checked />
+                    <span class="series-check" style="background: var(--accent-agent);">
+                      <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="2 6 5 9 10 3"/></svg>
+                    </span>
+                    <span>Agent 开发</span>
+                  </label>
+                  <label class="series-toggle checked" data-series="cs">
+                    <input type="checkbox" checked />
+                    <span class="series-check" style="background: var(--accent-cs);">
+                      <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="2 6 5 9 10 3"/></svg>
+                    </span>
+                    <span>CS 基础</span>
+                  </label>
+                  <label class="series-toggle checked" data-series="projects">
+                    <input type="checkbox" checked />
+                    <span class="series-check" style="background: var(--accent-projects);">
+                      <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="2 6 5 9 10 3"/></svg>
+                    </span>
+                    <span>项目实战</span>
+                  </label>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="trend-stage" id="trendStage">
+                  <svg class="trend-svg" id="trendSvg" viewBox="0 0 680 276" preserveAspectRatio="none"></svg>
+                  <div class="chart-tooltip" id="trendTooltip"></div>
+                </div>
+                <div class="chart-legend-note">
+                  <span>悬停图表查看各时间点精准阅读量与上传明细</span>
+                  <span class="mono" id="trendSummaryStat">峰值活跃 0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Interactive Keyword Cloud -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <span class="card-title">核心关键词词云</span>
+                  <span class="card-subtitle">按正文权重与出现频次生成，点击任意词过滤下方文章</span>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="resetCloudFilterBtn" style="display:none;">清除词云筛选</button>
+              </div>
+              <div class="card-body">
+                <div class="wordcloud-stage" id="wordcloudStage">
+                  <svg class="wordcloud-svg" id="wordcloudSvg" viewBox="0 0 430 276"></svg>
+                  <div class="cloud-tooltip" id="cloudTooltip"></div>
+                </div>
+                <div class="chart-legend-note">
+                  <span id="cloudCountStat">共索引 0 个高频技术关键词</span>
+                  <span>颜色对应主属专栏</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom: Recent Uploads / Content Stream Table -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="card-title">最新上传与发布日志</span>
+                <span class="card-subtitle">点击任意一行文章，右侧滑出 Trace 详情、关键词解析与全文阅读面板</span>
+              </div>
+              <div class="table-toolbar">
+                <div class="filter-tab-group" id="tableCatTabs">
+                  <button class="filter-tab active" data-tab-cat="all">全部</button>
+                  <button class="filter-tab" data-tab-cat="agent">Agent 开发</button>
+                  <button class="filter-tab" data-tab-cat="cs">CS 基础</button>
+                  <button class="filter-tab" data-tab-cat="projects">项目实战</button>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="openNewPostBtn">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  <span>上传新文章</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 174px;">上传时间戳</th>
+                    <th>最新上传内容与摘要</th>
+                    <th style="width: 118px;">分类</th>
+                    <th style="width: 126px;">字数 / 耗时</th>
+                    <th style="width: 96px;">状态</th>
+                    <th style="width: 132px; text-align: right;">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="logsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: ARTICLES LIBRARY ==================== -->
+        <section class="view-section" id="view-articles">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">文章库</h1>
+              <p class="page-desc">浏览、筛选并阅读全部已归档的 Markdown 技术笔记，支持在线新增与单篇导出</p>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="segmented" role="group" aria-label="布局模式">
+                <button class="segmented-btn active" data-lib-mode="grid">卡片</button>
+                <button class="segmented-btn" data-lib-mode="list">列表</button>
+              </div>
+              <button class="btn btn-primary" id="openNewPostBtn2">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>撰写 / 上传文章</span>
+              </button>
+            </div>
+          </div>
+          <div class="library-grid" id="libraryGrid"></div>
+        </section>
+
+        <!-- ==================== VIEW 3: ANALYTICS & KNOWLEDGE GRAPH ==================== -->
+        <section class="view-section" id="view-analytics">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">知识图谱与统计</h1>
+              <p class="page-desc">从专栏占比、写作频次热力图与高频标签维度审视个人知识库结构</p>
+            </div>
+          </div>
+
+          <div class="analytics-grid">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <span class="card-title">专栏体量分布</span>
+                  <span class="card-subtitle">按文章篇数与 Markdown 总字数统计</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="cat-bar-list" id="catBreakdownList"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <span class="card-title">近 16 周写作提交热力图</span>
+                  <span class="card-subtitle">每次深色方块代表笔记提交与修订活跃度</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="heatmap-wrap" id="heatmapWrap"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="card-title">文章体量与章节结构对比</span>
+                <span class="card-subtitle">点击任意条目直接打开详情抽屉阅读</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="articleSizeChart"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: ABOUT & GUESTBOOK ==================== -->
+        <section class="view-section" id="view-about">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">关于与留言板</h1>
+              <p class="page-desc">作者档案、技术栈、博客演进记录与本地持久化留言区</p>
+            </div>
+          </div>
+
+          <div class="about-grid">
+            <div class="card">
+              <div class="card-body">
+                <div class="profile-hero">
+                  <div class="profile-avatar-lg">
+                    <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                      <rect x="2" y="2" width="32" height="32" rx="8" stroke="currentColor" stroke-width="1.4" opacity="0.22"/>
+                      <path d="M9 23c2.4-4 6-6 11-6 2 0 4 .4 6 1.2" stroke="var(--accent-agent)" stroke-width="2" stroke-linecap="round"/>
+                      <circle cx="13.5" cy="13.5" r="2.2" fill="var(--text-primary)"/>
+                      <circle cx="22.5" cy="13.5" r="2.2" fill="var(--text-primary)"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h2 style="font-size:17px; font-weight:600;">罗非鱼778</h2>
+                    <p style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">岭南师范学院 · 计算机科学与技术（2024 级）</p>
+                    <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">方向：Go 后端工程 · AI Agent 开发 · 408 计算机基础</p>
+                  </div>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:14px; font-size:13px; color:var(--text-secondary); line-height:1.7;">
+                  <div>
+                    <div style="font-weight:600; color:var(--text-primary); margin-bottom:4px;">我在做什么</div>
+                    <p>正在系统推进 Go 后端技术栈与大模型应用落地——从提示词工程、RAG 检索增强到单 Agent 最小闭环与多智能体协作，同时夯实操作系统、计算机网络等 408 核心基础。</p>
+                  </div>
+                  <div>
+                    <div style="font-weight:600; color:var(--text-primary); margin-bottom:4px;">写作信条</div>
+                    <p>写博客的目的不是展示，而是为了<strong>写下即思考</strong>。把复杂系统拆成可验证的概念模型、对照表与可执行步骤，才算真正弄懂。</p>
+                  </div>
+                  <div>
+                    <div style="font-weight:600; color:var(--text-primary);">核心技术栈</div>
+                    <div class="tech-stack-list">
+                      <span class="tech-pill">Go</span>
+                      <span class="tech-pill">C / C++</span>
+                      <span class="tech-pill">Python</span>
+                      <span class="tech-pill">JavaSE</span>
+                      <span class="tech-pill">TypeScript</span>
+                      <span class="tech-pill">MySQL</span>
+                      <span class="tech-pill">AI Agent / RAG</span>
+                      <span class="tech-pill">Linux & Git</span>
+                    </div>
+                  </div>
+                  <div style="padding-top:10px; border-top:1px solid var(--border-subtle); display:flex; gap:16px; flex-wrap:wrap; font-size:12.5px;">
+                    <span>邮箱：<span class="mono" style="color:var(--text-primary);">llhu13@163.com</span></span>
+                    <span>GitHub：<span class="mono" style="color:var(--text-primary);">github.com/lfyu778</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <span class="card-title">留言板</span>
+                  <span class="card-subtitle">留下你的想法、技术交流或改进建议（保存在本地浏览器）</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <form class="guestbook-form" id="guestbookForm">
+                  <input type="text" class="form-input" id="gbAuthor" placeholder="你的昵称（例如：路过的后端同学）" required maxlength="32" />
+                  <textarea class="form-textarea" id="gbMessage" placeholder="写下你想讨论的问题或建议..." required maxlength="360"></textarea>
+                  <div style="display:flex; justify-content:flex-end;">
+                    <button type="submit" class="btn btn-primary btn-sm">发布留言</button>
+                  </div>
+                </form>
+                <div class="guestbook-list" id="guestbookList"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== RIGHT SLIDE-OVER TRACE & ARTICLE DRAWER ==================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="detailDrawer" aria-hidden="true" aria-label="文章详情与 Trace 抽屉">
+    <div class="drawer-header">
+      <div class="drawer-header-top">
+        <div class="trace-id-group">
+          <span class="trace-id-code" id="drawerTraceId">DOC-20260806-01</span>
+          <span class="cat-badge agent" id="drawerCatBadge">Agent 开发</span>
+          <span class="status-pill published" id="drawerStatusPill">已发布</span>
+        </div>
+        <div class="drawer-actions">
+          <button class="btn btn-secondary btn-sm" id="drawerCopyMdBtn">复制 MD</button>
+          <button class="btn btn-primary btn-sm" id="drawerExportMdBtn">导出 .md</button>
+          <button class="icon-btn" id="drawerCloseBtn" title="关闭 (Esc)" aria-label="关闭抽屉" style="width:28px; height:28px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <h2 class="drawer-title" id="drawerTitle">文章标题</h2>
+    </div>
+
+    <div class="drawer-meta-strip" id="drawerMetaStrip"></div>
+
+    <div class="drawer-tabs" role="tablist">
+      <button class="drawer-tab active" data-drawer-tab="trace" role="tab">关键词与 Trace 详情</button>
+      <button class="drawer-tab" data-drawer-tab="reader" role="tab">全文排版阅读</button>
+      <button class="drawer-tab" data-drawer-tab="raw" role="tab">Markdown 源码</button>
+    </div>
+
+    <div class="drawer-body" id="drawerBody">
+      <div class="drawer-panel active" id="drawer-panel-trace"></div>
+      <div class="drawer-panel" id="drawer-panel-reader"></div>
+      <div class="drawer-panel" id="drawer-panel-raw"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== NEW ARTICLE UPLOAD MODAL ==================== -->
+  <div class="modal-backdrop" id="newPostModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="newPostModalTitle">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="card-title" id="newPostModalTitle">上传新 Markdown 文章</span>
+          <span class="card-subtitle">发布后将实时同步至 KPI、趋势图、关键词词云与日志表格</span>
+        </div>
+        <button class="icon-btn" id="closeNewPostModal" style="width:28px; height:28px;" aria-label="关闭弹窗">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="newPostForm">
+        <div class="modal-body">
+          <label class="field-label">
+            文章标题
+            <input type="text" class="form-input" id="npTitle" placeholder="例如：Go 并发调度 GMP 模型深度解析" required />
+          </label>
+          <div class="form-row-2">
+            <label class="field-label">
+              所属专栏
+              <select class="form-select" id="npCategory">
+                <option value="agent">Agent 开发</option>
+                <option value="cs">CS 基础</option>
+                <option value="projects">项目实战</option>
+              </select>
+            </label>
+            <label class="field-label">
+              标签（英文逗号分隔）
+              <input type="text" class="form-input" id="npTags" placeholder="Go, 并发, GMP, 后端" required />
+            </label>
+          </div>
+          <label class="field-label">
+            一句话摘要
+            <input type="text" class="form-input" id="npSummary" placeholder="用一句精炼的话概括本文核心机制或收获" required />
+          </label>
+          <label class="field-label">
+            Markdown 正文
+            <textarea class="form-textarea" id="npBody" style="min-height:130px; font-family:var(--font-mono); font-size:12px;" placeholder="## 核心思路&#10;&#10;在这里输入 Markdown 正文，支持标题、列表、表格与代码块..." required></textarea>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelNewPostBtn">取消</button>
+          <button type="submit" class="btn btn-primary">发布并写入看板</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Host -->
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. Real Blog Dataset (Migrated from docs/posts/*)
+         ========================================================= */
+      const CATEGORY_META = {
+        agent: { label: 'Agent 开发', colorVar: '--accent-agent', hexLight: '#2563EB', hexDark: '#60A5FA' },
+        cs: { label: 'CS 基础', colorVar: '--accent-cs', hexLight: '#059669', hexDark: '#34D399' },
+        projects: { label: '项目实战', colorVar: '--accent-projects', hexLight: '#D97706', hexDark: '#FBBF24' }
+      };
+
+      const SEED_POSTS = [
+        {
+          id: 'DOC-20260806-AG01',
+          slug: 'agent-concept-model',
+          title: 'AI Agent 概念模型：从大模型到完整系统',
+          date: '2026-08-06',
+          timestamp: '2026-08-06 21:42:18',
+          relTime: '最新上传',
+          category: 'agent',
+          status: 'featured',
+          statusLabel: '精选置顶',
+          tags: ['Agent', 'AI', '概念模型', '系统设计'],
+          keywords: [
+            { word: 'AI Agent', weight: 98 },
+            { word: '五层概念模型', weight: 90 },
+            { word: 'ReAct', weight: 86 },
+            { word: '长期记忆', weight: 82 },
+            { word: 'Reflexion', weight: 76 },
+            { word: '工具层', weight: 72 },
+            { word: '上下文更新', weight: 68 },
+            { word: 'Plan-and-Execute', weight: 64 }
+          ],
+          views: { '24h': 64, '7d': 312, '30d': 894 },
+          summary: '把 Agent 拆成感知、决策、记忆、工具、行动五层，理解状态如何流转与系统边界在哪里。',
+          traceSpans: [
+            { name: 'Frontmatter 元数据解析', start: 0, dur: 4, color: 'agent' },
+            { name: 'Markdown AST 语法树构建', start: 4, dur: 14, color: 'agent' },
+            { name: 'ASCII 架构图与表格渲染', start: 18, dur: 11, color: 'cs' },
+            { name: '关键词 TF 权重索引提取', start: 29, dur: 9, color: 'projects' },
+            { name: '静态产物校验与边节点分发', start: 38, dur: 13, color: 'cs' }
+          ],
+          markdown: `# AI Agent 概念模型：从大模型到完整系统
+
+上一篇聊了 Agent 的宏观定义，这一篇把它拆成一张可以落地设计的概念模型：一个 Agent 到底由哪些模块组成，状态如何流转，边界在哪里。
+
+## 一句话模型
+
+**Agent = 目标驱动 + 感知环境 + 记忆状态 + 工具行动 + 反馈闭环。**
+
+大模型只负责其中一部分：把当前状态转成下一步决策。真正的 Agent 系统，是围绕模型搭出来的一个可执行、可观察、可迭代的循环。
+
+## 五层概念模型
+
+一个典型的 Agent 可以抽象成五层：
+
+| 层级 | 职责 | 关键问题 |
+|------|------|---------|
+| 感知层 | 接收用户输入、环境状态、外部数据 | 什么信息进入上下文？如何清洗和结构化？ |
+| 决策层 | 理解意图、生成规划、选择动作 | 用一次调用还是多轮推理？如何约束输出？ |
+| 记忆层 | 保存短期上下文与长期经验 | 哪些需要遗忘？哪些需要持久化？ |
+| 工具层 | 调用 API、搜索、执行代码、读写文件 | 工具如何描述？参数如何校验？错误如何恢复？ |
+| 行动层 | 把决策变成真实动作并返回结果 | 动作是否幂等？失败如何重试？权限如何控制？ |
+
+这五层不是流水线，而是同一个循环里的不同侧面。
+
+## 核心循环：感知 → 规划 → 行动 → 观察 → 反思
+
+\`\`\`text
+目标
+ │
+ ▼
+感知 ──► 规划 ──► 行动 ──► 观察
+ │         │         │         │
+ │         └─────────┴─────────┘
+ │             上下文更新
+ ▼
+反思 ──► 是否达成目标？
+         │
+         ├── 是 ──► 输出结果
+         └── 否 ──► 回到规划
+\`\`\`
+
+关键点是**观察必须写回上下文**。如果工具返回结果没有进入下一轮决策，Agent 就退化成一次性调用。
+
+## 记忆模型
+
+记忆不是简单的“缓存”，它决定 Agent 能理解多深的上下文：
+
+- **短期记忆**：当前任务的对话窗口，通常由 token 限制，需要做摘要、裁剪或关键信息抽取。
+- **长期记忆**：向量数据库存储的历史经验、文档、用户偏好，通过检索进入上下文。
+- **工作记忆**：当前规划、已执行动作、待办步骤，一般用结构化状态表示。
+
+## 决策模型
+
+| 策略 | 思路 | 适合场景 |
+|------|------|---------|
+| ReAct | 思考 → 行动 → 观察，循环推进 | 探索性强、步骤不固定 |
+| Plan-and-Execute | 先制定完整计划，再逐步执行 | 任务边界清晰、依赖关系明确 |
+| Reflexion | 执行后自我评估，失败则调整重来 | 需要结果质量的场景 |
+
+## 概念模型的边界
+
+- **上下文有上限**，不是所有历史都该塞进 prompt。
+- **工具会失败**，必须设计错误处理而不是假设调用一定成功。
+- **输出可能不可靠**，关键结果需要校验和人工兜底。
+- **成本与延迟**，每一步循环都在消耗时间和 token。
+
+## 设计检查清单
+
+1. 目标是否可拆解、可验证？
+2. 感知到的信息是否足够做出决策？
+3. 记忆的写入和检索是否有明确触发条件？
+4. 每个工具的参数、返回格式、错误码是否清晰？
+5. 观察结果是否一定会写回上下文？
+6. 失败后是重试、换策略，还是交给用户？`
+        },
+        {
+          id: 'DOC-20260806-AG02',
+          slug: 'agent-dev-prep',
+          title: '如何开发一个 Agent：前置准备清单',
+          date: '2026-08-06',
+          timestamp: '2026-08-06 19:15:04',
+          relTime: '同日上传',
+          category: 'agent',
+          status: 'published',
+          statusLabel: '已发布',
+          tags: ['Agent', 'AI', '开发', '工程实践'],
+          keywords: [
+            { word: 'Function Calling', weight: 92 },
+            { word: 'RAG', weight: 88 },
+            { word: '最小闭环', weight: 85 },
+            { word: '可观测性 Trace', weight: 81 },
+            { word: 'Redis', weight: 70 },
+            { word: '预算与安全', weight: 66 }
+          ],
+          views: { '24h': 48, '7d': 245, '30d': 712 },
+          summary: '从知识、环境、需求到最小闭环，整理 Agent 开发前必须补齐的工程前置条件。',
+          traceSpans: [
+            { name: 'Frontmatter 元数据解析', start: 0, dur: 3, color: 'agent' },
+            { name: 'Markdown AST 语法树构建', start: 3, dur: 11, color: 'agent' },
+            { name: '表格与清单结构化校验', start: 14, dur: 8, color: 'cs' },
+            { name: '关键词 TF 权重索引提取', start: 22, dur: 7, color: 'projects' },
+            { name: '静态产物校验与边节点分发', start: 29, dur: 10, color: 'cs' }
+          ],
+          markdown: `# 如何开发一个 Agent：前置准备清单
+
+开发 Agent 之前，最该做的不是急着写循环，而是把前置条件补齐。下面按“知识、环境、需求、最小闭环”四部分整理。
+
+## 1. 前置知识
+
+- LLM API 的输入输出结构是什么？\`temperature\`、\`max_tokens\` 会如何影响结果？
+- 什么是 function calling / tool use？模型如何决定调用哪个工具？
+- Prompt 里如何描述工具？参数格式和错误示例对调用成功率有多大影响？
+- 什么是 RAG？检索结果如何与上下文拼装？
+- 如何评估一次 Agent 输出是否“成功”？
+
+## 2. 运行环境准备
+
+| 组件 | 作用 | 可选方案 |
+|------|------|---------|
+| 模型服务 | 提供推理能力 | 厂商 API、本地模型、网关 |
+| 工具接口 | 让 Agent 产生真实影响 | HTTP API、代码执行器、文件系统 |
+| 状态存储 | 保存会话与长期记忆 | Redis、SQLite、向量数据库 |
+| 可观测性 | 看每一轮在想什么、做了什么 | 日志、trace、回放面板 |
+| 密钥管理 | 保护 API Key | 环境变量、密钥管理服务 |
+
+建议一开始就记录完整 trace：模型输入、工具参数、工具返回、最终输出。没有 trace 的 Agent 很难调试。
+
+## 3. 需求拆解
+
+1. **目标**：Agent 到底要完成什么？用一句话说清楚。
+2. **边界**：哪些场景必须支持，哪些明确不做？
+3. **工具清单**：完成目标最少需要哪几个工具？
+4. **成功标准**：什么算做对了？失败后由谁兜底？
+5. **数据来源**：知识来自哪里？是否需要 RAG？
+
+## 4. 最小闭环
+
+\`\`\`text
+用户输入
+  → 模型理解目标
+  → 调用一个工具
+  → 观察结果
+  → 输出答案
+\`\`\`
+
+推荐开发顺序：单轮问答 → 加一个工具 → 加循环 → 加记忆 → 加评估回归。
+
+## 5. 成本与安全的前置决策
+
+- 给每轮循环设置最大步数，防止无限循环。
+- 对工具调用做白名单，重要操作需要二次确认。
+- 限制单次任务预算，超过上限就停止并提示用户。
+- 用户输入和工具输出都做长度控制，避免上下文被撑爆。`
+        },
+        {
+          id: 'DOC-20260806-PR01',
+          slug: 'education-agent',
+          title: '教育类 Agent：我的下一个项目规划',
+          date: '2026-08-06',
+          timestamp: '2026-08-06 16:38:51',
+          relTime: '同日上传',
+          category: 'projects',
+          status: 'updated',
+          statusLabel: '规划迭代',
+          tags: ['项目', 'Agent', '教育', '产品设计'],
+          keywords: [
+            { word: '教育类 Agent', weight: 94 },
+            { word: 'RAG 问答', weight: 87 },
+            { word: '错题解析', weight: 82 },
+            { word: '学习路径', weight: 78 },
+            { word: '向量数据库', weight: 75 },
+            { word: 'MVP 规划', weight: 69 }
+          ],
+          views: { '24h': 37, '7d': 198, '30d': 586 },
+          summary: '计划开发一个面向计算机专业学生的教育类 Agent，写清目标场景、核心能力与三阶段演进计划。',
+          traceSpans: [
+            { name: 'Frontmatter 元数据解析', start: 0, dur: 3, color: 'projects' },
+            { name: 'Markdown AST 语法树构建', start: 3, dur: 10, color: 'projects' },
+            { name: '选型对照表解析', start: 13, dur: 7, color: 'agent' },
+            { name: '关键词 TF 权重索引提取', start: 20, dur: 8, color: 'projects' },
+            { name: '静态产物校验与边节点分发', start: 28, dur: 11, color: 'cs' }
+          ],
+          markdown: `# 教育类 Agent：我的下一个项目规划
+
+做完这个博客之后，我决定把下一个项目定为一个教育类 Agent。这一篇先写清楚为什么做、打算做成什么样、技术上怎么起步。
+
+## 项目背景
+
+学习过程中最常见的需求不是“搜一个答案”，而是：
+
+- 把一个知识点讲到我真正听懂；
+- 做错的题能解释为什么错、错在哪个前置概念；
+- 把零散的内容整理成一条可执行的学习路径；
+- 学到一半能知道自己到底掌握了多少。
+
+## 目标用户与场景
+
+1. **知识点问答**：基于课程资料和教材做 RAG 问答，回答必须给出依据。
+2. **错题解析**：输入题目和错误答案，输出知识点定位、错误原因、同类题建议。
+3. **学习路径**：根据目标和当前水平，生成阶段性的学习计划。
+
+## 技术选型
+
+| 模块 | 选型方向 | 说明 |
+|------|---------|------|
+| 模型 | LLM API | 先验证效果，再考虑成本优化 |
+| 编排 | Agent 框架或自写循环 | 先自写最小闭环，理解后再引入框架 |
+| 知识库 | 向量数据库 | 存放课程文档和检索结果 |
+| 前端 | Web 页面 | 交互式问答与学习路径展示 |
+| 部署 | Vercel + 后端服务 | 保持项目可上线 |
+
+## 开发计划
+
+### 阶段一：MVP
+- 接入 LLM API，完成知识点问答。
+- 用少量课程文档搭建 RAG，回答必须引用来源。
+- 记录每次问答的 trace，方便调试。
+
+### 阶段二：诊断与规划
+- 增加错题解析工具，输出知识点定位。
+- 设计简单的掌握度模型，生成下一阶段学习建议。
+
+### 阶段三：闭环产品
+- 增加学习路径持久化和进度记录。
+- 控制成本，加入缓存和摘要。`
+        },
+        {
+          id: 'DOC-20260806-CS01',
+          slug: 'dns',
+          title: 'DNS 概念与应用：从域名解析到 CDN',
+          date: '2026-08-06',
+          timestamp: '2026-08-06 14:20:33',
+          relTime: '同日上传',
+          category: 'cs',
+          status: 'featured',
+          statusLabel: '精选置顶',
+          tags: ['CS', '计算机网络', 'DNS', '408'],
+          keywords: [
+            { word: 'DNS 解析', weight: 96 },
+            { word: 'CDN 调度', weight: 89 },
+            { word: 'TTL 缓存', weight: 84 },
+            { word: 'CNAME / A 记录', weight: 80 },
+            { word: 'UDP 53', weight: 74 },
+            { word: '408 计网', weight: 86 },
+            { word: 'DNSSEC', weight: 65 }
+          ],
+          views: { '24h': 55, '7d': 286, '30d': 835 },
+          summary: '从域名层级、递归与迭代解析到 TTL 缓存、CDN 调度与 408 面试追问，系统理解 DNS。',
+          traceSpans: [
+            { name: 'Frontmatter 元数据解析', start: 0, dur: 4, color: 'cs' },
+            { name: 'Markdown AST 语法树构建', start: 4, dur: 13, color: 'cs' },
+            { name: '域名树与记录表解析', start: 17, dur: 10, color: 'agent' },
+            { name: '关键词 TF 权重索引提取', start: 27, dur: 8, color: 'projects' },
+            { name: '静态产物校验与边节点分发', start: 35, dur: 12, color: 'cs' }
+          ],
+          markdown: `# DNS 概念与应用：从域名解析到 CDN
+
+DNS（Domain Name System）是互联网的“电话簿”，把人类好记的域名翻译成机器使用的 IP 地址。408 里它属于应用层协议，但理解它需要结合传输层和工程实践。
+
+## 域名层级结构
+
+\`\`\`text
+www.example.com.
+│    │     │
+│    │     └── 顶级域 com
+│    └──────── 二级域 example
+└───────────── 主机名 www
+\`\`\`
+
+## 解析过程
+
+- **递归解析**：用户把完整查询交给本地递归服务器，由它帮你查到底。
+- **迭代解析**：递归服务器依次询问根服务器、顶级域服务器、权威服务器，逐步获得答案。
+
+\`\`\`text
+浏览器 → 本地缓存 → 递归 DNS 服务器 → 根服务器 → .com 顶级域 → 权威服务器 → 返回 A/AAAA
+\`\`\`
+
+## 常用记录类型
+
+| 记录 | 作用 |
+|------|------|
+| A | 域名 → IPv4 地址 |
+| AAAA | 域名 → IPv6 地址 |
+| CNAME | 域名 → 另一个域名 |
+| MX | 邮件服务器，带优先级 |
+| NS | 指定该域名的权威服务器 |
+| TXT | 文本信息，常用于域名验证 |
+
+## 缓存与 TTL
+
+生产环境常见做法：变更前先降低 TTL，等旧缓存过期后再改记录，最后恢复 TTL。
+
+## 工程应用
+
+### 1. 负载均衡
+一个域名配置多个 A 记录，DNS 轮询分散流量。
+
+### 2. CDN
+CDN 通过 CNAME 把业务域名指向 CDN 调度域名，再根据地理位置返回最近的边缘节点 IP。
+
+## 面试高频追问
+
+**Q: DNS 用的是 TCP 还是 UDP？**
+A: 传统查询主要使用 UDP 53；响应超过 512 字节或区域传送时使用 TCP。DoH/DoT 运行在 443 端口。
+
+**Q: 为什么修改 DNS 后不是立刻生效？**
+A: 各级递归服务器与客户端存在缓存，必须等 TTL 过期后才会重新查询。`
+        },
+        {
+          id: 'DOC-20260720-PR02',
+          slug: 'vitepress-blog',
+          title: 'VitePress 个人博客从零搭建',
+          date: '2026-07-20',
+          timestamp: '2026-07-20 22:08:47',
+          relTime: '17 天前',
+          category: 'projects',
+          status: 'published',
+          statusLabel: '已发布',
+          tags: ['项目', 'VitePress', 'Vue', 'Vercel', '前端'],
+          keywords: [
+            { word: 'VitePress', weight: 95 },
+            { word: 'Vercel 部署', weight: 88 },
+            { word: 'Vue 3', weight: 81 },
+            { word: 'Markdown', weight: 85 },
+            { word: 'Giscus', weight: 72 },
+            { word: 'Field Notes', weight: 76 }
+          ],
+          views: { '24h': 41, '7d': 224, '30d': 790 },
+          summary: '从技术选型、设计系统到 Vercel 自动部署，完整记录个人技术博客从零上线的工程细节与踩坑。',
+          traceSpans: [
+            { name: 'Frontmatter 元数据解析', start: 0, dur: 4, color: 'projects' },
+            { name: 'Markdown AST 语法树构建', start: 4, dur: 15, color: 'projects' },
+            { name: '代码块语法标记处理', start: 19, dur: 12, color: 'agent' },
+            { name: '关键词 TF 权重索引提取', start: 31, dur: 8, color: 'projects' },
+            { name: '静态产物校验与边节点分发', start: 39, dur: 14, color: 'cs' }
+          ],
+          markdown: `# VitePress 个人博客从零搭建
+
+## 项目背景
+
+对比了 WordPress、Hexo、Hugo 和 VitePress，最终选了 VitePress——基于 Vue 3 + Vite，用 Markdown 写作，构建速度极快。
+
+## 技术选型
+
+| 需求 | 方案 | 为什么 |
+|------|------|--------|
+| 内容写作 | Markdown | 纯文本、可版本管理、不依赖数据库 |
+| 网站生成 | VitePress | 快、默认主题完整、可嵌 Vue 组件 |
+| 部署托管 | Vercel | 免费、自动部署、全球 CDN、零配置 |
+| 评论系统 | Giscus | 基于 GitHub Discussions，数据归自己 |
+
+## 核心实现
+
+### 1. 项目初始化
+
+\`\`\`bash
+mkdir my-blog && cd my-blog
+npm init -y
+npm install -D vitepress vue
+\`\`\`
+
+### 2. 站点配置
+
+VitePress 配置集中在 \`docs/.vitepress/config.mts\`：站点标题、导航栏、侧边栏、本地搜索、页脚均声明式配置。
+
+### 3. 自动部署
+
+推送代码到 GitHub 主分支，Vercel 自动触发 \`npm run build\`，约 30 秒完成全球 CDN 发布。
+
+## 踩过的坑
+
+- **侧边栏不会自动生成**：新建文章后需手动在 \`config.mts\` 注册。
+- **路径对应规则**：\`docs/posts/agent/what-is-agent.md\` 对应 \`/posts/agent/what-is-agent\`。
+- **Giscus 暗色模式**：\`data-theme\` 设为 \`preferred_color_scheme\` 可跟随明暗切换。
+
+## 项目总结
+
+| 维度 | 数据 |
+|------|------|
+| 开发时间 | 约 2 天（含设计系统） |
+| 月费 | ¥0（Vercel 免费额度） |
+| Lighthouse 得分 | 100 / 100 / 100 / 100 |`
+        },
+        {
+          id: 'DOC-20260719-AG03',
+          slug: 'what-is-agent',
+          title: '什么是 AI Agent？从概念到实践',
+          date: '2026-07-19',
+          timestamp: '2026-07-19 20:54:12',
+          relTime: '18 天前',
+          category: 'agent',
+          status: 'published',
+          statusLabel: '已发布',
+          tags: ['Agent', 'AI', '概念'],
+          keywords: [
+            { word: 'LangGraph', weight: 84 },
+            { word: '规划与反思', weight: 82 },
+            { word: 'LLM 大脑', weight: 86 },
+            { word: 'CrewAI', weight: 70 },
+            { word: 'AutoGen', weight: 67 }
+          ],
+          views: { '24h': 39, '7d': 210, '30d': 745 },
+          summary: 'Agent 不是简单的聊天机器人，而是由大脑、记忆、工具与规划构成的自主行动闭环系统。',
+          traceSpans: [
+            { name: 'Frontmatter 元数据解析', start: 0, dur: 3, color: 'agent' },
+            { name: 'Markdown AST 语法树构建', start: 3, dur: 9, color: 'agent' },
+            { name: '对比表格结构渲染', start: 12, dur: 7, color: 'cs' },
+            { name: '关键词 TF 权重索引提取', start: 19, dur: 6, color: 'projects' },
+            { name: '静态产物校验与边节点分发', start: 25, dur: 10, color: 'cs' }
+          ],
+          markdown: `# 什么是 AI Agent？从概念到实践
+
+## 一句话定义
+
+AI Agent 是一个能够**感知环境、自主决策、执行行动**的智能系统。它能拆解目标、规划步骤、调用工具并根据反馈调整策略。
+
+## Agent vs 聊天机器人
+
+| 维度 | 聊天机器人 | AI Agent |
+|------|-----------|----------|
+| 交互模式 | 单轮/多轮对话 | 目标驱动，自主规划 |
+| 工具使用 | 无或极少 | 主动调用 API、搜索、代码执行 |
+| 记忆 | 仅当前上下文 | 短期 + 长期记忆 |
+| 容错 | 无 | 观察结果 → 反思 → 重试 |
+
+## Agent 的核心架构
+
+1. **大脑（LLM）**：负责理解意图、推理规划、生成决策。
+2. **记忆（Memory）**：短期上下文窗口 + 长期向量数据库（RAG）。
+3. **工具（Tools）**：搜索引擎、代码解释器、文件操作、API 调用。
+4. **规划（Planning）**：ReAct、Plan-and-Execute、Reflexion。
+
+## 当前主流框架
+
+- **LangChain / LangGraph**：最流行的 Agent 编排框架
+- **CrewAI**：多 Agent 角色扮演式分工
+- **AutoGen**：微软多智能体对话框架
+- **Dify / Coze**：低代码 Agent 搭建平台`
+        },
+        {
+          id: 'DOC-20260719-AG04',
+          slug: 'prompt-engineering',
+          title: '提示词工程：让 AI 真正听懂你的话',
+          date: '2026-07-19',
+          timestamp: '2026-07-19 18:31:09',
+          relTime: '18 天前',
+          category: 'agent',
+          status: 'published',
+          statusLabel: '已发布',
+          tags: ['Agent', 'Prompt', '技巧'],
+          keywords: [
+            { word: 'Prompt 工程', weight: 95 },
+            { word: '思维链 CoT', weight: 88 },
+            { word: 'Few-shot', weight: 81 },
+            { word: '角色设定', weight: 76 },
+            { word: 'Tree of Thought', weight: 71 }
+          ],
+          views: { '24h': 32, '7d': 186, '30d': 668 },
+          summary: '从角色设定、结构化指令到思维链与 Few-shot，系统梳理 Prompt Engineering 的工程原则。',
+          traceSpans: [
+            { name: 'Frontmatter 元数据解析', start: 0, dur: 3, color: 'agent' },
+            { name: 'Markdown AST 语法树构建', start: 3, dur: 8, color: 'agent' },
+            { name: 'Prompt 模板代码块处理', start: 11, dur: 7, color: 'cs' },
+            { name: '关键词 TF 权重索引提取', start: 18, dur: 6, color: 'projects' },
+            { name: '静态产物校验与边节点分发', start: 24, dur: 9, color: 'cs' }
+          ],
+          markdown: `# 提示词工程：让 AI 真正听懂你的话
+
+## 核心原则
+
+### 1. 角色设定（Role Prompting）
+给模型一个明确身份，激活相关知识域：
+
+\`\`\`text
+你是一位有 10 年经验的 Go 后端工程师，擅长高并发系统设计。
+请以代码审查的角度，review 以下代码并给出改进建议。
+\`\`\`
+
+### 2. 结构化指令
+把需求拆成任务、要求、输入三个清晰模块。
+
+### 3. 思维链（Chain of Thought）
+要求模型“先想再答”，先列出已知条件，再推导过程，最后给出结论。
+
+### 4. Few-shot 示例
+提供 1-3 个高质量输入输出示例，让模型精准对齐格式与语气。
+
+### 5. 约束与边界
+明确指出“不要编造不确定信息”“不要输出无关内容”。
+
+## 进阶技巧
+- **Self-Consistency**：多路径推理取多数一致答案。
+- **Tree of Thought**：展开多条分支并评估择优。
+- **Meta-Prompting**：让模型协助生成并迭代最优提示词。`
+        },
+        {
+          id: 'DOC-20260719-CS02',
+          slug: 'tcp-handshake',
+          title: 'TCP 三次握手与四次挥手',
+          date: '2026-07-19',
+          timestamp: '2026-07-19 15:47:26',
+          relTime: '18 天前',
+          category: 'cs',
+          status: 'published',
+          statusLabel: '已发布',
+          tags: ['CS', '计算机网络', 'TCP'],
+          keywords: [
+            { word: 'TCP 三次握手', weight: 94 },
+            { word: 'TIME_WAIT', weight: 89 },
+            { word: 'CLOSE_WAIT', weight: 80 },
+            { word: 'SYN / ACK', weight: 83 },
+            { word: '2MSL', weight: 74 }
+          ],
+          views: { '24h': 44, '7d': 239, '30d': 812 },
+          summary: '结合生活类比与标志位对照表，彻底理清 TCP 连接建立、全双工释放以及 TIME_WAIT 原理。',
+          traceSpans: [
+            { name: 'Frontmatter 元数据解析', start: 0, dur: 3, color: 'cs' },
+            { name: 'Markdown AST 语法树构建', start: 3, dur: 9, color: 'cs' },
+            { name: '握手状态表解析', start: 12, dur: 6, color: 'agent' },
+            { name: '关键词 TF 权重索引提取', start: 18, dur: 6, color: 'projects' },
+            { name: '静态产物校验与边节点分发', start: 24, dur: 9, color: 'cs' }
+          ],
+          markdown: `# TCP 三次握手与四次挥手
+
+## 三次握手（建立连接）
+
+| 步骤 | 方向 | 标志位 | 作用 |
+|------|------|--------|------|
+| 第一次 | Client → Server | SYN=1, seq=x | 客户端发起连接请求 |
+| 第二次 | Server → Client | SYN=1, ACK=1, seq=y, ack=x+1 | 服务端确认并同步 |
+| 第三次 | Client → Server | ACK=1, seq=x+1, ack=y+1 | 客户端确认，连接建立 |
+
+**为什么是三次不是两次？** 防止已失效的历史 SYN 请求突然到达服务端，导致服务端白白开启连接浪费资源。
+
+## 四次挥手（断开连接）
+
+TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时可能还有未发完的数据，因此 ACK 与 FIN 不能合并。
+
+## TIME_WAIT 状态
+
+主动关闭方在发送最后一个 ACK 后进入 \`TIME_WAIT\`，等待 2MSL（通常 60 秒）以确保对方收到 ACK 并让旧报文在网络中自然消逝。
+
+## 面试高频追问
+- **大量 TIME_WAIT**：开启 \`tcp_tw_reuse\` 或复用连接池。
+- **大量 CLOSE_WAIT**：应用层未正确调用 \`close()\`，属于代码 bug。`
+        },
+        {
+          id: 'DOC-20260719-CS03',
+          slug: 'process-vs-thread',
+          title: '进程与线程：到底有什么区别',
+          date: '2026-07-19',
+          timestamp: '2026-07-19 11:22:55',
+          relTime: '18 天前',
+          category: 'cs',
+          status: 'published',
+          statusLabel: '已发布',
+          tags: ['CS', '操作系统', '进程'],
+          keywords: [
+            { word: '进程与线程', weight: 93 },
+            { word: '操作系统', weight: 87 },
+            { word: 'Goroutine', weight: 82 },
+            { word: 'IPC 通信', weight: 76 },
+            { word: '死锁条件', weight: 79 },
+            { word: 'TLB 刷新', weight: 70 }
+          ],
+          views: { '24h': 35, '7d': 205, '30d': 726 },
+          summary: '从内存模型、调度开销、IPC 通信与协程对比四个维度拆解操作系统高频基础题。',
+          traceSpans: [
+            { name: 'Frontmatter 元数据解析', start: 0, dur: 3, color: 'cs' },
+            { name: 'Markdown AST 语法树构建', start: 3, dur: 9, color: 'cs' },
+            { name: '内存模型框图渲染', start: 12, dur: 7, color: 'agent' },
+            { name: '关键词 TF 权重索引提取', start: 19, dur: 6, color: 'projects' },
+            { name: '静态产物校验与边节点分发', start: 25, dur: 9, color: 'cs' }
+          ],
+          markdown: `# 进程与线程：到底有什么区别
+
+## 一句话区分
+
+**进程是资源分配的单位，线程是 CPU 调度的单位。**
+
+## 内存模型对比
+
+\`\`\`text
+┌─────────── 进程 A ───────────┐
+│  代码段（共享） / 数据段 / 堆 │
+│  ┌──────┐ ┌──────┐ ┌──────┐ │
+│  │线程1 │ │线程2 │ │线程3 │ │
+│  │独立栈│ │独立栈│ │独立栈│ │
+│  └──────┘ └──────┘ └──────┘ │
+└──────────────────────────────┘
+\`\`\`
+
+## 核心区别表
+
+| 维度 | 进程 | 线程 |
+|------|------|------|
+| 资源 | 独立地址空间 | 共享进程资源 |
+| 切换开销 | 大（TLB 刷新） | 小（无需切换页表） |
+| 通信 | IPC（管道/共享内存/Socket） | 直接读写共享变量 |
+| 隔离性 | 崩溃互不影响 | 一个崩溃整个进程退出 |
+
+## 协程补充
+大量 I/O 等待场景更适合轻量并发协程，例如 Go 的 \`goroutine\` 与 Python 的 \`asyncio\`。
+
+## 面试高频追问
+- **死锁四个必要条件**：互斥、持有并等待、不可剥夺、循环等待。`
+        }
+      ];
+
+      /* Trend & Upload telemetry series per timeframe */
+      const TREND_DATA = {
+        '24h': {
+          subtitle: '近 24 小时 · 按每 2 小时聚合各专栏访问趋势与文档同步上传',
+          labels: ['00:00', '02:00', '04:00', '06:00', '08:00', '10:00', '12:00', '14:00', '16:00', '18:00', '20:00', '22:00'],
+          agent:    [14, 9,  7,  11, 22, 34, 28, 39, 46, 52, 61, 48],
+          cs:       [10, 6,  5,  9,  19, 29, 25, 34, 38, 41, 44, 36],
+          projects: [6,  4,  3,  6,  12, 18, 16, 22, 27, 29, 34, 26],
+          uploads:  [0,  0,  0,  0,  1,  0,  1,  2,  1,  2,  3,  1]
+        },
+        '7d': {
+          subtitle: '近 7 天 · 每日各专栏阅读活跃曲线与文章上传 / 修订柱状统计',
+          labels: ['08-01', '08-02', '08-03', '08-04', '08-05', '08-06', '今日'],
+          agent:    [118, 142, 136, 168, 195, 284, 252],
+          cs:       [96,  112, 124, 138, 154, 228, 206],
+          projects: [64,  78,  82,  95,  116, 174, 158],
+          uploads:  [1,   2,   1,   2,   3,   4,   2]
+        },
+        '30d': {
+          subtitle: '近 30 天 · 按每 2 日采样各专栏内容热度趋势与集中发布上传峰值',
+          labels: ['07-10', '07-13', '07-16', '07-19', '07-22', '07-25', '07-28', '07-31', '08-03', '08-06'],
+          agent:    [84,  112, 148, 326, 278, 254, 296, 342, 388, 512],
+          cs:       [72,  94,  128, 288, 240, 218, 262, 304, 336, 446],
+          projects: [46,  62,  86,  210, 194, 176, 202, 238, 274, 368],
+          uploads:  [0,   1,   1,   4,   2,   1,   1,   2,   1,   4]
+        }
+      };
+
+      const DEFAULT_GUESTBOOK = [
+        { author: '陈同学 · 24 级计科', time: '2026-08-06 22:10', message: 'AI Agent 五层概念模型那张闭环图讲得很清晰，终于明白观察写回上下文的意义了！' },
+        { author: 'Lin_GoDev', time: '2026-07-22 14:35', message: 'DNS 那篇把 TTL 变更前置降权和 CDN CNAME 调度串起来了，很适合复习 408 + 面试。' }
+      ];
+
+      /* =========================================================
+         2. Application State
+         ========================================================= */
+      const STORAGE_POSTS_KEY = 'fieldnote_console_posts_v1';
+      const STORAGE_GB_KEY = 'fieldnote_console_guestbook_v1';
+      const STORAGE_THEME_KEY = 'fieldnote_console_theme_v1';
+
+      function loadPosts() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_POSTS_KEY));
+          if (Array.isArray(saved) && saved.length > 0) return saved;
+        } catch (_) {}
+        return SEED_POSTS.map(p => ({ ...p }));
+      }
+
+      function loadGuestbook() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_GB_KEY));
+          if (Array.isArray(saved) && saved.length > 0) return saved;
+        } catch (_) {}
+        return DEFAULT_GUESTBOOK.slice();
+      }
+
+      const state = {
+        theme: localStorage.getItem(STORAGE_THEME_KEY) || 'light',
+        sidebarCollapsed: false,
+        view: 'overview',
+        project: 'all',        // all | agent | cs | projects
+        range: '30d',          // 24h | 7d | 30d
+        search: '',
+        tableCategory: 'all',
+        selectedKeyword: null,
+        visibleSeries: { agent: true, cs: true, projects: true },
+        libraryMode: 'grid',
+        activePostId: null,
+        activeDrawerTab: 'trace',
+        posts: loadPosts(),
+        guestbook: loadGuestbook()
+      };
+
+      /* =========================================================
+         3. Helpers: Stats, Escaping, Markdown Renderer, Export
+         ========================================================= */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function countChineseAndWords(md) {
+        const plain = md.replace(/```[\s\S]*?```/g, ' ').replace(/[#*`>|_\-\[\]()]/g, ' ');
+        const cjk = (plain.match(/[\u4e00-\u9fa5]/g) || []).length;
+        const latin = (plain.match(/[A-Za-z0-9_]+/g) || []).length;
+        return cjk + latin;
+      }
+
+      function byteSizeKB(md) {
+        const bytes = new Blob([md]).size;
+        return (bytes / 1024).toFixed(2) + ' KB';
+      }
+
+      function estimateReadMin(md) {
+        return Math.max(2, Math.ceil(countChineseAndWords(md) / 300));
+      }
+
+      function extractHeadings(md) {
+        const out = [];
+        const lines = md.split('\n');
+        let inCode = false;
+        for (const line of lines) {
+          if (line.trim().startsWith('```')) { inCode = !inCode; continue; }
+          if (inCode) continue;
+          const m = line.match(/^(#{2,3})\s+(.+)$/);
+          if (m) out.push({ level: m[1].length, text: m[2].trim() });
+        }
+        return out;
+      }
+
+      function renderInlineMd(text) {
+        let s = escapeHtml(text);
+        s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+        s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        return s;
+      }
+
+      function renderMarkdown(md) {
+        const lines = md.split('\n');
+        let html = '';
+        let i = 0;
+        while (i < lines.length) {
+          const line = lines[i];
+          const trimmed = line.trim();
+
+          // Fenced code block
+          if (trimmed.startsWith('```')) {
+            const buf = [];
+            i++;
+            while (i < lines.length && !lines[i].trim().startsWith('```')) {
+              buf.push(escapeHtml(lines[i]));
+              i++;
+            }
+            i++;
+            html += `<pre><code>${buf.join('\n')}</code></pre>`;
+            continue;
+          }
+
+          // Blank line
+          if (!trimmed) { i++; continue; }
+
+          // Headings
+          const hm = trimmed.match(/^(#{1,3})\s+(.+)$/);
+          if (hm) {
+            const lvl = hm[1].length;
+            html += `<h${lvl}>${renderInlineMd(hm[2])}</h${lvl}>`;
+            i++;
+            continue;
+          }
+
+          // Markdown Table
+          if (trimmed.startsWith('|') && i + 1 < lines.length && /^\|[\s\-:|]+\|$/.test(lines[i + 1].trim())) {
+            const headerCells = trimmed.slice(1, -1).split('|').map(c => c.trim());
+            i += 2;
+            const rows = [];
+            while (i < lines.length && lines[i].trim().startsWith('|')) {
+              rows.push(lines[i].trim().slice(1, -1).split('|').map(c => c.trim()));
+              i++;
+            }
+            html += '<table><thead><tr>' + headerCells.map(c => `<th>${renderInlineMd(c)}</th>`).join('') + '</tr></thead><tbody>';
+            html += rows.map(r => '<tr>' + r.map(c => `<td>${renderInlineMd(c)}</td>`).join('') + '</tr>').join('');
+            html += '</tbody></table>';
+            continue;
+          }
+
+          // Unordered list
+          if (/^[-*]\s+/.test(trimmed)) {
+            const items = [];
+            while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+              items.push(renderInlineMd(lines[i].trim().replace(/^[-*]\s+/, '')));
+              i++;
+            }
+            html += '<ul>' + items.map(it => `<li>${it}</li>`).join('') + '</ul>';
+            continue;
+          }
+
+          // Ordered list
+          if (/^\d+\.\s+/.test(trimmed)) {
+            const items = [];
+            while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+              items.push(renderInlineMd(lines[i].trim().replace(/^\d+\.\s+/, '')));
+              i++;
+            }
+            html += '<ol>' + items.map(it => `<li>${it}</li>`).join('') + '</ol>';
+            continue;
+          }
+
+          // Paragraph
+          const para = [trimmed];
+          i++;
+          while (
+            i < lines.length &&
+            lines[i].trim() &&
+            !lines[i].trim().startsWith('#') &&
+            !lines[i].trim().startsWith('```') &&
+            !lines[i].trim().startsWith('|') &&
+            !/^[-*]\s+/.test(lines[i].trim()) &&
+            !/^\d+\.\s+/.test(lines[i].trim())
+          ) {
+            para.push(lines[i].trim());
+            i++;
+          }
+          html += `<p>${renderInlineMd(para.join(' '))}</p>`;
+        }
+        return html;
+      }
+
+      function buildSinglePostMarkdown(post) {
+        return `---\ntitle: ${post.title}\ndate: ${post.date}\ncategory: ${post.category}\ntags: [${post.tags.join(', ')}]\ntrace_id: ${post.id}\n---\n\n${post.markdown}\n`;
+      }
+
+      function downloadMarkdownFile(filename, content) {
+        const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+      }
+
+      function showToast(msg) {
+        const host = document.getElementById('toastHost');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>${escapeHtml(msg)}</span>`;
+        host.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 180ms ease';
+          setTimeout(() => el.remove(), 200);
+        }, 2600);
+      }
+
+      function getSeriesColor(cat) {
+        const meta = CATEGORY_META[cat];
+        return state.theme === 'dark' ? meta.hexDark : meta.hexLight;
+      }
+
+      /* =========================================================
+         4. Filtering Logic
+         ========================================================= */
+      function getProjectPosts() {
+        if (state.project === 'all') return state.posts;
+        return state.posts.filter(p => p.category === state.project);
+      }
+
+      function getFilteredPosts(applyTableTab = true) {
+        let list = getProjectPosts();
+        if (applyTableTab && state.tableCategory !== 'all') {
+          list = list.filter(p => p.category === state.tableCategory);
+        }
+        if (state.selectedKeyword) {
+          const kw = state.selectedKeyword.toLowerCase();
+          list = list.filter(p =>
+            p.keywords.some(k => k.word.toLowerCase() === kw) ||
+            p.tags.some(t => t.toLowerCase().includes(kw)) ||
+            p.title.toLowerCase().includes(kw) ||
+            p.markdown.toLowerCase().includes(kw)
+          );
+        }
+        if (state.search.trim()) {
+          const q = state.search.trim().toLowerCase();
+          list = list.filter(p =>
+            p.title.toLowerCase().includes(q) ||
+            p.summary.toLowerCase().includes(q) ||
+            p.tags.some(t => t.toLowerCase().includes(q)) ||
+            p.keywords.some(k => k.word.toLowerCase().includes(q)) ||
+            p.markdown.toLowerCase().includes(q)
+          );
+        }
+        return list;
+      }
+
+      /* =========================================================
+         5. Renderers: Theme, Nav Counts, KPI Cards
+         ========================================================= */
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.getElementById('themeIconSun').style.display = state.theme === 'dark' ? 'block' : 'none';
+        document.getElementById('themeIconMoon').style.display = state.theme === 'dark' ? 'none' : 'block';
+        localStorage.setItem(STORAGE_THEME_KEY, state.theme);
+      }
+
+      function updateCounts() {
+        const all = state.posts.length;
+        const agent = state.posts.filter(p => p.category === 'agent').length;
+        const cs = state.posts.filter(p => p.category === 'cs').length;
+        const projects = state.posts.filter(p => p.category === 'projects').length;
+
+        document.getElementById('nav-count-all').textContent = all;
+        document.getElementById('nav-count-agent').textContent = agent;
+        document.getElementById('nav-count-cs').textContent = cs;
+        document.getElementById('nav-count-projects').textContent = projects;
+        document.getElementById('proj-count-all').textContent = all;
+        document.getElementById('proj-count-agent').textContent = agent;
+        document.getElementById('proj-count-cs').textContent = cs;
+        document.getElementById('proj-count-projects').textContent = projects;
+      }
+
+      function buildSparklineSvg(values, color, idSuffix) {
+        const w = 74, h = 30, pad = 3;
+        const min = Math.min(...values);
+        const max = Math.max(...values);
+        const span = max - min || 1;
+        const pts = values.map((v, idx) => {
+          const x = pad + (idx / (values.length - 1)) * (w - pad * 2);
+          const y = h - pad - ((v - min) / span) * (h - pad * 2);
+          return [x, y];
+        });
+        let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+        for (let i = 1; i < pts.length; i++) {
+          const xc = ((pts[i - 1][0] + pts[i][0]) / 2).toFixed(1);
+          const yc = ((pts[i - 1][1] + pts[i][1]) / 2).toFixed(1);
+          d += ` Q ${pts[i - 1][0].toFixed(1)} ${pts[i - 1][1].toFixed(1)} ${xc} ${yc}`;
+        }
+        const last = pts[pts.length - 1];
+        d += ` T ${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
+        const areaD = `${d} L ${last[0].toFixed(1)} ${h} L ${pts[0][0].toFixed(1)} ${h} Z`;
+        const gradId = `spg-${idSuffix}`;
+
+        return `
+          <svg class="kpi-sparkline" viewBox="0 0 ${w} ${h}" aria-hidden="true">
+            <defs>
+              <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${color}" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="${color}" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path d="${areaD}" fill="url(#${gradId})" />
+            <path d="${d}" fill="none" stroke="${color}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.6" fill="${color}" />
+          </svg>
+        `;
+      }
+
+      function renderKpis() {
+        const posts = getProjectPosts();
+        const totalWords = posts.reduce((sum, p) => sum + countChineseAndWords(p.markdown), 0);
+        const avgWords = posts.length ? Math.round(totalWords / posts.length) : 0;
+        const tagSet = new Set();
+        const kwSet = new Set();
+        posts.forEach(p => {
+          p.tags.forEach(t => tagSet.add(t));
+          p.keywords.forEach(k => kwSet.add(k.word));
+        });
+        const totalViews = posts.reduce((sum, p) => sum + (p.views[state.range] || 0), 0);
+        const rangeLabel = state.range === '24h' ? '近 24 小时' : state.range === '7d' ? '近 7 天' : '近 30 天';
+
+        const series = TREND_DATA[state.range];
+        const sumTrend = series.labels.map((_, idx) =>
+          (state.project === 'all' || state.project === 'agent' ? series.agent[idx] : 0) +
+          (state.project === 'all' || state.project === 'cs' ? series.cs[idx] : 0) +
+          (state.project === 'all' || state.project === 'projects' ? series.projects[idx] : 0)
+        );
+
+        const kpis = [
+          {
+            label: '已归档文章',
+            badge: state.range === '24h' ? '+1 今日修订' : '+4 本月新增',
+            badgeClass: 'positive',
+            value: `${posts.length} 篇`,
+            sub: `覆盖 ${new Set(posts.map(p => p.category)).size} 个核心技术专栏`,
+            spark: [2, 3, 4, 5, 5, 6, 7, posts.length],
+            color: getSeriesColor('agent')
+          },
+          {
+            label: '累计知识字数',
+            badge: `均值 ${avgWords.toLocaleString()} 字`,
+            badgeClass: 'neutral',
+            value: totalWords.toLocaleString(),
+            sub: `Markdown 源码 ${(posts.reduce((s, p) => s + new Blob([p.markdown]).size, 0) / 1024).toFixed(1)} KB`,
+            spark: [0.24, 0.36, 0.48, 0.61, 0.72, 0.81, 0.91, 1.0].map(r => Math.round(totalWords * r)),
+            color: getSeriesColor('cs')
+          },
+          {
+            label: `${rangeLabel}阅读访问`,
+            badge: state.range === '24h' ? '+12.4%' : state.range === '7d' ? '+18.6%' : '+24.1%',
+            badgeClass: 'positive',
+            value: totalViews.toLocaleString(),
+            sub: `平均单篇 ${posts.length ? Math.round(totalViews / posts.length) : 0} 次阅读`,
+            spark: sumTrend.slice(-8),
+            color: getSeriesColor('agent')
+          },
+          {
+            label: '索引关键词与标签',
+            badge: `${tagSet.size} 标签`,
+            badgeClass: 'warn',
+            value: `${kwSet.size} 词`,
+            sub: '支持词云联动与全文检索',
+            spark: [0.22, 0.35, 0.46, 0.59, 0.70, 0.80, 0.90, 1.0].map(r => Math.max(1, Math.round(kwSet.size * r))),
+            color: getSeriesColor('projects')
+          }
+        ];
+
+        const grid = document.getElementById('kpiGrid');
+        grid.innerHTML = kpis.map((k, idx) => `
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">${escapeHtml(k.label)}</span>
+              <span class="kpi-badge ${k.badgeClass}">${escapeHtml(k.badge)}</span>
+            </div>
+            <div class="kpi-bottom">
+              <div class="kpi-value-wrap">
+                <span class="kpi-value tabular">${escapeHtml(k.value)}</span>
+                <span class="kpi-sub">${escapeHtml(k.sub)}</span>
+              </div>
+              ${buildSparklineSvg(k.spark, k.color, idx)}
+            </div>
+          </div>
+        `).join('');
+
+        const projTitle = state.project === 'all' ? '全部专栏' : CATEGORY_META[state.project].label;
+        document.getElementById('overviewSubtitle').textContent = `统计区间：${rangeLabel} · 当前空间：${projTitle} · 点击任意文章可展开 Trace 与全文抽屉`;
+      }
+
+      /* =========================================================
+         6. Precision SVG Trend & Upload Bar Chart + Hover Tooltip
+         ========================================================= */
+      function renderTrendChart() {
+        const svg = document.getElementById('trendSvg');
+        const stage = document.getElementById('trendStage');
+        const tooltip = document.getElementById('trendTooltip');
+        const data = TREND_DATA[state.range];
+        document.getElementById('trendSubtitle').textContent = data.subtitle;
+
+        const W = 680, H = 276;
+        const pad = { top: 18, right: 18, bottom: 30, left: 42 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        // Effective active series respect both project filter & checkboxes
+        const activeKeys = ['agent', 'cs', 'projects'].filter(k =>
+          state.visibleSeries[k] && (state.project === 'all' || state.project === k)
+        );
+
+        const n = data.labels.length;
+        let maxVal = 10;
+        activeKeys.forEach(k => {
+          data[k].forEach(v => { if (v > maxVal) maxVal = v; });
+        });
+        // Clean nice ceiling
+        const niceStep = Math.pow(10, Math.floor(Math.log10(maxVal))) / 2 || 10;
+        const yMax = Math.ceil((maxVal * 1.14) / niceStep) * niceStep;
+
+        const uploads = data.uploads.slice();
+        // Reflect any newly added user posts in the last bucket
+        const extraPosts = Math.max(0, state.posts.length - SEED_POSTS.length);
+        uploads[uploads.length - 1] += extraPosts;
+        const maxUpload = Math.max(4, ...uploads);
+
+        const xAt = idx => pad.left + (n === 1 ? plotW / 2 : (idx / (n - 1)) * plotW);
+        const yAt = val => pad.top + plotH - (val / yMax) * plotH;
+
+        const isDark = state.theme === 'dark';
+        const gridColor = isDark ? '#27272A' : '#ECEEF2';
+        const axisTextColor = isDark ? '#71717A' : '#9CA3AF';
+        const barFill = isDark ? 'rgba(161, 161, 170, 0.16)' : 'rgba(17, 24, 39, 0.08)';
+        const barHoverFill = isDark ? 'rgba(244, 244, 245, 0.28)' : 'rgba(17, 24, 39, 0.18)';
+
+        let defs = '<defs>';
+        activeKeys.forEach(k => {
+          const c = getSeriesColor(k);
+          defs += `
+            <linearGradient id="tg-${k}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${c}" stop-opacity="${isDark ? '0.18' : '0.12'}" />
+              <stop offset="100%" stop-color="${c}" stop-opacity="0" />
+            </linearGradient>
+          `;
+        });
+        defs += '</defs>';
+
+        // Horizontal Gridlines & Y-axis labels
+        let gridSvg = '';
+        const yTicks = 4;
+        for (let t = 0; t <= yTicks; t++) {
+          const v = Math.round((yMax / yTicks) * t);
+          const y = yAt(v);
+          gridSvg += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="${gridColor}" stroke-width="1" ${t > 0 ? 'stroke-dasharray="3 3"' : ''} />`;
+          gridSvg += `<text x="${pad.left - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="${axisTextColor}" style="font-variant-numeric:tabular-nums;">${v}</text>`;
+        }
+
+        // X-axis labels
+        let xAxisSvg = '';
+        data.labels.forEach((lbl, idx) => {
+          if (n > 10 && idx % 2 === 1 && idx !== n - 1) return;
+          const x = xAt(idx);
+          xAxisSvg += `<text x="${x.toFixed(1)}" y="${H - 9}" text-anchor="middle" font-size="10.5" fill="${axisTextColor}" style="font-variant-numeric:tabular-nums;">${lbl}</text>`;
+        });
+
+        // Subtle Upload Count Bars at baseline (max height 28% of plotH)
+        const barW = Math.min(20, Math.max(8, (plotW / n) * 0.28));
+        let barsSvg = '<g id="uploadBarsGroup">';
+        uploads.forEach((u, idx) => {
+          const x = xAt(idx) - barW / 2;
+          const bh = u > 0 ? Math.max(5, (u / maxUpload) * (plotH * 0.28)) : 0;
+          const y = pad.top + plotH - bh;
+          barsSvg += `<rect class="upload-bar" data-idx="${idx}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="2.5" fill="${barFill}" />`;
+        });
+        barsSvg += '</g>';
+
+        // Smooth curves + subtle area washes
+        let linesSvg = '';
+        let peakVal = 0;
+        activeKeys.forEach(k => {
+          const color = getSeriesColor(k);
+          const vals = data[k];
+          vals.forEach(v => { if (v > peakVal) peakVal = v; });
+          const pts = vals.map((v, idx) => [xAt(idx), yAt(v)]);
+          let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+          for (let i = 0; i < pts.length - 1; i++) {
+            const p0 = pts[i];
+            const p1 = pts[i + 1];
+            const cx = ((p0[0] + p1[0]) / 2).toFixed(1);
+            d += ` C ${cx} ${p0[1].toFixed(1)}, ${cx} ${p1[1].toFixed(1)}, ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`;
+          }
+          const areaD = `${d} L ${pts[pts.length - 1][0].toFixed(1)} ${(pad.top + plotH).toFixed(1)} L ${pts[0][0].toFixed(1)} ${(pad.top + plotH).toFixed(1)} Z`;
+          linesSvg += `<path d="${areaD}" fill="url(#tg-${k})" />`;
+          linesSvg += `<path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />`;
+        });
+
+        // Empty hint if all checkboxes unchecked
+        if (activeKeys.length === 0) {
+          linesSvg += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="13" fill="${axisTextColor}">请至少勾选一个专栏分类以展示趋势曲线</text>`;
+        }
+
+        // Hover guide & active dots layer
+        const hoverLayer = `
+          <g id="trendHoverGroup" style="display:none;">
+            <line id="trendHoverLine" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + plotH}" stroke="${isDark ? '#52525B' : '#9CA3AF'}" stroke-width="1" stroke-dasharray="3 3" />
+            ${activeKeys.map(k => `<circle id="trendDot-${k}" r="4.2" fill="${isDark ? '#111113' : '#FFFFFF'}" stroke="${getSeriesColor(k)}" stroke-width="2.2" />`).join('')}
+          </g>
+          <rect id="trendHitRect" x="${pad.left}" y="${pad.top}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair;" />
+        `;
+
+        svg.innerHTML = defs + gridSvg + xAxisSvg + barsSvg + linesSvg + hoverLayer;
+
+        const totalUploads = uploads.reduce((a, b) => a + b, 0);
+        document.getElementById('trendSummaryStat').textContent = `峰值活跃 ${peakVal} · 区间上传 ${totalUploads} 次`;
+
+        // Interactive hover tracking
+        const hitRect = document.getElementById('trendHitRect');
+        const hoverGroup = document.getElementById('trendHoverGroup');
+        const hoverLine = document.getElementById('trendHoverLine');
+        const bars = svg.querySelectorAll('.upload-bar');
+
+        function handleMove(evt) {
+          const rect = stage.getBoundingClientRect();
+          const relX = ((evt.clientX - rect.left) / rect.width) * W;
+          const clamped = Math.max(pad.left, Math.min(W - pad.right, relX));
+          const ratio = (clamped - pad.left) / plotW;
+          const idx = Math.max(0, Math.min(n - 1, Math.round(ratio * (n - 1))));
+          const px = xAt(idx);
+
+          hoverGroup.style.display = 'block';
+          hoverLine.setAttribute('x1', px.toFixed(1));
+          hoverLine.setAttribute('x2', px.toFixed(1));
+
+          bars.forEach(b => {
+            b.setAttribute('fill', Number(b.dataset.idx) === idx ? barHoverFill : barFill);
+          });
+
+          activeKeys.forEach(k => {
+            const dot = document.getElementById(`trendDot-${k}`);
+            if (dot) {
+              dot.setAttribute('cx', px.toFixed(1));
+              dot.setAttribute('cy', yAt(data[k][idx]).toFixed(1));
+            }
+          });
+
+          const rowsHtml = activeKeys.map(k => `
+            <div class="tooltip-row">
+              <span class="tooltip-row-label">
+                <span class="cat-dot" style="background:${getSeriesColor(k)};"></span>
+                <span>${CATEGORY_META[k].label}</span>
+              </span>
+              <span class="tooltip-row-val tabular">${data[k][idx]}</span>
+            </div>
+          `).join('');
+
+          tooltip.innerHTML = `
+            <div class="tooltip-date">
+              <span>${data.labels[idx]}</span>
+              <span class="mono" style="color:var(--text-muted); font-weight:500;">上传 ${uploads[idx]} 篇</span>
+            </div>
+            ${rowsHtml || '<div style="font-size:11.5px; color:var(--text-muted);">未勾选分类</div>'}
+          `;
+          tooltip.classList.add('visible');
+
+          // Position tooltip without clipping
+          const stageX = (px / W) * rect.width;
+          const tipW = tooltip.offsetWidth || 190;
+          const placeLeft = stageX + tipW + 20 > rect.width;
+          tooltip.style.left = (placeLeft ? Math.max(8, stageX - tipW - 14) : stageX + 14) + 'px';
+        }
+
+        function handleLeave() {
+          hoverGroup.style.display = 'none';
+          tooltip.classList.remove('visible');
+          bars.forEach(b => b.setAttribute('fill', barFill));
+        }
+
+        hitRect.addEventListener('mousemove', handleMove);
+        hitRect.addEventListener('mouseleave', handleLeave);
+      }
+
+      /* =========================================================
+         7. Collision-Free Interactive SVG Keyword Cloud
+         ========================================================= */
+      function collectKeywords() {
+        const posts = getProjectPosts();
+        const map = new Map();
+        posts.forEach(p => {
+          p.keywords.forEach(k => {
+            const existing = map.get(k.word);
+            if (existing) {
+              existing.weight = Math.min(100, existing.weight + Math.round(k.weight * 0.25));
+              existing.count += 1;
+              existing.posts.push(p.title);
+            } else {
+              map.set(k.word, {
+                word: k.word,
+                weight: k.weight,
+                category: p.category,
+                count: 1,
+                posts: [p.title]
+              });
+            }
+          });
+        });
+        return Array.from(map.values()).sort((a, b) => b.weight - a.weight).slice(0, 24);
+      }
+
+      function renderWordCloud() {
+        const svg = document.getElementById('wordcloudSvg');
+        const stage = document.getElementById('wordcloudStage');
+        const tip = document.getElementById('cloudTooltip');
+        const resetBtn = document.getElementById('resetCloudFilterBtn');
+        const words = collectKeywords();
+
+        document.getElementById('cloudCountStat').textContent = `共索引 ${words.length} 个高频技术关键词`;
+        resetBtn.style.display = state.selectedKeyword ? 'inline-flex' : 'none';
+
+        const W = 430, H = 276;
+        const cx = W / 2, cy = H / 2;
+        svg.innerHTML = '';
+
+        if (words.length === 0) return;
+
+        const maxW = words[0].weight;
+        const minW = words[words.length - 1].weight;
+        const span = maxW - minW || 1;
+        const placed = [];
+
+        function overlaps(box) {
+          if (box.x < 8 || box.y < 8 || box.x + box.w > W - 8 || box.y + box.h > H - 8) return true;
+          for (const p of placed) {
+            if (!(box.x + box.w + 6 < p.x || box.x > p.x + p.w + 6 || box.y + box.h + 4 < p.y || box.y > p.y + p.h + 4)) {
+              return true;
+            }
+          }
+          return false;
+        }
+
+        const ns = 'http://www.w3.org/2000/svg';
+        words.forEach((item, idx) => {
+          const norm = (item.weight - minW) / span;
+          const fontSize = Math.round(11.5 + norm * 11.5);
+          const fontWeight = norm > 0.65 ? 700 : norm > 0.3 ? 600 : 500;
+          const color = getSeriesColor(item.category);
+          const isSelected = state.selectedKeyword === item.word;
+          const baseOpacity = state.selectedKeyword ? (isSelected ? 1 : 0.34) : (0.68 + norm * 0.32);
+
+          const textEl = document.createElementNS(ns, 'text');
+          textEl.setAttribute('font-size', String(fontSize));
+          textEl.setAttribute('font-weight', String(fontWeight));
+          textEl.setAttribute('fill', color);
+          textEl.setAttribute('text-anchor', 'middle');
+          textEl.setAttribute('dominant-baseline', 'central');
+          textEl.setAttribute('opacity', baseOpacity.toFixed(2));
+          textEl.setAttribute('class', 'cloud-word');
+          textEl.textContent = item.word;
+          svg.appendChild(textEl);
+
+          // Live exact DOM measurement so zero overlapping ever happens
+          const bbox = textEl.getBBox();
+          const tw = bbox.width || item.word.length * fontSize * 0.72;
+          const th = bbox.height || fontSize * 1.2;
+
+          let found = false;
+          let finalX = cx, finalY = cy;
+          const angleOffset = idx * 1.37;
+          for (let step = 0; step < 480; step++) {
+            const angle = angleOffset + step * 0.24;
+            const r = step * 0.62;
+            const tx = cx + r * Math.cos(angle) * 1.48;
+            const ty = cy + r * Math.sin(angle) * 0.92;
+            const candidate = { x: tx - tw / 2, y: ty - th / 2, w: tw, h: th };
+            if (!overlaps(candidate)) {
+              placed.push(candidate);
+              finalX = tx;
+              finalY = ty;
+              found = true;
+              break;
+            }
+          }
+
+          if (!found) {
+            textEl.remove();
+            return;
+          }
+
+          textEl.setAttribute('x', finalX.toFixed(1));
+          textEl.setAttribute('y', finalY.toFixed(1));
+
+          if (isSelected) {
+            const pill = document.createElementNS(ns, 'rect');
+            pill.setAttribute('x', (finalX - tw / 2 - 6).toFixed(1));
+            pill.setAttribute('y', (finalY - th / 2 - 2).toFixed(1));
+            pill.setAttribute('width', (tw + 12).toFixed(1));
+            pill.setAttribute('height', (th + 4).toFixed(1));
+            pill.setAttribute('rx', '5');
+            pill.setAttribute('fill', state.theme === 'dark' ? 'rgba(255,255,255,0.08)' : 'rgba(17,24,39,0.06)');
+            pill.setAttribute('stroke', color);
+            pill.setAttribute('stroke-width', '1');
+            svg.insertBefore(pill, textEl);
+          }
+
+          textEl.addEventListener('mouseenter', evt => {
+            const rect = stage.getBoundingClientRect();
+            tip.innerHTML = `<strong>${escapeHtml(item.word)}</strong> · 权重 <span class="mono">${item.weight}</span> · ${CATEGORY_META[item.category].label}`;
+            tip.classList.add('visible');
+            const left = Math.min(rect.width - (tip.offsetWidth || 160) - 8, Math.max(8, evt.clientX - rect.left - 40));
+            const top = Math.max(6, evt.clientY - rect.top - 36);
+            tip.style.left = left + 'px';
+            tip.style.top = top + 'px';
+          });
+          textEl.addEventListener('mouseleave', () => tip.classList.remove('visible'));
+          textEl.addEventListener('click', () => {
+            state.selectedKeyword = state.selectedKeyword === item.word ? null : item.word;
+            renderAll();
+          });
+        });
+      }
+
+      /* =========================================================
+         8. Active Filter Pills & Recent Uploads Table
+         ========================================================= */
+      function renderActiveFilters() {
+        const bar = document.getElementById('activeFiltersBar');
+        const pills = [];
+        if (state.selectedKeyword) {
+          pills.push(`<span class="filter-pill">关键词：${escapeHtml(state.selectedKeyword)} <button type="button" data-clear="keyword" aria-label="清除关键词">×</button></span>`);
+        }
+        if (state.search.trim()) {
+          pills.push(`<span class="filter-pill">搜索：${escapeHtml(state.search.trim())} <button type="button" data-clear="search" aria-label="清除搜索">×</button></span>`);
+        }
+        bar.innerHTML = pills.join('');
+        bar.querySelectorAll('button[data-clear]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.clear === 'keyword') state.selectedKeyword = null;
+            if (btn.dataset.clear === 'search') {
+              state.search = '';
+              document.getElementById('globalSearch').value = '';
+            }
+            renderAll();
+          });
+        });
+      }
+
+      function renderLogsTable() {
+        const tbody = document.getElementById('logsTableBody');
+        const list = getFilteredPosts(true);
+
+        if (list.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="6">
+                <div class="empty-state">
+                  <div style="font-weight:600; color:var(--text-primary);">没有找到符合筛选条件的文章</div>
+                  <div style="font-size:12.5px;">尝试更换搜索词或清除当前关键词筛选</div>
+                  <button class="btn btn-secondary btn-sm" id="clearEmptyFiltersBtn">重置所有筛选</button>
+                </div>
+              </td>
+            </tr>
+          `;
+          document.getElementById('clearEmptyFiltersBtn')?.addEventListener('click', () => {
+            state.selectedKeyword = null;
+            state.search = '';
+            state.tableCategory = 'all';
+            state.project = 'all';
+            document.getElementById('globalSearch').value = '';
+            syncControlsUI();
+            renderAll();
+          });
+          return;
+        }
+
+        tbody.innerHTML = list.map(post => {
+          const cat = CATEGORY_META[post.category];
+          const words = countChineseAndWords(post.markdown);
+          const readMin = estimateReadMin(post.markdown);
+          const isSelected = state.activePostId === post.id;
+          return `
+            <tr data-post-id="${post.id}" class="${isSelected ? 'selected-row' : ''}">
+              <td>
+                <div class="ts-cell">
+                  <span class="ts-main mono">${post.timestamp}</span>
+                  <span class="ts-rel">${escapeHtml(post.relTime)} · ${post.views[state.range]} 阅读</span>
+                </div>
+              </td>
+              <td>
+                <div class="article-cell">
+                  <div class="article-cell-title">
+                    <span>${escapeHtml(post.title)}</span>
+                  </div>
+                  <div class="article-cell-excerpt">${escapeHtml(post.summary)}</div>
+                  <div class="inline-tags" style="margin-top:2px;">
+                    ${post.tags.slice(0, 4).map(t => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join('')}
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="cat-badge ${post.category}">
+                  <span class="cat-dot" style="background:currentColor;"></span>
+                  ${cat.label}
+                </span>
+              </td>
+              <td>
+                <div class="ts-cell">
+                  <span class="ts-main tabular">${words.toLocaleString()} 字</span>
+                  <span class="ts-rel tabular">${byteSizeKB(post.markdown)} · ${readMin} min</span>
+                </div>
+              </td>
+              <td>
+                <span class="status-pill ${post.status}">${escapeHtml(post.statusLabel)}</span>
+              </td>
+              <td>
+                <div class="row-actions">
+                  <button class="row-action-btn" data-open-id="${post.id}">Trace</button>
+                  <button class="row-action-btn" data-export-id="${post.id}" title="导出单篇 .md">MD</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('tr[data-post-id]').forEach(tr => {
+          tr.addEventListener('click', evt => {
+            const expBtn = evt.target.closest('button[data-export-id]');
+            if (expBtn) {
+              evt.stopPropagation();
+              const post = state.posts.find(p => p.id === expBtn.dataset.exportId);
+              if (post) {
+                downloadMarkdownFile(`${post.slug}.md`, buildSinglePostMarkdown(post));
+                showToast(`已导出 ${post.slug}.md`);
+              }
+              return;
+            }
+            openDrawer(tr.dataset.postId);
+          });
+        });
+      }
+
+      /* =========================================================
+         9. Articles Library, Analytics, About & Guestbook Views
+         ========================================================= */
+      function renderLibrary() {
+        const grid = document.getElementById('libraryGrid');
+        grid.className = `library-grid ${state.libraryMode === 'list' ? 'list-mode' : ''}`;
+        const list = getFilteredPosts(false);
+
+        if (list.length === 0) {
+          grid.innerHTML = `<div class="card" style="grid-column:1/-1;"><div class="empty-state">暂无匹配文章，请调整顶部专栏或搜索关键词。</div></div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map(post => {
+          const cat = CATEGORY_META[post.category];
+          const words = countChineseAndWords(post.markdown);
+          return `
+            <article class="card post-card" data-post-id="${post.id}">
+              <div class="post-card-top">
+                <span class="cat-badge ${post.category}">
+                  <span class="cat-dot" style="background:currentColor;"></span>
+                  ${cat.label}
+                </span>
+                <span class="mono" style="font-size:11.5px; color:var(--text-muted);">${post.date}</span>
+              </div>
+              <h3 class="post-card-title">${escapeHtml(post.title)}</h3>
+              <p class="post-card-excerpt">${escapeHtml(post.summary)}</p>
+              <div class="inline-tags">
+                ${post.tags.map(t => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join('')}
+              </div>
+              <div class="post-card-footer">
+                <span class="tabular">${words.toLocaleString()} 字 · ${estimateReadMin(post.markdown)} 分钟阅读</span>
+                <span class="mono" style="color:var(--text-secondary);">打开 Trace →</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.post-card').forEach(card => {
+          card.addEventListener('click', () => openDrawer(card.dataset.postId));
+        });
+      }
+
+      function renderAnalytics() {
+        // 1. Category breakdown
+        const totalWords = state.posts.reduce((s, p) => s + countChineseAndWords(p.markdown), 0) || 1;
+        const catEl = document.getElementById('catBreakdownList');
+        catEl.innerHTML = ['agent', 'cs', 'projects'].map(key => {
+          const items = state.posts.filter(p => p.category === key);
+          const words = items.reduce((s, p) => s + countChineseAndWords(p.markdown), 0);
+          const pct = Math.round((words / totalWords) * 100);
+          const color = getSeriesColor(key);
+          return `
+            <div class="cat-bar-item">
+              <div class="cat-bar-meta">
+                <span style="display:flex; align-items:center; gap:7px; font-weight:600;">
+                  <span class="cat-dot" style="background:${color};"></span>
+                  ${CATEGORY_META[key].label}
+                </span>
+                <span class="tabular" style="color:var(--text-secondary);">${items.length} 篇 · ${words.toLocaleString()} 字 (${pct}%)</span>
+              </div>
+              <div class="cat-bar-track">
+                <div class="cat-bar-fill" style="width:${pct}%; background:${color};"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // 2. 16-week Writing Heatmap SVG
+        const wrap = document.getElementById('heatmapWrap');
+        const cols = 16, rows = 7, size = 14, gap = 4;
+        const svgW = cols * (size + gap) + 8;
+        const svgH = rows * (size + gap) + 22;
+        const isDark = state.theme === 'dark';
+        const levels = isDark
+          ? ['#18181B', '#1E3A5F', '#1D4ED8', '#3B82F6', '#60A5FA']
+          : ['#F3F4F6', '#DBEAFE', '#93C5FD', '#3B82F6', '#1D4ED8'];
+
+        let rects = '';
+        for (let c = 0; c < cols; c++) {
+          for (let r = 0; r < rows; r++) {
+            const seed = (c * 7 + r * 3 + (c === 15 ? 4 : 0)) % 11;
+            let lvl = 0;
+            if (seed > 8) lvl = 4;
+            else if (seed > 6) lvl = 3;
+            else if (seed > 4) lvl = 2;
+            else if (seed > 2) lvl = 1;
+            if (c === 13 && r === 6) lvl = 4;
+            if (c === 15 && r === 3) lvl = 4;
+            const x = 4 + c * (size + gap);
+            const y = 4 + r * (size + gap);
+            rects += `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="3" fill="${levels[lvl]}"><title>第 ${c + 1} 周 · 星期 ${r + 1}：${lvl} 次文档提交</title></rect>`;
+          }
+        }
+        wrap.innerHTML = `
+          <svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}">
+            ${rects}
+            <text x="4" y="${svgH - 4}" font-size="10.5" fill="var(--text-muted)">16 周前</text>
+            <text x="${svgW - 4}" y="${svgH - 4}" text-anchor="end" font-size="10.5" fill="var(--text-muted)">本周</text>
+          </svg>
+        `;
+
+        // 3. Article Volume Comparison Bar Chart
+        const chartEl = document.getElementById('articleSizeChart');
+        const sorted = [...state.posts].sort((a, b) => countChineseAndWords(b.markdown) - countChineseAndWords(a.markdown));
+        const maxW = countChineseAndWords(sorted[0].markdown) || 1;
+        chartEl.innerHTML = `<div class="cat-bar-list">${sorted.map(p => {
+          const w = countChineseAndWords(p.markdown);
+          const pct = Math.max(8, Math.round((w / maxW) * 100));
+          const c = getSeriesColor(p.category);
+          return `
+            <div class="cat-bar-item" style="cursor:pointer;" data-open-id="${p.id}">
+              <div class="cat-bar-meta">
+                <span style="font-weight:500; color:var(--text-primary);">${escapeHtml(p.title)}</span>
+                <span class="mono" style="font-size:12px; color:var(--text-secondary);">${w.toLocaleString()} 字 · ${extractHeadings(p.markdown).length} 章节</span>
+              </div>
+              <div class="cat-bar-track">
+                <div class="cat-bar-fill" style="width:${pct}%; background:${c};"></div>
+              </div>
+            </div>
+          `;
+        }).join('')}</div>`;
+        chartEl.querySelectorAll('[data-open-id]').forEach(el => {
+          el.addEventListener('click', () => openDrawer(el.dataset.openId));
+        });
+      }
+
+      function renderGuestbook() {
+        const list = document.getElementById('guestbookList');
+        list.innerHTML = state.guestbook.map(item => `
+          <div class="gb-item">
+            <div class="gb-item-head">
+              <strong style="color:var(--text-primary);">${escapeHtml(item.author)}</strong>
+              <span class="mono" style="font-size:11px; color:var(--text-muted);">${escapeHtml(item.time)}</span>
+            </div>
+            <p style="font-size:12.5px; color:var(--text-secondary); line-height:1.55;">${escapeHtml(item.message)}</p>
+          </div>
+        `).join('');
+      }
+
+      /* =========================================================
+         10. Right Slide-Over Trace & Article Detail Drawer
+         ========================================================= */
+      function openDrawer(postId) {
+        const post = state.posts.find(p => p.id === postId);
+        if (!post) return;
+        state.activePostId = postId;
+
+        const cat = CATEGORY_META[post.category];
+        const words = countChineseAndWords(post.markdown);
+        const headings = extractHeadings(post.markdown);
+        const totalMs = post.traceSpans.reduce((s, sp) => s + sp.dur, 0);
+
+        document.getElementById('drawerTraceId').textContent = post.id;
+        const catBadge = document.getElementById('drawerCatBadge');
+        catBadge.className = `cat-badge ${post.category}`;
+        catBadge.innerHTML = `<span class="cat-dot" style="background:currentColor;"></span>${cat.label}`;
+
+        const stPill = document.getElementById('drawerStatusPill');
+        stPill.className = `status-pill ${post.status}`;
+        stPill.textContent = post.statusLabel;
+
+        document.getElementById('drawerTitle').textContent = post.title;
+
+        document.getElementById('drawerMetaStrip').innerHTML = `
+          <div class="meta-cell">
+            <span class="meta-cell-label">上传时间</span>
+            <span class="meta-cell-val mono">${post.date}</span>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-cell-label">正文体量</span>
+            <span class="meta-cell-val tabular">${words.toLocaleString()} 字 · ${byteSizeKB(post.markdown)}</span>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-cell-label">预计阅读</span>
+            <span class="meta-cell-val tabular">${estimateReadMin(post.markdown)} 分钟</span>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-cell-label">构建 Trace 耗时</span>
+            <span class="meta-cell-val mono">${totalMs} ms · ${headings.length} 节</span>
+          </div>
+        `;
+
+        // Panel 1: Trace + Keywords + Tags + Outline + Related
+        const related = state.posts
+          .filter(p => p.id !== post.id)
+          .map(p => ({
+            post: p,
+            score: (p.category === post.category ? 3 : 0) + p.tags.filter(t => post.tags.includes(t)).length * 2
+          }))
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 3);
+
+        document.getElementById('drawer-panel-trace').innerHTML = `
+          <div class="drawer-section">
+            <div class="drawer-section-title">
+              <span>内容摘要</span>
+              <button class="btn btn-secondary btn-sm" id="jumpToReaderBtn">阅读完整正文 →</button>
+            </div>
+            <div style="padding:12px 14px; border-radius:var(--radius-md); border:1px solid var(--border-subtle); background:var(--bg-page); font-size:13px; color:var(--text-primary); line-height:1.65;">
+              ${escapeHtml(post.summary)}
+            </div>
+          </div>
+
+          <div class="drawer-section">
+            <div class="drawer-section-title">
+              <span>归档标签（Tags）</span>
+              <span class="mono" style="font-size:11px; color:var(--text-muted);">${post.tags.length} 项</span>
+            </div>
+            <div class="inline-tags">
+              ${post.tags.map(t => `<span class="tag-chip" style="font-size:12px; padding:3px 9px;">#${escapeHtml(t)}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="drawer-section">
+            <div class="drawer-section-title">
+              <span>关键词权重分析（点击可联动主看板筛选）</span>
+              <span class="mono" style="font-size:11px; color:var(--text-muted);">TF 归一化得分</span>
+            </div>
+            <div class="kw-weight-grid">
+              ${post.keywords.map(k => `
+                <div class="kw-weight-item" data-filter-kw="${escapeHtml(k.word)}">
+                  <div class="kw-weight-head">
+                    <span style="font-weight:600; color:var(--text-primary);">${escapeHtml(k.word)}</span>
+                    <span class="mono" style="color:var(--text-secondary);">${k.weight}</span>
+                  </div>
+                  <div class="kw-weight-bar">
+                    <div class="kw-weight-fill" style="width:${k.weight}%; background:${getSeriesColor(post.category)};"></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="drawer-section">
+            <div class="drawer-section-title">
+              <span>文档构建与索引 Trace 瀑布图</span>
+              <span class="mono" style="font-size:11px; color:var(--text-muted);">总计 ${totalMs} ms</span>
+            </div>
+            <div class="trace-waterfall">
+              ${post.traceSpans.map(sp => {
+                const leftPct = (sp.start / totalMs) * 100;
+                const widthPct = Math.max(4, (sp.dur / totalMs) * 100);
+                return `
+                  <div class="trace-span-row">
+                    <span class="trace-span-name">${escapeHtml(sp.name)}</span>
+                    <div class="trace-bar-track">
+                      <div class="trace-bar-seg" style="left:${leftPct.toFixed(1)}%; width:${widthPct.toFixed(1)}%; background:${getSeriesColor(sp.color)};"></div>
+                    </div>
+                    <span class="trace-span-ms mono">${sp.dur} ms</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="drawer-section">
+            <div class="drawer-section-title">
+              <span>文章章节大纲</span>
+              <span class="mono" style="font-size:11px; color:var(--text-muted);">${headings.length} 个小节</span>
+            </div>
+            <div class="outline-list">
+              ${headings.map(h => `<button class="outline-item lvl-${h.level}" data-outline-jump="true">${escapeHtml(h.text)}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="drawer-section">
+            <div class="drawer-section-title"><span>关联文章推荐</span></div>
+            <div class="related-list">
+              ${related.map(r => `
+                <button class="related-item" data-rel-id="${r.post.id}">
+                  <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
+                    <span style="font-size:13px; font-weight:600; color:var(--text-primary);">${escapeHtml(r.post.title)}</span>
+                    <span style="font-size:11.5px; color:var(--text-muted);">${CATEGORY_META[r.post.category].label} · ${r.post.date}</span>
+                  </div>
+                  <span class="mono" style="font-size:11.5px; color:var(--text-secondary); flex-shrink:0;">查看 →</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        // Panel 2: Full Rendered Markdown
+        document.getElementById('drawer-panel-reader').innerHTML = `<div class="md-prose">${renderMarkdown(post.markdown)}</div>`;
+
+        // Panel 3: Raw Markdown Source
+        document.getElementById('drawer-panel-raw').innerHTML = `<pre class="raw-md-box">${escapeHtml(buildSinglePostMarkdown(post))}</pre>`;
+
+        // Bind drawer internal actions
+        document.getElementById('jumpToReaderBtn')?.addEventListener('click', () => switchDrawerTab('reader'));
+        document.querySelectorAll('#drawer-panel-trace [data-outline-jump]').forEach(btn => {
+          btn.addEventListener('click', () => switchDrawerTab('reader'));
+        });
+        document.querySelectorAll('#drawer-panel-trace [data-filter-kw]').forEach(el => {
+          el.addEventListener('click', () => {
+            state.selectedKeyword = el.dataset.filterKw;
+            closeDrawer();
+            switchView('overview');
+            renderAll();
+            showToast(`已按关键词「${state.selectedKeyword}」筛选看板`);
+          });
+        });
+        document.querySelectorAll('#drawer-panel-trace [data-rel-id]').forEach(btn => {
+          btn.addEventListener('click', () => openDrawer(btn.dataset.relId));
+        });
+
+        switchDrawerTab('trace');
+        document.getElementById('drawerBackdrop').classList.add('open');
+        const drawer = document.getElementById('detailDrawer');
+        drawer.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+        document.getElementById('drawerBody').scrollTop = 0;
+
+        renderLogsTable();
+      }
+
+      function closeDrawer() {
+        state.activePostId = null;
+        document.getElementById('drawerBackdrop').classList.remove('open');
+        const drawer = document.getElementById('detailDrawer');
+        drawer.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+        renderLogsTable();
+      }
+
+      function switchDrawerTab(tabName) {
+        state.activeDrawerTab = tabName;
+        document.querySelectorAll('.drawer-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.drawerTab === tabName);
+        });
+        document.querySelectorAll('.drawer-panel').forEach(p => {
+          p.classList.toggle('active', p.id === `drawer-panel-${tabName}`);
+        });
+      }
+
+      /* =========================================================
+         11. Navigation & Global Interactions
+         ========================================================= */
+      function switchView(viewName) {
+        state.view = viewName;
+        document.querySelectorAll('.view-section').forEach(sec => {
+          sec.classList.toggle('active', sec.id === `view-${viewName}`);
+        });
+        document.querySelectorAll('.nav-item[data-view]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.view === viewName);
+        });
+        if (viewName === 'overview') {
+          renderTrendChart();
+          renderWordCloud();
+        } else if (viewName === 'articles') {
+          renderLibrary();
+        } else if (viewName === 'analytics') {
+          renderAnalytics();
+        } else if (viewName === 'about') {
+          renderGuestbook();
+        }
+      }
+
+      function syncControlsUI() {
+        const projLabels = {
+          all: '全部专栏 · my-blog',
+          agent: 'Agent 开发专栏',
+          cs: 'CS 基础与 408',
+          projects: '项目实战记录'
+        };
+        const projDotColors = {
+          all: 'var(--text-primary)',
+          agent: 'var(--accent-agent)',
+          cs: 'var(--accent-cs)',
+          projects: 'var(--accent-projects)'
+        };
+        document.getElementById('projectLabel').textContent = projLabels[state.project];
+        document.getElementById('projectDot').style.background = projDotColors[state.project];
+        document.querySelectorAll('.project-option').forEach(opt => {
+          opt.classList.toggle('active', opt.dataset.project === state.project);
+        });
+        document.querySelectorAll('.filter-tab[data-tab-cat]').forEach(tab => {
+          tab.classList.toggle('active', tab.dataset.tabCat === state.tableCategory);
+        });
+      }
+
+      function renderAll() {
+        updateCounts();
+        renderActiveFilters();
+        renderKpis();
+        renderTrendChart();
+        renderWordCloud();
+        renderLogsTable();
+        renderLibrary();
+        renderAnalytics();
+        renderGuestbook();
+      }
+
+      function bindEvents() {
+        // Sidebar Collapse
+        document.getElementById('sidebarToggleBtn').addEventListener('click', () => {
+          state.sidebarCollapsed = !state.sidebarCollapsed;
+          document.getElementById('sidebar').classList.toggle('collapsed', state.sidebarCollapsed);
+        });
+
+        // View Navigation
+        document.querySelectorAll('.nav-item[data-view]').forEach(btn => {
+          btn.addEventListener('click', () => switchView(btn.dataset.view));
+        });
+
+        // Sidebar Quick Category Filter
+        document.querySelectorAll('.nav-item[data-quick-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const cat = btn.dataset.quickCat;
+            state.project = state.project === cat ? 'all' : cat;
+            state.tableCategory = 'all';
+            syncControlsUI();
+            renderAll();
+            showToast(state.project === 'all' ? '已切回全部专栏' : `已切换至「${CATEGORY_META[cat].label}」空间`);
+          });
+        });
+
+        // Project Switcher Dropdown
+        const projTrigger = document.getElementById('projectTrigger');
+        const projMenu = document.getElementById('projectMenu');
+        projTrigger.addEventListener('click', evt => {
+          evt.stopPropagation();
+          const open = projMenu.classList.toggle('open');
+          projTrigger.setAttribute('aria-expanded', String(open));
+        });
+        document.querySelectorAll('.project-option').forEach(opt => {
+          opt.addEventListener('click', () => {
+            state.project = opt.dataset.project;
+            state.tableCategory = 'all';
+            projMenu.classList.remove('open');
+            projTrigger.setAttribute('aria-expanded', 'false');
+            syncControlsUI();
+            renderAll();
+          });
+        });
+        document.addEventListener('click', () => {
+          projMenu.classList.remove('open');
+          projTrigger.setAttribute('aria-expanded', 'false');
+        });
+
+        // Time Range Switcher
+        document.querySelectorAll('.segmented-btn[data-range]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.range = btn.dataset.range;
+            document.querySelectorAll('.segmented-btn[data-range]').forEach(b => b.classList.toggle('active', b === btn));
+            renderKpis();
+            renderTrendChart();
+            renderLogsTable();
+          });
+        });
+
+        // Global Search + "/" shortcut
+        const searchInput = document.getElementById('globalSearch');
+        searchInput.addEventListener('input', () => {
+          state.search = searchInput.value;
+          renderActiveFilters();
+          renderLogsTable();
+          renderLibrary();
+        });
+        document.addEventListener('keydown', evt => {
+          if (evt.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+            evt.preventDefault();
+            searchInput.focus();
+          } else if (evt.key === 'Escape') {
+            if (document.getElementById('newPostModal').classList.contains('open')) {
+              document.getElementById('newPostModal').classList.remove('open');
+            } else if (state.activePostId) {
+              closeDrawer();
+            }
+          }
+        });
+
+        // Export All Filtered Markdown
+        document.getElementById('exportMdBtn').addEventListener('click', () => {
+          const list = getFilteredPosts(true);
+          if (list.length === 0) {
+            showToast('当前筛选结果为空，无法导出');
+            return;
+          }
+          const today = new Date().toISOString().slice(0, 10);
+          const header = `# FieldNote Blog 导出归档 (${today})\n\n> 共导出 ${list.length} 篇文章 · 空间：${state.project === 'all' ? '全部专栏' : CATEGORY_META[state.project].label}\n\n## 目录\n${list.map((p, i) => `${i + 1}. ${p.title} (${p.date} · ${CATEGORY_META[p.category].label})`).join('\n')}\n\n---\n\n`;
+          const body = list.map(p => buildSinglePostMarkdown(p)).join('\n\n---\n\n');
+          downloadMarkdownFile(`fieldnote-blog-export-${today}.md`, header + body);
+          showToast(`已导出 ${list.length} 篇文章为 Markdown 文档`);
+        });
+
+        // Theme Toggle
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+          state.theme = state.theme === 'light' ? 'dark' : 'light';
+          applyTheme();
+          renderKpis();
+          renderTrendChart();
+          renderWordCloud();
+          renderAnalytics();
+          if (state.activePostId) openDrawer(state.activePostId);
+        });
+
+        // Series Checkboxes
+        document.querySelectorAll('#seriesControls .series-toggle').forEach(lbl => {
+          lbl.addEventListener('click', evt => {
+            evt.preventDefault();
+            const key = lbl.dataset.series;
+            state.visibleSeries[key] = !state.visibleSeries[key];
+            lbl.classList.toggle('checked', state.visibleSeries[key]);
+            lbl.classList.toggle('unchecked', !state.visibleSeries[key]);
+            lbl.querySelector('input').checked = state.visibleSeries[key];
+            const checkBox = lbl.querySelector('.series-check');
+            checkBox.style.background = state.visibleSeries[key] ? `var(--accent-${key})` : 'transparent';
+            renderTrendChart();
+          });
+        });
+
+        // Reset Word Cloud Filter
+        document.getElementById('resetCloudFilterBtn').addEventListener('click', () => {
+          state.selectedKeyword = null;
+          renderAll();
+        });
+
+        // Table Category Filter Tabs
+        document.querySelectorAll('#tableCatTabs .filter-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            state.tableCategory = tab.dataset.tabCat;
+            syncControlsUI();
+            renderLogsTable();
+          });
+        });
+
+        // Library Grid/List Switcher
+        document.querySelectorAll('.segmented-btn[data-lib-mode]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.libraryMode = btn.dataset.libMode;
+            document.querySelectorAll('.segmented-btn[data-lib-mode]').forEach(b => b.classList.toggle('active', b === btn));
+            renderLibrary();
+          });
+        });
+
+        // Drawer Controls
+        document.getElementById('drawerCloseBtn').addEventListener('click', closeDrawer);
+        document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+        document.querySelectorAll('.drawer-tab').forEach(btn => {
+          btn.addEventListener('click', () => switchDrawerTab(btn.dataset.drawerTab));
+        });
+        document.getElementById('drawerExportMdBtn').addEventListener('click', () => {
+          const post = state.posts.find(p => p.id === state.activePostId);
+          if (!post) return;
+          downloadMarkdownFile(`${post.slug}.md`, buildSinglePostMarkdown(post));
+          showToast(`已导出 ${post.slug}.md`);
+        });
+        document.getElementById('drawerCopyMdBtn').addEventListener('click', async () => {
+          const post = state.posts.find(p => p.id === state.activePostId);
+          if (!post) return;
+          const md = buildSinglePostMarkdown(post);
+          try {
+            await navigator.clipboard.writeText(md);
+            showToast('已复制文章 Markdown 源码到剪贴板');
+          } catch (_) {
+            showToast('浏览器未授予剪贴板权限，请使用导出 .md');
+          }
+        });
+
+        // New Post Composer Modal
+        const modal = document.getElementById('newPostModal');
+        const openModal = () => modal.classList.add('open');
+        const closeModal = () => modal.classList.remove('open');
+        document.getElementById('openNewPostBtn').addEventListener('click', openModal);
+        document.getElementById('openNewPostBtn2').addEventListener('click', openModal);
+        document.getElementById('closeNewPostModal').addEventListener('click', closeModal);
+        document.getElementById('cancelNewPostBtn').addEventListener('click', closeModal);
+        modal.addEventListener('click', evt => { if (evt.target === modal) closeModal(); });
+
+        document.getElementById('newPostForm').addEventListener('submit', evt => {
+          evt.preventDefault();
+          const title = document.getElementById('npTitle').value.trim();
+          const category = document.getElementById('npCategory').value;
+          const tags = document.getElementById('npTags').value.split(/[,，]/).map(s => s.trim()).filter(Boolean);
+          const summary = document.getElementById('npSummary').value.trim();
+          const body = document.getElementById('npBody').value.trim();
+          if (!title || !body) return;
+
+          const now = new Date();
+          const date = now.toISOString().slice(0, 10);
+          const pad2 = n => String(n).padStart(2, '0');
+          const ts = `${date} ${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+          const newPost = {
+            id: `DOC-${date.replace(/-/g, '')}-NW${pad2(state.posts.length + 1)}`,
+            slug: `post-${Date.now().toString(36)}`,
+            title,
+            date,
+            timestamp: ts,
+            relTime: '刚刚上传',
+            category,
+            status: 'updated',
+            statusLabel: '新上传',
+            tags: tags.length ? tags : ['笔记'],
+            keywords: (tags.length ? tags : ['新笔记']).map((w, i) => ({ word: w, weight: Math.max(66, 94 - i * 7) })),
+            views: { '24h': 12, '7d': 12, '30d': 12 },
+            summary: summary || title,
+            traceSpans: [
+              { name: 'Frontmatter 元数据解析', start: 0, dur: 3, color: category },
+              { name: 'Markdown AST 语法树构建', start: 3, dur: 10, color: category },
+              { name: '关键词 TF 权重索引提取', start: 13, dur: 7, color: 'projects' },
+              { name: '本地持久化与看板同步', start: 20, dur: 6, color: 'cs' }
+            ],
+            markdown: `# ${title}\n\n${body}`
+          };
+          state.posts.unshift(newPost);
+          try { localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(state.posts)); } catch (_) {}
+          evt.target.reset();
+          closeModal();
+          renderAll();
+          openDrawer(newPost.id);
+          showToast(`已发布「${title}」并同步至看板`);
+        });
+
+        // Guestbook Form
+        document.getElementById('guestbookForm').addEventListener('submit', evt => {
+          evt.preventDefault();
+          const author = document.getElementById('gbAuthor').value.trim();
+          const message = document.getElementById('gbMessage').value.trim();
+          if (!author || !message) return;
+          const now = new Date();
+          const pad2 = n => String(n).padStart(2, '0');
+          const time = `${now.toISOString().slice(0, 10)} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+          state.guestbook.unshift({ author, time, message });
+          try { localStorage.setItem(STORAGE_GB_KEY, JSON.stringify(state.guestbook)); } catch (_) {}
+          evt.target.reset();
+          renderGuestbook();
+          showToast('留言已发布');
+        });
+      }
+
+      /* =========================================================
+         12. Bootstrap
+         ========================================================= */
+      applyTheme();
+      bindEvents();
+      syncControlsUI();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

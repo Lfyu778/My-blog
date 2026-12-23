@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run build",
-  "outputDirectory": "docs/.vitepress/dist",
-  "framework": "vitepress"
+  "buildCommand": "npm run build:console",
+  "outputDirectory": "blog-console",
+  "framework": null
 }
