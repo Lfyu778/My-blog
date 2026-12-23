@@ -313,6 +313,20 @@
       white-space: nowrap;
     }
 
+    .nav-section-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .nav-section-hint {
+      font-size: 10.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+      opacity: 0.82;
+    }
+
     .nav-item {
       height: 34px;
       padding: 0 10px;
@@ -2511,33 +2525,36 @@
         </div>
 
         <div class="nav-group">
-          <div class="nav-section-label">专栏快捷筛选</div>
-          <button class="nav-item" data-quick-cat="agent" title="Agent 与编排">
+          <div class="nav-section-label nav-section-row">
+            <span>专栏快捷筛选</span>
+            <span class="nav-section-hint">双击取消选中</span>
+          </div>
+          <button class="nav-item" data-quick-cat="agent" title="Agent 与编排（双击取消选中）">
             <span class="cat-dot" style="background: var(--accent-agent);"></span>
             <span class="nav-label">Agent 与编排</span>
             <span class="nav-count tabular" id="nav-count-agent">4</span>
           </button>
-          <button class="nav-item" data-quick-cat="rag" title="LLM 推理与 RAG">
+          <button class="nav-item" data-quick-cat="rag" title="LLM 推理与 RAG（双击取消选中）">
             <span class="cat-dot" style="background: var(--accent-rag);"></span>
             <span class="nav-label">LLM 推理与 RAG</span>
             <span class="nav-count tabular" id="nav-count-rag">3</span>
           </button>
-          <button class="nav-item" data-quick-cat="cs" title="CS 与 408 底层">
+          <button class="nav-item" data-quick-cat="cs" title="CS 与 408 底层（双击取消选中）">
             <span class="cat-dot" style="background: var(--accent-cs);"></span>
             <span class="nav-label">CS 与 408 底层</span>
             <span class="nav-count tabular" id="nav-count-cs">4</span>
           </button>
-          <button class="nav-item" data-quick-cat="infra" title="后端与系统工具">
+          <button class="nav-item" data-quick-cat="infra" title="后端与系统工具（双击取消选中）">
             <span class="cat-dot" style="background: var(--accent-infra);"></span>
             <span class="nav-label">后端与系统工具</span>
             <span class="nav-count tabular" id="nav-count-infra">2</span>
           </button>
-          <button class="nav-item" data-quick-cat="projects" title="项目实战与 UI">
+          <button class="nav-item" data-quick-cat="projects" title="项目实战与 UI（双击取消选中）">
             <span class="cat-dot" style="background: var(--accent-projects);"></span>
             <span class="nav-label">项目实战与 UI</span>
             <span class="nav-count tabular" id="nav-count-projects">4</span>
           </button>
-          <button class="nav-item" data-quick-cat="thinking" title="思考与方法论">
+          <button class="nav-item" data-quick-cat="thinking" title="思考与方法论（双击取消选中）">
             <span class="cat-dot" style="background: var(--accent-thinking);"></span>
             <span class="nav-label">思考与方法论</span>
             <span class="nav-count tabular" id="nav-count-thinking">2</span>
@@ -6035,16 +6052,30 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
           btn.addEventListener('click', () => switchView(btn.dataset.view));
         });
 
-        // Sidebar Quick Category Filter
+        // Sidebar Quick Category Filter (supports click toggle & double-click clear)
         document.querySelectorAll('.nav-item[data-quick-cat]').forEach(btn => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', evt => {
             const cat = btn.dataset.quickCat;
-            state.project = state.project === cat ? 'all' : cat;
+            if (evt.detail >= 2) {
+              state.project = 'all';
+            } else {
+              state.project = state.project === cat ? 'all' : cat;
+            }
             state.tableCategory = 'all';
             state.selectedKeyword = null;
             syncControlsUI();
             renderAll();
-            showToast(state.project === 'all' ? '已切回全部专栏' : `已切换至「${CATEGORY_META[cat].label}」空间`);
+            if (evt.detail === 1) {
+              showToast(state.project === 'all' ? '已取消专栏筛选，切回全部' : `已切换至「${CATEGORY_META[cat].label}」空间`);
+            }
+          });
+          btn.addEventListener('dblclick', () => {
+            state.project = 'all';
+            state.tableCategory = 'all';
+            state.selectedKeyword = null;
+            syncControlsUI();
+            renderAll();
+            showToast('已取消专栏筛选，切回全部');
           });
         });
 
