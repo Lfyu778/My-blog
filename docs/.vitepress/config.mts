@@ -54,6 +54,7 @@ export default defineConfig({
         {
           text: '🔧 项目实战',
           items: [
+            { text: 'AI 编程与 Agent 长期工程化实战：从上下文机制到 Harness 三马具', link: '/posts/projects/ai-coding-context-harness' },
             { text: 'VitePress 个人博客从零搭建', link: '/posts/projects/vitepress-blog' },
             { text: '教育类 Agent：我的下一个项目规划', link: '/posts/projects/education-agent' },
           ]
