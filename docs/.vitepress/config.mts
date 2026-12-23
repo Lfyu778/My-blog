@@ -33,6 +33,8 @@ export default defineConfig({
         {
           text: '🤖 Agent 开发',
           items: [
+            { text: 'RAG 检索增强生成工程全解：六种切块策略、双路检索与落地选型', link: '/posts/agent/rag-engineering-guide' },
+            { text: 'Coding Agent 底层架构与审核发布链路：从 ReAct 源码机制到四阶段代码审核', link: '/posts/agent/harness-and-ai-code-review' },
             { text: '什么是 AI Agent？从概念到实践', link: '/posts/agent/what-is-agent' },
             { text: '提示词工程：让 AI 听懂你的话', link: '/posts/agent/prompt-engineering' },
             { text: 'AI Agent 概念模型：从大模型到完整系统', link: '/posts/agent/agent-concept-model' },
@@ -44,6 +46,8 @@ export default defineConfig({
         {
           text: '💻 CS 基础',
           items: [
+            { text: '并发编程与内存管理底层脉络：从进程线程协程到栈堆、GC 与 Rust 所有权', link: '/posts/cs/concurrency-and-memory-model' },
+            { text: '终端、Shell 与 Linux 开发环境全解：从手写 Go Shell 到 PowerShell 与 WSL 远程链路', link: '/posts/cs/shell-terminal-dev-env' },
             { text: 'TCP 三次握手与四次挥手', link: '/posts/cs/tcp-handshake' },
             { text: '进程与线程：到底有什么区别', link: '/posts/cs/process-vs-thread' },
             { text: 'DNS 概念与应用：从域名解析到 CDN', link: '/posts/cs/dns' },
@@ -55,6 +59,7 @@ export default defineConfig({
           text: '🔧 项目实战',
           items: [
             { text: 'AI 编程与 Agent 长期工程化实战：从上下文机制到 Harness 三马具', link: '/posts/projects/ai-coding-context-harness' },
+            { text: 'AI 辅助项目实战方法论：从五步工作流、去 AI 味 UI 细节到鸿蒙上架闭环', link: '/posts/projects/ai-fullstack-ui-harmonyos-workflow' },
             { text: 'VitePress 个人博客从零搭建', link: '/posts/projects/vitepress-blog' },
             { text: '教育类 Agent：我的下一个项目规划', link: '/posts/projects/education-agent' },
           ]
