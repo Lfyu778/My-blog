@@ -5338,9 +5338,13 @@
       const BASE_VISIT_COUNT = 7684;
       const VISIT_STEP = 2;
 
-      function loadAndIncrementVisits() {
+      function getLocalDateKey() {
         const now = new Date();
-        const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      }
+
+      function loadAndIncrementVisits() {
+        const todayKey = getLocalDateKey();
         let total = BASE_VISIT_COUNT;
         let today = 18;
         try {
@@ -5358,6 +5362,26 @@
           localStorage.setItem(STORAGE_VISITS_KEY, JSON.stringify({ total, date: todayKey, today }));
         } catch (_) {}
         return { total, today };
+      }
+
+      async function syncRemoteVisits() {
+        // 仅在 HTTP/HTTPS 域名下尝试请求后端计数接口；本地静态预览无 /api 时自动保留 localStorage 计数
+        if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+        try {
+          const resp = await fetch('/api/visits', { method: 'POST', cache: 'no-store' });
+          if (!resp.ok) return;
+          const data = await resp.json();
+          if (Number.isFinite(data.total) && Number.isFinite(data.today)) {
+            state.visits = { total: data.total, today: data.today };
+            try {
+              localStorage.setItem(
+                STORAGE_VISITS_KEY,
+                JSON.stringify({ total: data.total, date: data.date || getLocalDateKey(), today: data.today })
+              );
+            } catch (_) {}
+            if (state.view === 'overview') renderKpis();
+          }
+        } catch (_) {}
       }
 
       function loadUserPosts() {
@@ -7086,6 +7110,7 @@
       bindEvents();
       syncControlsUI();
       renderAll();
+      syncRemoteVisits();
     })();
   </script>
 </body>
