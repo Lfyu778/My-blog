@@ -3,6 +3,12 @@ title: 终端、Shell 与 Linux 开发环境全解：从手写 Go Shell 到 Powe
 date: 2026-12-19
 tags: [CS, Linux, Shell, Go, 开发环境]
 category: cs
+roadmap: true
+stage: 3
+order: 1
+statusLabel: 知识库合辑
+summary: 整合本地知识库 3 篇环境与 Shell 笔记：厘清终端/Shell/内核边界、Go REPL 与 stdin 踩坑、CMD vs PowerShell 及 WSL/SSH/编译链。
+keywords: [Go 手写 Shell:94, PowerShell 对象管道:90, WSL 与 SSH 免密:87, TTY / PTY:82, GCC / CMake:76]
 ---
 
 # 终端、Shell 与 Linux 开发环境全解：从手写 Go Shell 到 PowerShell 与 WSL 远程链路

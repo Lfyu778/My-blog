@@ -3,6 +3,12 @@ title: Coding Agent 底层架构与审核发布链路：从 ReAct 源码机制�
 date: 2026-12-21
 tags: [Agent, Harness, ReAct, 代码审核, 架构设计]
 category: agent
+roadmap: true
+stage: 3
+order: 1
+statusLabel: 知识库合辑
+summary: 整合本地知识库 3 篇 Harness 与审核专题：梳理 ReAct 报文协议、五层源码机制与权限边界，以及 AI 产出 90% 代码时的四阶段发布链路。
+keywords: [Coding Agent:96, Claude Code 源码:92, 四阶段代码审核:90, Async Generator:84, MCP 协议:83]
 ---
 
 # Coding Agent 底层架构与审核发布链路：从 ReAct 源码机制到四阶段代码审核

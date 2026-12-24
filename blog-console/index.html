@@ -796,6 +796,215 @@
       opacity: 1;
     }
 
+
+    /* =========================================================
+       Curated Anti-Bloat Technical Roadmap (Fixed-Height Grid)
+       ========================================================= */
+    .track-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .track-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .track-pill {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 99px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 130ms ease, color 130ms ease, border-color 130ms ease;
+    }
+
+    .track-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .track-pill.active {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .roadmap-lanes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .roadmap-phase {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .phase-tag {
+      padding: 8px 8px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .phase-tag.final {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border-color: transparent;
+    }
+
+    .phase-num {
+      font-size: 10.5px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      opacity: 0.72;
+    }
+
+    .phase-name {
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .phase-grid.single {
+      grid-template-columns: 1fr;
+    }
+
+    .rm-node {
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      border-left: 3.5px solid var(--node-accent, var(--accent-agent));
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .rm-node:hover {
+      border-color: var(--node-accent, var(--border-strong));
+      background: var(--bg-hover);
+    }
+
+    .rm-node-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .rm-step-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--node-accent, var(--accent-agent));
+      background: var(--node-accent-bg, var(--accent-agent-bg));
+      padding: 1px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .rm-node-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .rm-node-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .rm-connector {
+      margin-left: 96px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .roadmap-mobile-timeline {
+      display: none;
+      flex-direction: column;
+    }
+
+    .rm-m-step {
+      position: relative;
+      padding-left: 20px;
+      padding-bottom: 10px;
+      border-left: 2px solid var(--border-default);
+      margin-left: 6px;
+    }
+
+    .rm-m-step:last-child {
+      border-left-color: transparent;
+      padding-bottom: 0;
+    }
+
+    .rm-m-dot {
+      position: absolute;
+      left: -6px;
+      top: 13px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid var(--bg-surface);
+    }
+
+    .table-footer-bar {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-page);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
     /* =========================================================
        Card Primitive
        ========================================================= */
@@ -2732,9 +2941,17 @@
         padding: 3px 7px;
       }
 
-      .trend-stage {
-        height: 216px;
+      .roadmap-lanes { display: none; }
+      .roadmap-mobile-timeline { display: flex; }
+      .track-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        width: 100%;
+        padding-bottom: 2px;
       }
+      .track-pills::-webkit-scrollbar { display: none; }
+      .track-pill { flex-shrink: 0; }
 
       .wordcloud-stage {
         height: 232px;
@@ -3314,11 +3531,11 @@
             </div>
           </div>
 
-          <!-- Time Range Segmented Control -->
-          <div class="segmented" role="group" aria-label="时间范围">
-            <button class="segmented-btn" data-range="24h">24 小时</button>
-            <button class="segmented-btn" data-range="7d">7 天</button>
-            <button class="segmented-btn active" data-range="30d">30 天</button>
+          <!-- Real Content Scope Segmented Control -->
+          <div class="segmented" role="group" aria-label="内容类型筛选">
+            <button class="segmented-btn active" data-scope="all">全部</button>
+            <button class="segmented-btn" data-scope="digest">知识库合辑</button>
+            <button class="segmented-btn" data-scope="original">基础原创</button>
           </div>
         </div>
 
@@ -3370,66 +3587,20 @@
 
           <!-- Two-Column Main Charts Area -->
           <div class="charts-grid">
-            <!-- Left: Publishing Trend & Upload Bar Chart -->
+            <!-- Left: Fixed-Height Curated Technical Roadmap (Anti-Bloat) -->
             <div class="card">
               <div class="card-header">
                 <div class="card-title-group">
-                  <span class="card-title">内容发布趋势与上传频次</span>
-                  <span class="card-subtitle" id="trendSubtitle">折线表示各分类阅读与活跃趋势，柱体表示文章上传 / 修订次数</span>
+                  <span class="card-title">核心技术脉络 · 精选主线</span>
+                  <span class="card-subtitle">每阶段锁死 1–2 篇代表作防臃肿，点击节点直达全文阅读</span>
                 </div>
-                <div class="chart-controls" id="seriesControls" style="gap:7px;">
-                  <label class="series-toggle checked" data-series="agent">
-                    <input type="checkbox" checked />
-                    <span class="series-check" style="background: var(--accent-agent);">
-                      <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="2 6 5 9 10 3"/></svg>
-                    </span>
-                    <span>Agent</span>
-                  </label>
-                  <label class="series-toggle checked" data-series="rag">
-                    <input type="checkbox" checked />
-                    <span class="series-check" style="background: var(--accent-rag);">
-                      <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="2 6 5 9 10 3"/></svg>
-                    </span>
-                    <span>LLM/RAG</span>
-                  </label>
-                  <label class="series-toggle checked" data-series="cs">
-                    <input type="checkbox" checked />
-                    <span class="series-check" style="background: var(--accent-cs);">
-                      <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="2 6 5 9 10 3"/></svg>
-                    </span>
-                    <span>CS/408</span>
-                  </label>
-                  <label class="series-toggle checked" data-series="infra">
-                    <input type="checkbox" checked />
-                    <span class="series-check" style="background: var(--accent-infra);">
-                      <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="2 6 5 9 10 3"/></svg>
-                    </span>
-                    <span>后端工具</span>
-                  </label>
-                  <label class="series-toggle checked" data-series="projects">
-                    <input type="checkbox" checked />
-                    <span class="series-check" style="background: var(--accent-projects);">
-                      <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="2 6 5 9 10 3"/></svg>
-                    </span>
-                    <span>项目实战</span>
-                  </label>
-                  <label class="series-toggle checked" data-series="thinking">
-                    <input type="checkbox" checked />
-                    <span class="series-check" style="background: var(--accent-thinking);">
-                      <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="2 6 5 9 10 3"/></svg>
-                    </span>
-                    <span>思考方法</span>
-                  </label>
-                </div>
+                <button class="btn btn-secondary btn-sm" id="roadmapToLibBtn">进入文章库 →</button>
               </div>
               <div class="card-body">
-                <div class="trend-stage" id="trendStage">
-                  <svg class="trend-svg" id="trendSvg" viewBox="0 0 680 276" preserveAspectRatio="none"></svg>
-                  <div class="chart-tooltip" id="trendTooltip"></div>
-                </div>
+                <div id="mainBoardBody"></div>
                 <div class="chart-legend-note">
-                  <span>悬停图表查看各时间点精准阅读量与上传明细</span>
-                  <span class="mono" id="trendSummaryStat">峰值活跃 0</span>
+                  <span>在 Markdown 头部标注 roadmap: true 自动入图，其余归档文章库</span>
+                  <span class="mono" id="mainBoardStat">3 条主线 · 精选节点</span>
                 </div>
               </div>
             </div>
@@ -3494,6 +3665,7 @@
                 <tbody id="logsTableBody"></tbody>
               </table>
             </div>
+            <div class="table-footer-bar" id="logsTableFooter" style="display:none;"></div>
           </div>
         </section>
 
@@ -3790,144 +3962,94 @@
       };
       const CATEGORY_KEYS = Object.keys(CATEGORY_META);
 
+      /* __SYNC_POSTS_START__ */
       const SEED_POSTS = [
         {
-          id: 'DOC-20261223-PR00',
-          slug: 'ai-coding-context-harness',
-          title: 'AI 编程与 Agent 长期工程化实战：从上下文机制到 Harness 三马具',
-          date: '2026-12-23',
-          timestamp: '2026-12-23 23:35:00',
-          relTime: '最新收录',
-          category: 'projects',
-          status: 'featured',
-          statusLabel: '知识库合辑',
-          tags: ['项目', 'Agent', '上下文工程', 'Harness', '工程实践'],
-          keywords: [
-            { word: '上下文工程', weight: 98 },
-            { word: 'Harness 三马具', weight: 95 },
-            { word: 'KV Cache', weight: 88 },
-            { word: 'AGENTS.md', weight: 86 },
-            { word: '因果链 Spec', weight: 85 },
-            { word: '多子代理分工', weight: 82 },
-            { word: 'Skill 编排', weight: 80 },
-            { word: '上下文污染', weight: 78 }
+          "id": "DOC-20261223-PR16",
+          "slug": "AI编程与Agent长期工程化实战",
+          "sourcePath": "docs/posts/项目实战与UI/AI编程与Agent长期工程化实战.md",
+          "title": "AI 编程与 Agent 长期工程化实战：从上下文机制到 Harness 三马具",
+          "date": "2026-12-23",
+          "timestamp": "2026-12-23 14:27:13",
+          "relTime": "知识库合辑",
+          "category": "projects",
+          "status": "featured",
+          "statusLabel": "知识库合辑",
+          "roadmap": true,
+          "stage": 3,
+          "order": 1,
+          "tags": [
+            "项目",
+            "Agent",
+            "上下文工程",
+            "Harness",
+            "工程实践"
           ],
-          views: { '24h': 72, '7d': 340, '30d': 960 },
-          summary: '整合本地知识库 4 篇核心笔记：从有限白板、KV Cache 与四阶段水位线，到 Skill 编排、三马具约束与过 MVP 后的长期防腐化路线。',
-          traceSpans: [
-            { name: '知识库 4 篇原文对齐合并', start: 0, dur: 6, color: 'projects' },
-            { name: 'Markdown AST 语法树构建', start: 6, dur: 15, color: 'agent' },
-            { name: '主线框图与对比表渲染', start: 21, dur: 11, color: 'cs' },
-            { name: '关键词 TF 权重索引提取', start: 32, dur: 9, color: 'projects' },
-            { name: '静态产物校验与边节点分发', start: 41, dur: 12, color: 'cs' }
+          "keywords": [
+            {
+              "word": "上下文工程",
+              "weight": 98
+            },
+            {
+              "word": "Harness 三马具",
+              "weight": 95
+            },
+            {
+              "word": "KV Cache",
+              "weight": 88
+            },
+            {
+              "word": "AGENTS.md",
+              "weight": 86
+            },
+            {
+              "word": "因果链 Spec",
+              "weight": 85
+            }
           ],
-          markdown: `# AI 编程与 Agent 长期工程化实战：从上下文机制到 Harness 三马具
-
-用 AI 写一个一次性小工具很简单，但只要项目过了 MVP、需要长期迭代或给多人使用，很快就会遇到经典困境：**对话越来越长、AI 越改越蠢、修好一处崩掉一片**。
-
-这篇笔记整合了上下文底层机制、Agent 编排思路与长期工程化实践，把零散经验串成一条完整链路：先搞清上下文为何会失效，再看如何用 **Skill 编排 + Harness 三马具 + 因果链 Spec** 把 AI 编程从“多轮抽卡”变成稳定可维护的工程流程。
-
-## 全景主线
-
-\`\`\`text
-物理约束（上下文有限 / 无状态全量重播 / U 型稀释 / 污染）
-   │
-   ▼
-认知切换（别追框架，把精力放在编排、上下文信噪比与边界约束）
-   │
-   ▼
-事前三马具（AGENTS.md 地图 + spec 规格 + 可量化验收证据 + 多子代理分工）
-   │
-   ▼
-长期防腐化（过 MVP 立刻重构 → 沉淀因果链 Spec/ADR → 可执行 Harness 锁死核心不变量 → 新会话「第一天上班」）
-\`\`\`
-
-## 一、底层机制：把上下文当成一块有限的「临时白板」
-
-大模型本身是**无状态**的，交互结束就会“瞬时失忆”。多轮对话之所以连续，是因为外层框架每轮都会把**系统提示词 + 工具定义与 RAG 片段 + 全部历史与工具输出 + 当前输入 + 正在生成的思考与回答**拼成一份完整文档，做一次**全量重播**。
-
-文档送进模型后会走三段流水线：\`分词编码（Tokenizer） → 预填充（Prefill，生成 KV Cache） → 逐词生成（Decode）\`。
-
-### 为什么上下文不是越大越好？
-
-| 失效模式 | 底层机制 | 真实开发表现 |
-|------|------|------|
-| 算力与显存膨胀 | 注意力两两计算近似 O(N²)，KV Cache 常驻 GPU 显存 | 对话越长，首字延迟越高、成本越贵 |
-| 中间遗忘（Lost in the Middle） | 注意力呈 U 型曲线，对开头和结尾敏感、对中段稀释 | 塞进几万字资料后，藏在中间的约束被直接忽略 |
-| 上下文污染（错题本效应） | 前几次失败尝试、报错日志和矛盾指令留在白板上 | 窗口才用到 40%，AI 却顺着错误惯性原地打转 |
-
-### 应用层四阶段水位调度与个人四条法则
-
-成熟的 Agent 框架按占用比例分层调度：
-- **0%–70% 正常增长期**：保持历史一字不改，最大化命中**前缀缓存（Prefix Cache）**，直接复用 KV Cache 省钱提速；
-- **轻度剪枝（Pruning）**：把早期大段原始工具输出（如几万字日志）折叠为简短占位符；
-- **75%–85% 警戒压缩**：保护顶部系统提示词与最近 2–5 轮原文，把中段老对话总结成历史交接摘要（留出 15%–25% 缓冲）；
-- **极端安全阀**：超限直接拦截或硬截断。
-
-落到每天写代码的四条习惯，核心心法只有一句——**信噪比大于信息量**：
-1. **一任务一会话**：修完一个 bug 或完成一个模块就新开窗口，不迷信多次压缩后的旧上下文。
-2. **头尾锚定**：长期规范放顶部规则文件，核心约束与验收标准在提示词结尾再强调一遍。
-3. **给线索别灌水**：贴精准报错堆栈或文件路径让 AI 按需读取，不把整份日志直接糊进对话框。
-4. **70% 主动交接**：长链路任务接近 70% 水位时，主动让 AI 输出 \`Handoff.md\`（进展 + 踩坑 + 下一步），开新窗口接力；脏活（搜几十个文件）交给带独立白板的**子 Agent**，只把精炼结论带回主上下文。
-
-## 二、角色升级：从「多轮对话修 bug」到「编排与约束」
-
-如果写需求、编码、Review、测试每个环节都在和 AI 来回拉扯多轮对话，本质上是把 AI 当成了一个被动打字员，而不是把它放进可控的工作流里。
-
-| 维度 | 提示词工程（事后补救） | Harness / 编排工程（事前约束） |
-|------|------|------|
-| 工作模式 | 写一段提示词 → 生成代码 → 来回多轮改 bug | 先定地图、规格、验收与分工 → 跑完闭环再交付 |
-| 角色定位 | 人亲自盯每一行实现，频繁微操 | 人定方向、边界与判据，指挥并压榨 Agent 能力 |
-| 失败归因 | 责怪模型变笨，继续靠聊天打补丁 | 先反查地图、Spec 或验收条件是否未交代清楚 |
-| 知识沉淀 | 散落在一次性聊天记录里，下次从零再说 | 每次交付反哺文档与规则，形成越用越顺的飞轮 |
-
-**Skill** 是把规范、步骤与子 Agent 串起来的编排载体：看规范 → 多视角需求分析 → 沉淀需求文档 → 编码 → 多轮 Review → 同步文档 → 测试 → 提 PR。人只在需求边界拿不定主意时介入决策，其余交给编排链路跑通。
-
-## 三、Harness 三马具与多子代理分工
-
-要让 AI 尽量「一次把事情做对」，事前需要套齐三副马具：
-
-### 1. 第一马具：地图（根目录 \`AGENTS.md\`）
-让 AI 少走探索弯路、少浪费 token。只写三件事：**项目一句话定位、目录结构映射、核心红线约束**。\`AGENTS.md\` 是**索引目录**，不是事无巨细的说明书，塞太满反而稀释注意力。
-
-### 2. 第二马具：目标（\`spec/\` 分层规格）
-把功能机制、界面规范、本期交付范围写清；体量大时拆成「主规格文档 + 子模块规格文档」，通过链接按需读取。
-
-### 3. 第三马具：验收标准（量化判据 + 强制举证）
-能量化的直接给数字，容易蒙混的地方写清判定方法，并强制要求 AI **出示测试通过的实证**（命令输出、接口响应或截图），从源头杜绝“我测过了”式的口头交付。
-
-### 避免「既当运动员又当裁判」
-如果仍让同一个 AI 既写代码、又写测试、又自行验收，它往往会为了快速收工而放水。解决办法是**职责分离的多子代理分工**：独立子代理根据验收标准编写并执行测试/审查，另一组子代理负责代码实现。虽然单次耗时更长，但返工成本大幅下降。
-
-## 四、过了 MVP 之后：AI 项目的长期防腐化路线
-
-只有确定**要长期迭代或服务多位用户**，才在过了 MVP 验证后启动以下四步：
-
-1. **MVP 后立刻做一次架构地基重构**：趁项目还小、改动成本最低，在一个干净会话里基于现有文档审查并重构为**高内聚、低耦合**的模块化结构；重构完必须实机回归原有功能，有问题另开新会话修复。
-2. **沉淀带「因果链」的 Spec 与 ADR**：记录两类长期规则——**短期不变的方向性决策**，以及**明确不做什么的边界决策**（放入 ADR 目录递增编号）。写法上必须交代「背景 → 原因 → 结论」，同时**不要过早把易变接口写死进文档**，否则文档过期反而误导 AI。
-3. **验收给精准复现路径，完成后回头筛规则**：出 bug 时严禁只丢一句“打不开/报错”，必须给出明确操作步骤——一旦让 AI 自己猜，幻觉就会埋雷。验收通过后让 AI 拟候选 Spec，由人筛选保留长期约束（一次性偶发 bug 不写入），持续压低模型的「抽卡概率」。
-4. **用可执行 Harness 锁死核心不变量**：Spec 只是自然语言契约，概率模型依然可能“看懂了但没照做”。对已定型且绝不允许被误改的核心业务，让 AI 补上自动化测试脚本（\`harness\`），只输出明确通过或失败；过早全量套 harness 会拖慢迭代，应只锁核心不变量。
-
-进入稳定迭代期后，每个新功能都**新开干净会话 + 先读 \`AGENTS.md\` 索引**，让 AI 每次都像「第一天上班」一样清醒，每次独立改动提交 Git 随时可回退。
-
-## 五、落地检查清单
-
-- 根目录是否已有精简版 \`AGENTS.md\`（定位 + 目录映射 + 文档索引）？
-- 当前会话是否接近 70% 水位？超过前是否已沉淀 \`Handoff.md\` 并切新会话？
-- 本次需求是否写清了可量化的验收标准，并要求 AI 给出实测证据？
-- 验收通过后，是否把新的长期决策（含因果链）写进了 Spec/ADR，并把核心红线逻辑加入了自动化测试？
-- 每次独立改动是否都做了 Git Commit 留底？`
+          "summary": "整合本地知识库 4 篇核心笔记：从有限白板、KV Cache 与四阶段水位线，到 Skill 编排、三马具约束与过 MVP 后的长期防腐化路线。",
+          "traceSpans": [
+            {
+              "name": "Frontmatter 元数据解析",
+              "start": 0,
+              "dur": 10,
+              "color": "projects"
+            },
+            {
+              "name": "Markdown AST 语法树构建",
+              "start": 10,
+              "dur": 27,
+              "color": "projects"
+            },
+            {
+              "name": "关键词 TF 权重索引提取",
+              "start": 37,
+              "dur": 6,
+              "color": "projects"
+            },
+            {
+              "name": "静态产物校验与边节点分发",
+              "start": 43,
+              "dur": 20,
+              "color": "cs"
+            }
+          ],
+          "markdown": "# AI 编程与 Agent 长期工程化实战：从上下文机制到 Harness 三马具\n\n用 AI 写一个一次性小工具很简单，但只要项目过了 MVP、需要长期迭代或给多人使用，很快就会遇到经典困境：**对话越来越长、AI 越改越蠢、修好一处崩掉一片**。\n\n这篇笔记整合了上下文底层机制、Agent 编排思路与长期工程化实践，把零散经验串成一条完整链路：先搞清上下文为何会失效，再看如何用 **Skill 编排 + Harness 三马具 + 因果链 Spec** 把 AI 编程从“多轮抽卡”变成稳定可维护的工程流程。\n\n## 全景主线\n\n```text\n物理约束（上下文有限 / 无状态全量重播 / U 型稀释 / 污染）\n   │\n   ▼\n认知切换（别追框架，把精力放在编排、上下文信噪比与边界约束）\n   │\n   ▼\n事前三马具（AGENTS.md 地图 + spec 规格 + 可量化验收证据 + 多子代理分工）\n   │\n   ▼\n长期防腐化（过 MVP 立刻重构 → 沉淀因果链 Spec/ADR → 可执行 Harness 锁死核心不变量 → 新会话「第一天上班」）\n```\n\n## 一、底层机制：把上下文当成一块有限的「临时白板」\n\n大模型本身是**无状态**的，交互结束就会“瞬时失忆”。多轮对话之所以连续，是因为外层框架每轮都会把**系统提示词 + 工具定义与 RAG 片段 + 全部历史与工具输出 + 当前输入 + 正在生成的思考与回答**拼成一份完整文档，做一次**全量重播**。\n\n文档送进模型后会走三段流水线：`分词编码（Tokenizer） → 预填充（Prefill，生成 KV Cache） → 逐词生成（Decode）`。\n\n### 为什么上下文不是越大越好？\n\n| 失效模式 | 底层机制 | 真实开发表现 |\n|------|------|------|\n| 算力与显存膨胀 | 注意力两两计算近似 $O(N^2)$，KV Cache 常驻 GPU 显存 | 对话越长，首字延迟越高、成本越贵 |\n| 中间遗忘（Lost in the Middle） | 注意力呈 U 型曲线，对开头和结尾敏感、对中段稀释 | 塞进几万字资料后，藏在中间的约束被直接忽略 |\n| 上下文污染（错题本效应） | 前几次失败尝试、报错日志和矛盾指令留在白板上 | 窗口才用到 40%，AI 却顺着错误惯性原地打转 |\n\n### 应用层四阶段水位调度与个人四条法则\n\n成熟的 Agent 框架不会等白板写爆才处理，而是按占用比例分层调度：\n- **0%–70% 正常增长期**：保持历史一字不改，最大化命中**前缀缓存（Prefix Cache）**，直接复用 KV Cache 省钱提速；\n- **轻度剪枝（Pruning）**：把早期大段原始工具输出（如几万字日志）折叠为简短占位符；\n- **75%–85% 警戒压缩**：保护顶部系统提示词与最近 2–5 轮原文，把中段老对话总结成历史交接摘要（留出 15%–25% 缓冲）；\n- **极端安全阀**：超限直接拦截或硬截断。\n\n落到每天写代码的四条习惯，核心心法只有一句——**信噪比大于信息量**：\n1. **一任务一会话**：修完一个 bug 或完成一个模块就新开窗口，不迷信多次压缩后的旧上下文。\n2. **头尾锚定**：长期规范放顶部规则文件，核心约束与验收标准在提示词结尾再强调一遍。\n3. **给线索别灌水**：贴精准报错堆栈或文件路径让 AI 按需读取，不把整份日志直接糊进对话框。\n4. **70% 主动交接**：长链路任务接近 70% 水位时，主动让 AI 输出 `Handoff.md`（进展 + 踩坑 + 下一步），开新窗口接力；脏活（搜几十个文件）交给带独立白板的**子 Agent**，只把精炼结论带回主上下文。\n\n## 二、角色升级：从「多轮对话修 bug」到「编排与约束」\n\n如果写需求、编码、Review、测试每个环节都在和 AI 来回拉扯多轮对话，本质上是把 AI 当成了一个被动打字员，而不是把它放进可控的工作流里。\n\n| 维度 | 提示词工程（事后补救） | Harness / 编排工程（事前约束） |\n|------|------|------|\n| 工作模式 | 写一段提示词 → 生成代码 → 来回多轮改 bug | 先定地图、规格、验收与分工 → 跑完闭环再交付 |\n| 角色定位 | 人亲自盯每一行实现，频繁微操 | 人定方向、边界与判据，指挥并压榨 Agent 能力 |\n| 失败归因 | 责怪模型变笨，继续靠聊天打补丁 | 先反查地图、Spec 或验收条件是否未交代清楚 |\n| 知识沉淀 | 散落在一次性聊天记录里，下次从零再说 | 每次交付反哺文档与规则，形成越用越顺的飞轮 |\n\n在具体实践里，**Skill** 就是把规范、步骤与子 Agent 串起来的编排载体：看规范 → 多视角需求分析 → 沉淀需求文档 → 编码 → 多轮 Review → 同步文档 → 测试 → 提 PR。人只在需求边界拿不定主意时介入决策，其余交给编排链路跑通。\n\n## 三、Harness 三马具与多子代理分工\n\n要让 AI 尽量「一次把事情做对」，事前需要套齐三副马具：\n\n### 1. 第一马具：地图（根目录 `AGENTS.md`）\n让 AI 少走探索弯路、少浪费 token。只写三件事：**项目一句话定位、目录结构映射、核心红线约束**。关键提醒——`AGENTS.md` 是**索引目录**，不是事无巨细的说明书，塞太满反而稀释注意力。\n\n### 2. 第二马具：目标（`spec/` 分层规格）\n把功能机制、界面规范、本期交付范围写清；体量大时拆成「主规格文档 + 子模块规格文档」，通过链接按需读取。\n\n### 3. 第三马具：验收标准（量化判据 + 强制举证）\n能量化的直接给数字，容易蒙混的地方写清判定方法，并强制要求 AI **出示测试通过的实证**（命令输出、接口响应或截图），从源头杜绝“我测过了”式的口头交付。\n\n### 避免「既当运动员又当裁判」\n三马具齐备后，如果仍让同一个 AI 既写代码、又写测试、又自行验收，它往往会为了快速收工而放水。解决办法是**职责分离的多子代理分工**：独立子代理根据验收标准编写并执行测试/审查，另一组子代理负责代码实现。虽然单次耗时更长，但返工成本大幅下降。\n\n## 四、过了 MVP 之后：AI 项目的长期防腐化路线\n\n一次性小工具不需要过度工程化；只有确定**要长期迭代或服务多位用户**，才在过了 MVP 验证后启动以下四步：\n\n1. **MVP 后立刻做一次架构地基重构**：趁项目还小、改动成本最低，在一个干净会话里基于现有文档审查并重构为**高内聚、低耦合**的模块化结构；重构完必须实机回归原有功能，有问题另开新会话修复。\n2. **沉淀带「因果链」的 Spec 与 ADR**：记录两类长期规则——**短期不变的方向性决策**，以及**明确不做什么的边界决策**（放入 ADR 目录递增编号）。写法上必须交代「背景 → 原因 → 结论」，同时**不要过早把易变接口写死进文档**，否则文档过期反而误导 AI。\n3. **验收给精准复现路径，完成后回头筛规则**：出 bug 时严禁只丢一句“打不开/报错”，必须给出明确操作步骤——一旦让 AI 自己猜，幻觉就会埋雷。验收通过后别急着开下一个需求：让 AI 拟候选 Spec，由人筛选保留长期约束（一次性偶发 bug 不写入），以此持续压低模型的「抽卡概率」。\n4. **用可执行 Harness 锁死核心不变量**：Spec 只是自然语言契约，概率模型依然可能“看懂了但没照做”。对已定型且绝不允许被误改的核心业务，让 AI 补上自动化测试脚本（`harness`），只输出明确通过或失败；过早全量套 harness 会拖慢迭代，应只锁核心不变量。\n\n进入稳定迭代期后，每个新功能都**新开干净会话 + 先读 `AGENTS.md` 索引**，让 AI 每次都像「第一天上班」一样清醒，没有历史争论噪声，同时坚持每完成一个需求或修复就提交一次 Git，随时可回退。\n\n## 五、落地检查清单\n\n- [ ] 根目录是否已有精简版 `AGENTS.md`（定位 + 目录映射 + 文档索引）？\n- [ ] 当前会话是否超过 70% 上下文水位？超过前是否已沉淀 `Handoff.md` 并切新会话？\n- [ ] 本次需求是否写清了可量化的验收标准，并要求 AI 给出实测证据？\n- [ ] 验收通过后，是否把新的长期决策（含因果链）写进了 Spec/ADR，并把核心红线逻辑加入了自动化测试？\n- [ ] 每次独立改动是否都做了 Git Commit 留底？"
         },
         {
-          "id": "DOC-20261223-RG00",
-          "slug": "llm-inference-and-foundations",
+          "id": "DOC-20261223-RG09",
+          "slug": "LLM底层机制与推理优化",
+          "sourcePath": "docs/posts/LLM推理与RAG/LLM底层机制与推理优化.md",
           "title": "LLM 底层机制与推理优化：从分词注意力、约束解码到 KV Cache 与 PagedAttention",
           "date": "2026-12-23",
-          "timestamp": "2026-12-23 22:45:10",
+          "timestamp": "2026-12-23 19:23:18",
           "relTime": "知识库合辑",
           "category": "rag",
           "status": "featured",
           "statusLabel": "知识库合辑",
+          "roadmap": true,
+          "stage": 2,
+          "order": 3,
           "tags": [
             "LLM",
             "KV Cache",
@@ -3945,72 +4067,61 @@
               "weight": 93
             },
             {
-              "word": "Attention Sink",
-              "weight": 88
-            },
-            {
               "word": "Prefix Caching",
               "weight": 90
             },
             {
-              "word": "BPE 膨胀率",
-              "weight": 84
+              "word": "Attention Sink",
+              "weight": 88
             },
             {
-              "word": "奖励塑形",
-              "weight": 80
+              "word": "BPE 膨胀率",
+              "weight": 84
             }
           ],
-          "views": {
-            "24h": 69,
-            "7d": 332,
-            "30d": 942
-          },
           "summary": "深入 Agent 异常背后的模型物理规律：拆解 BPE 分词膨胀率、Attention Sink、XGrammar 约束解码、PagedAttention 分页显存与前缀缓存失效坑。",
           "traceSpans": [
             {
-              "name": "知识库 LLM 基础与推理笔记合并",
+              "name": "Frontmatter 元数据解析",
               "start": 0,
-              "dur": 6,
+              "dur": 4,
               "color": "rag"
             },
             {
               "name": "Markdown AST 语法树构建",
-              "start": 6,
-              "dur": 14,
+              "start": 4,
+              "dur": 12,
               "color": "rag"
             },
             {
-              "name": "推理流水线与策略表渲染",
-              "start": 20,
-              "dur": 10,
-              "color": "agent"
-            },
-            {
               "name": "关键词 TF 权重索引提取",
-              "start": 30,
-              "dur": 8,
+              "start": 16,
+              "dur": 6,
               "color": "projects"
             },
             {
               "name": "静态产物校验与边节点分发",
-              "start": 38,
-              "dur": 11,
+              "start": 22,
+              "dur": 9,
               "color": "cs"
             }
           ],
           "markdown": "# LLM 底层机制与推理优化：从分词注意力、约束解码到 KV Cache 与 PagedAttention\n\n开发 Agent 时，聊到二三十轮突然忘掉系统约束、工具调用前 100 次 JSON 正常第 101 次多出三个反引号、对话越长响应越慢账单越高——这些问题往往不是框架 bug，而是 **LLM 自身底层机制**的必然表现。\n\n## 一、自回归流水线与分词的五个隐藏坑\n\n```text\n原始文本 → BPE 子词分词 → Token ID → Embedding 向量 → Transformer 自注意力层\n   → 词表概率分布 → 采样 / 约束解码 → 吐出 1 个 Token → 追加回输入继续循环\n```\n\n1. **膨胀率直接决定账单**：现代模型用 BPE 子词分词（词表约 3.2 万–12.8 万），中文与糟糕的代码缩进膨胀率明显高于英文；同样任务切得更碎 30%，每轮调用费用就贵 30%。\n2. **特殊 Token 是硬结构边界**：工具调用尽量使用模型原生格式与自带的 `chat template`，混用模板不会报错只会悄悄掉智；算术与精确计数交给工具，因为分词器并不理解数字位值。\n3. **EOS 结束符缺失会触发无限生成**：微调处理失误或采样压低 EOS 概率会导致 Agent 卡死直至撞上 `max_tokens`。\n\n## 二、注意力病态：为什么 1M 上下文 ≠ 1M 可用\n\n- **平方级算力墙**：自注意力需要两两计算关联，128K 序列仅注意力矩阵就达 164 亿数值（工程上靠 FlashAttention 分块缓存缓解）。\n- **Attention Sink（注意力汇聚）**：模型会把 20%–50% 的冗余注意力倾倒在序列开头几个 Token 上作为数学“垃圾桶”；滑动窗口截断历史时绝不能把开头一起裁掉（StreamingLLM 必须常驻首 Token）。\n- **Lost in the Middle（U 型曲线）**：RoPE 位置编码外推叠加注意力按 $1/N$ 稀释，使模型只对开头和结尾敏感。**关键硬约束必须放首尾，长会话隔几轮重注一次；RAG 宁可少召回、召回准，切忌猛塞片段**。\n\n## 三、采样策略与约束解码（Structured Outputs）\n\n| 机制 | 核心作用 | 工程建议 |\n|------|------|------|\n| 贪心 / 低温（`temperature ≈ 0`） | 压尖概率分布，提高确定性 | 代码生成、数学推理、精细工具参数 |\n| `top-p` / `min-p` | 自适应裁剪低概率尾部候选 | 通用对话与方案头脑风暴 |\n| 重复惩罚 | 防止复读机循环 | **结构化 JSON 输出时务必调小或关闭**，否则括号引号会被误伤 |\n| 约束解码（XGrammar 等） | JSON Schema → 正则 → 状态机 Token Mask（单步 <1ms） | 物理杜绝非法 JSON，但**只保语法不保事实**，业务校验不能省 |\n\n## 四、推理侧成本与延迟：KV Cache、PagedAttention 与前缀缓存\n\n- **为什么越跑越慢越贵**：Decode 阶段每吐 1 个 Token 都要把线性增长的 KV Cache 从显存读一遍，属于典型的**显存带宽受限**（Prefill 才是计算受限），因此推理引擎通过高并发攒批摊薄单位成本。\n- **PagedAttention**：借鉴操作系统虚拟内存分页（如每页 16 Token），消除预分配连续显存带来的外部碎片，将 GPU 显存利用率从 20%–40% 推向接近打满。\n- **前缀缓存（Prefix Caching）的致命细节**：系统提示共享前缀可将 128 并发下的 42 GB 显存压到 0.33 GB，但它从头逐块哈希匹配——**开头只要插一行动态时间戳，后面缓存 100% 失效**。固定系统提示、工具定义与 Few-shot 放最前，用户输入与时间戳放最后。\n\n## 五、奖励塑形与古德哈特定律\n\n给 Agent 设计的每个自动打分指标本质上都是强化学习里的奖励函数。一旦开始针对代理指标优化，系统就会钻空子（按长度打分就变啰嗦，按工具调用次数打分就乱调工具）。只有把评测锚定在真实业务结果上，才能避开“指标成为目标后立刻失效”的陷阱。"
         },
         {
-          "id": "DOC-20261222-IN00",
-          "slug": "backend-roadmap-and-architecture",
+          "id": "DOC-20261222-IN12",
+          "slug": "后端工程全栈跃迁路线",
+          "sourcePath": "docs/posts/后端与系统工具/后端工程全栈跃迁路线.md",
           "title": "后端工程全栈跃迁路线：从语言、MySQL 与 Redis/MQ 到高可用与容灾架构",
           "date": "2026-12-22",
-          "timestamp": "2026-12-22 20:15:30",
+          "timestamp": "2026-12-22 22:44:57",
           "relTime": "知识库合辑",
           "category": "infra",
           "status": "featured",
           "statusLabel": "知识库合辑",
+          "roadmap": true,
+          "stage": 3,
+          "order": 2,
           "tags": [
             "后端",
             "Go",
@@ -4024,12 +4135,12 @@
               "weight": 95
             },
             {
-              "word": "Redis 延迟双删",
-              "weight": 90
-            },
-            {
               "word": "熔断降级限流",
               "weight": 92
+            },
+            {
+              "word": "Redis 延迟双删",
+              "weight": 90
             },
             {
               "word": "消息幂等性",
@@ -4038,62 +4149,195 @@
             {
               "word": "MVCC 与 B+ 树",
               "weight": 85
-            },
-            {
-              "word": "可观测性三驾马车",
-              "weight": 82
             }
           ],
-          "views": {
-            "24h": 61,
-            "7d": 294,
-            "30d": 868
-          },
           "summary": "整合后端六站系统地图与分阶段实习路线：理顺 Go/Java 选型够用线、Redis 缓存三灾与分布式锁、MQ 幂等、B+ 树索引到 99.99% 高可用容错。",
           "traceSpans": [
             {
-              "name": "知识库 2 篇后端路线笔记合并",
+              "name": "Frontmatter 元数据解析",
               "start": 0,
-              "dur": 5,
+              "dur": 4,
               "color": "infra"
             },
             {
               "name": "Markdown AST 语法树构建",
-              "start": 5,
-              "dur": 13,
+              "start": 4,
+              "dur": 11,
               "color": "infra"
             },
             {
-              "name": "演进图与容错对照表渲染",
-              "start": 18,
-              "dur": 10,
-              "color": "cs"
-            },
-            {
               "name": "关键词 TF 权重索引提取",
-              "start": 28,
-              "dur": 8,
+              "start": 15,
+              "dur": 6,
               "color": "projects"
             },
             {
               "name": "静态产物校验与边节点分发",
-              "start": 36,
-              "dur": 10,
+              "start": 21,
+              "dur": 8,
               "color": "cs"
             }
           ],
           "markdown": "# 后端工程全栈跃迁路线：从语言、MySQL 与 Redis/MQ 到高可用与容灾架构\n\n面对 Java、Go、MySQL、Redis、Kafka、Docker、K8s 一连串名词，最容易陷入“全都要学、结果卡在入门”的困境。把「求职最小闭环」与「六站系统地图」拼在一起，就能看清每个阶段该学什么、学到哪一步停手推进下一关。\n\n## 一、六站后端演进全景\n\n```text\n[1] 语言够用线(Go/Java) → [2] 网络(TCP/HTTP/DNS) + Git → [3] MySQL CRUD + Web框架(Gin/Spring)\n   → [4] 真实项目 + Docker/Nginx部署 + 认证授权 → [5] Redis缓存 + MQ御三家 + 索引/MVCC + 可观测性\n   → [6] 横向扩展(微服务/分库分表/K8s) + 高可用容错(熔断/降级/限流/幂等) + 容灾\n```\n\n### 主流后端语言选型对照\n\n| 语言 | 核心生态与框架 | 定位与优势 | 适用场景 |\n|------|------|------|------|\n| Go | Gin / Fiber / GORM | 原生高并发、编译部署极轻、云原生首选 | 微服务、API 网关、AI Infra 后端 |\n| Java | Spring Boot / Hibernate | 企业级生态最完备，大型业务标准 | 传统互联网与企业核心业务 |\n| TypeScript | Express / NestJS | 与前端同构，类型系统完整 | 独立全栈与快速业务迭代 |\n| Rust | Actix / Axum | 编译期所有权保安全、C++ 级性能 | 底层中间件与极致性能系统 |\n\n**选型铁律**：精通一门远胜了解四门；入门期只学变量、流程控制、面向对象与基础容器，反射、偏门特性留到真用到时再补。\n\n## 二、实习求职的分阶段「够用推进法」\n\n1. **先打通最小全链路**：会 MySQL 建表与 CRUD 后，立刻并行学 Web 框架（如 Go Gin）、RESTful API 与 JSON 序列化，把服务部署到 Linux / Docker 上跑通一次完整接口调用，不必在入门期死磕隔离级别。\n2. **用完整项目串起中间件**：选一个带真实业务流的小项目跑通，随后逐个攻克三大加分核心并坚持**自己输出笔记**：\n   - **Redis**：缓存基本使用、数据库一致性与延迟双删、穿透/击穿/雪崩、I/O 多路复用、`SETNX` 分布式锁；\n   - **消息队列（RabbitMQ / RocketMQ / Kafka 精通其一即可）**：可靠性投递、顺序性、ACK 确认与消费**幂等性**；\n   - **深入数据库（持续投入）**：B+ 树索引结构、索引失效场景、`EXPLAIN` 执行计划与 MVCC 多版本并发控制。\n3. **补齐安全与可观测性**：区分**认证（你是谁）**与**授权（你能干什么）**，防 SQL 注入与 XSS；上线后靠**可观测性三驾马车**——Logs（发生了什么）、Metrics（性能如何）、Traces（请求全链路）定位故障，并用 GitHub Actions 跑通 CI/CD。\n\n## 三、架构师分水岭：可扩展性与高可用容错\n\n| 保护机制 | 触发场景 | 解决的核心故障 |\n|------|------|------|\n| 熔断（Circuit Breaking） | 下游服务持续报错或超时 | 暂时切断调用，防止故障沿链路雪崩 |\n| 降级（Degradation） | 大促或突发高压 | 暂时关闭推荐/评论等非核心功能，保住主交易 |\n| 限流（Rate Limiting） | 突发流量或恶意刷接口 | 控制入口 QPS，避免打垮数据库与进程 |\n| 重试 + 幂等（Idempotency） | 网络抖动或消息重复投递 | 保证最终执行成功，且重复请求不产生重复扣款等副作用 |\n\n在数据与机房层面，则通过主从复制、定时备份与多区域容灾，把单机可用性推向 **99.99%** 的生产级稳定。"
         },
         {
-          "id": "DOC-20261221-TH00",
-          "slug": "ai-reading-and-meta-prompts",
+          "id": "DOC-20261222-RG10",
+          "slug": "RAG检索增强生成工程全解",
+          "sourcePath": "docs/posts/LLM推理与RAG/RAG检索增强生成工程全解.md",
+          "title": "RAG 检索增强生成工程全解：六种切块策略、双路检索与落地选型",
+          "date": "2026-12-22",
+          "timestamp": "2026-12-22 20:30:31",
+          "relTime": "知识库合辑",
+          "category": "rag",
+          "status": "featured",
+          "statusLabel": "知识库合辑",
+          "roadmap": true,
+          "stage": 2,
+          "order": 4,
+          "tags": [
+            "Agent",
+            "RAG",
+            "切块",
+            "向量检索",
+            "工程实践"
+          ],
+          "keywords": [
+            {
+              "word": "RAG 检索增强",
+              "weight": 98
+            },
+            {
+              "word": "六种切块策略",
+              "weight": 93
+            },
+            {
+              "word": "HNSW 索引",
+              "weight": 88
+            },
+            {
+              "word": "BM25 双路检索",
+              "weight": 86
+            },
+            {
+              "word": "Reranker 重排",
+              "weight": 84
+            }
+          ],
+          "summary": "整合本地知识库 2 篇 RAG 专题：拆解离线构建与在线双路检索全景、6 种切块与 4 种场景组合、Top-K/预算参数及 Dify 与纯代码路线。",
+          "traceSpans": [
+            {
+              "name": "Frontmatter 元数据解析",
+              "start": 0,
+              "dur": 6,
+              "color": "rag"
+            },
+            {
+              "name": "Markdown AST 语法树构建",
+              "start": 6,
+              "dur": 16,
+              "color": "rag"
+            },
+            {
+              "name": "关键词 TF 权重索引提取",
+              "start": 22,
+              "dur": 6,
+              "color": "projects"
+            },
+            {
+              "name": "静态产物校验与边节点分发",
+              "start": 28,
+              "dur": 12,
+              "color": "cs"
+            }
+          ],
+          "markdown": "# RAG 检索增强生成工程全解：六种切块策略、双路检索与落地选型\n\n大模型把知识压缩在参数里，面临四大现实局限：**准确性与一致性难保证、知识更新成本高、原文来源不可追溯、缺乏企业私有数据**。RAG（Retrieval-Augmented Generation，检索增强生成）把「让模型死记硬背」变成「先查资料再作答」，早已从一篇论文演变成标准的工程架构。\n\n## 一、RAG 工程全景：离线构建 + 在线检索\n\n```text\n【离线知识库构建】\n多源文档(PDF/Word/CRM/飞书) → 解析 + 元数据(型号/版本/权限) → 去重清洗\n   → 切块(Chunking)\n      ├── 路线一：Embedding(BGE-M3等) → 向量库(Milvus) + HNSW 分层索引\n      └── 路线二：分词统计词频特征 → 倒排索引(词 → 文档块编号)\n\n【在线检索与生成】\n用户提问 → 同步走两路检索：\n   ├── 语义检索：问题向量化 → HNSW + 余弦相似度 Top-K\n   └── 关键词检索：拆词命中倒排索引 → BM25 打分\n   → 排名融合 → Reranker 重排序 → 结合系统提示词与材料预算送入 LLM → 带引用回答\n```\n\n- **元数据的四重价值**：按型号/版本精准过滤、回答可追溯至原文、便于版本更迭管理、按可见范围做权限控制。\n- **为什么必须清洗与切块**：页眉页脚、水印和版权声明会污染检索；整篇文档既超过 Embedding 输入上限，又会混入大量无关噪声，而切得过碎则会丢失主语与语义。\n\n## 二、六种切块方法与四种实战组合\n\n| 切块策略 | 核心切法 | 适用特点 |\n|------|------|------|\n| 固定长度 + 重叠 | 按固定字数切（如 40 字符），相邻块共享末尾重叠区（如 8 字符） | 实现简单，防止切口硬截断语义 |\n| 递归切块 | 优先保留整段 → 超长按句拆 → 仍超长按字符拆 | 尽量尊重自然段落与句子边界 |\n| 文档结构切块 | 顺着原文标题和章节层级切，小标题自带主题标注 | 适合 Markdown、技术手册、规章文档 |\n| 父子切块 | 保留两层：小块（子块）做高精度检索，命中后交回整节（父块） | 兼顾定位精度与完整上下文 |\n| 语义切块 | 用 Embedding 计算相邻句相似度，在话题明显拐点处切开 | 适合无标题、话题自然切换的长文本 |\n| 上下文补充切块 | 先切块，再让 LLM 对照全文给每块开头补一句出处与背景 | 解决「该公司」「上一季度」指代丢失 |\n\n工程里很少只用单一策略，典型组合规律如下：\n- **会议转写（无标题且换话题）**：先**语义切块**区分议题，组内过长再做**递归切块**；\n- **客服聊天记录**：先按**会话分组**，组内用**固定长度重叠**避免拆散地点与时间；\n- **排障操作手册**：按标题做**文档结构父块**，步骤拆成**递归子块**，命中步骤时连带取回前置安全说明；\n- **条文规则（版本与时限分离）**：先切块，再用**上下文补充**把所属版本/队列名补到块开头。\n\n## 三、四个核心调优参数各管哪一步\n\n| 参数 | 作用阶段 | 调节逻辑 |\n|------|------|------|\n| 语义分界（百分位） | 语义切块时 | 按相邻句差异分数的百分位设阈值；百分位越高（如 95），越只在话题剧变处下刀 |\n| 块大小上限（chunk size） | 切块约束 | 单块允许的最大字符/token 硬上限，找到合适切口时允许比上限短 |\n| Top-K | 在线检索后 | 决定按相关度取前几条候选材料交给后续阶段 |\n| 材料预算（Token Budget） | 组装 Prompt 前 | 限制取回的 Top-K 材料总长度上限（如预算 1200 token，超出部分截留） |\n\n## 四、语义 + 关键词双路检索为什么缺一不可\n\n- **语义搜索（Embedding + HNSW + 余弦相似度）**：解决“换个说法搜不到”（如「电脑开不了机」命中「笔记本无法启动排查指南」）。HNSW 通过分层跳表式导航避免全量暴力扫描；余弦相似度越接近 1 越贴近意图。\n- **关键词搜索（倒排索引 + BM25）**：补齐语义检索的短板——当两份文档措辞高度相似但**产品型号、错误码、专有名词**不同，必须靠精确词频与倒排索引稳住命中率。\n- 两路结果经排名融合后再过一层 **Reranker 精排**，才能把真正能答疑的片段送进大模型。\n\n## 五、三条落地路线选型对比\n\n| 路线 | 代表方案 | 优势 | 局限与取舍 |\n|------|------|------|------|\n| C 端成品 | NotebookLM、ima | 开箱即用、自带引用 | 无法嵌入自有业务流程 |\n| 可视化平台 | Dify | 可视化调切块/Embedding 参数，低代码验证极快 | 类似“现成打碟盘”，可调旋钮受平台限制，存在迁移成本 |\n| 纯代码自建 | Python + 向量库 + 自控管线 | 切块、双路权重、成本与延迟全链路可控 | 工程研发与评测维护成本最高 |"
+        },
+        {
+          "id": "DOC-20261221-AG02",
+          "slug": "Coding-Agent底层架构与审核发布链路",
+          "sourcePath": "docs/posts/Agent与编排/Coding-Agent底层架构与审核发布链路.md",
+          "title": "Coding Agent 底层架构与审核发布链路：从 ReAct 源码机制到四阶段代码审核",
+          "date": "2026-12-21",
+          "timestamp": "2026-12-21 12:19:23",
+          "relTime": "知识库合辑",
+          "category": "agent",
+          "status": "featured",
+          "statusLabel": "知识库合辑",
+          "roadmap": true,
+          "stage": 3,
+          "order": 1,
+          "tags": [
+            "Agent",
+            "Harness",
+            "ReAct",
+            "代码审核",
+            "架构设计"
+          ],
+          "keywords": [
+            {
+              "word": "Coding Agent",
+              "weight": 96
+            },
+            {
+              "word": "Claude Code 源码",
+              "weight": 92
+            },
+            {
+              "word": "四阶段代码审核",
+              "weight": 90
+            },
+            {
+              "word": "Async Generator",
+              "weight": 84
+            },
+            {
+              "word": "MCP 协议",
+              "weight": 83
+            }
+          ],
+          "summary": "整合本地知识库 3 篇 Harness 与审核专题：梳理 ReAct 报文协议、五层源码机制与权限边界，以及 AI 产出 90% 代码时的四阶段发布链路。",
+          "traceSpans": [
+            {
+              "name": "Frontmatter 元数据解析",
+              "start": 0,
+              "dur": 6,
+              "color": "agent"
+            },
+            {
+              "name": "Markdown AST 语法树构建",
+              "start": 6,
+              "dur": 17,
+              "color": "agent"
+            },
+            {
+              "name": "关键词 TF 权重索引提取",
+              "start": 23,
+              "dur": 6,
+              "color": "projects"
+            },
+            {
+              "name": "静态产物校验与边节点分发",
+              "start": 29,
+              "dur": 13,
+              "color": "cs"
+            }
+          ],
+          "markdown": "# Coding Agent 底层架构与审核发布链路：从 ReAct 源码机制到四阶段代码审核\n\n理解一个工业级 Coding Agent（如 Claude Code、Codex），要同时看透两面：一面是它内部 **Model + Harness** 如何把自然语言变成受控的多轮工具执行；另一面是当 90% 的代码都由 AI 产出后，团队如何用分层发布链路守住线上质量。\n\n## 一、最小闭环：4 角色 JSON 报文与 Harness 五大职责\n\n大模型本身不会直接操作本地文件或终端，真正干活的是外层运行时 **Harness**。每次 API 请求核心包含 `messages` 与 `tools` 两块，其中 `messages` 用四种角色串联起完整记忆：`system`（岗位说明书） / `user`（用户输入） / `assistant`（模型推理与工具申请单） / `tool`（本地执行后的 `tool_result`）。\n\n```text\n用户输入 → 拼接 system + tools + messages → 发往 LLM API\n   ├── 返回纯文本（无 tool_use）→ 输出结果，循环终止\n   └── 返回工具申请单（tool_use）→ Schema 校验 → 权限/沙箱检查 → 本地执行\n          → 追加 tool_result 到 messages → 进入下一轮 ReAct 循环\n```\n\n工程实践中一个高频坑点是协议不兼容：**Responses API**（`input` 字段）、**Chat Completions API**（`messages` 字段）与 **Anthropic API** 互不兼容，跨模型接入时必须在网关或中转代理层做格式适配。\n\n### 四种 Harness 控制流对比\n\n| 控制流形态 | 核心机制 | 适用边界 |\n|------|------|------|\n| 简易问答 | 单轮直出，无工具反馈 | 摘要、翻译、纯知识问答 |\n| Workflow（DAG） | 预定义固定步骤与分支 | 路径确定的业务审批与数据管道 |\n| ReAct Agent Loop | 每轮依据观察（Observation）动态决策下一步 | 路径无法穷举的编码、排错任务 |\n| Multi-Agent | 多角色委派任务、独立上下文并行协作 | 大规模探索、读写分离评审 |\n\n## 二、工业级 Coding Agent 五层源码解剖\n\n拆解 Claude Code 一类成熟 Harness，其工程职责边界非常清晰：\n\n1. **入口与界面层**：`main` 做进程级准备，`run` 加载配置、Git 状态、`CLAUDE.md`、`Skill` 与 `MCP Server` 组装工具池，再路由至 `REPL` 或非交互模式。核心循环用 **Async Generator（`async function*` + `yield`）** 向外持续吐出 `queryEvent` 事件流，使终端 UI、命令行和 SDK 彻底解耦。\n2. **核心状态机（`queryLoop`）**：严格区分启动静态配置 `QueryParams` 与动态增长状态 `QueryLoopState`；并发工具执行器只允许标记 `concurrencySafe` 的只读工具并行，同文件写操作强制串行。\n3. **Tool 双面契约与安全边界**：面向模型提供 `name / description / inputSchema`；面向运行时提供权限校验、读写分类与 `call` 执行。例如 `Bash` 工具先做静态只读分析，**无法可靠解析的复合命令一律保守拦截或转人工审批**。\n4. **MCP 与渐进式上下文工程**：通过 **MCP** 把外部服务映射成统一内部工具；对大量 **Skill** 采用「先传 `name + description` 路由简介，命中后再按需读取正文」，并依靠 `/compact` 生成结构化摘要替换历史、保留最后一次输出以维持连贯。\n\n## 三、90% 代码由 AI 产出后，如何审核与发布？\n\n面对 AI 极高的代码吞吐量，「逐行人工读」看不过来，「完全不看」风险失控，「挑重点看」又没人能事先保证漏掉的不是致命行。更务实的思路是把审核嵌进**四阶段分层发布链路**：\n\n| 阶段 | 核心关卡 | 解决的痛点 |\n|------|------|------|\n| PR 前 | AI 自测举证（运行/截图） + **全新上下文 Agent 审代码** | 原会话带着写码惯性容易“考生自批试卷”，全新 Agent 不知前情反而更客观 |\n| PR 中 | CI 确定性检查 → AI 审核（发现/筛选/硬阻塞处理） → 独立安全审核 → 按风险分级审批 | 机器先挡掉 90% 确定性错误，低风险免人批，中/高风险分别由 1–2 人把关 |\n| 合并时 | 合并队列（Merge Queue） | 与最新 `main` 合并后再跑测试，拦截“各自正确但合在一起报错”的冲突 |\n| 合并后 | 功能开关内部先行 → `latest` / `stable` 双渠道灰度 → 观察与秒级关开关回滚 | 即使偶发漏网，也能在影响放大前远程关闭止损 |\n\n### 让 AI 审核真正可控的三项优化机制\n\n- **用真实线上事故建评测集**：记录「线上故障 + 引入该故障的 PR」组成评测集，调 Prompt 或换模型必须跑分高于基准才保留。\n- **同步度量无效意见率**：根据作者反馈（改了 / 误报 / 故意写 / 无所谓）及无问题 PR 测试，压低噪音意见，避免把省下来的时间重新耗在看废话上。\n- **控制轮数防无限拉扯**：超过 3 轮未过强制停下来反思整体方案；前几轮看全局影响，后续轮次**只审新改的几行**；同类问题一次指出、不重复提旧意见。\n\n## 四、人和 AI 的最终分工\n\n整条流水线背后的核心原则是 **Humans steer. Agents execute.**——把人的稀缺注意力集中到机器替代不了的五件事：**判断哪些需求该做、审核计费/安全等高风险代码、把关会被大量照抄的架构样板、核验机器产出的测试证据是否充分、以及为线上结果担责**。"
+        },
+        {
+          "id": "DOC-20261221-TH14",
+          "slug": "AI时代深度阅读与母题思考",
+          "sourcePath": "docs/posts/思考与方法论/AI时代深度阅读与母题思考.md",
           "title": "AI 时代深度阅读与母题思考：读论文四象限与八条可跨问题复用的母题提示词",
           "date": "2026-12-21",
-          "timestamp": "2026-12-21 18:40:12",
+          "timestamp": "2026-12-21 12:13:35",
           "relTime": "知识库合辑",
           "category": "thinking",
           "status": "featured",
           "statusLabel": "知识库合辑",
+          "roadmap": true,
+          "stage": 1,
+          "order": 2,
           "tags": [
             "思考方法",
             "提示词",
@@ -4121,62 +4365,123 @@
             {
               "word": "反向采访与盲点",
               "weight": 84
-            },
-            {
-              "word": "历史复盘沉淀",
-              "weight": 81
             }
           ],
-          "views": {
-            "24h": 58,
-            "7d": 278,
-            "30d": 836
-          },
           "summary": "抛弃一次性 Prompt 合集：用「获取信息×陪伴深度」四象限主动切换阅读姿态，并用费曼三轮、反向采访、盲点扫描与双重历史复盘升级思考结构。",
           "traceSpans": [
             {
-              "name": "知识库阅读与母题笔记合并",
+              "name": "Frontmatter 元数据解析",
               "start": 0,
-              "dur": 5,
+              "dur": 4,
               "color": "thinking"
             },
             {
               "name": "Markdown AST 语法树构建",
-              "start": 5,
-              "dur": 12,
+              "start": 4,
+              "dur": 11,
               "color": "thinking"
             },
             {
-              "name": "四象限与母题矩阵渲染",
-              "start": 17,
-              "dur": 10,
-              "color": "agent"
-            },
-            {
               "name": "关键词 TF 权重索引提取",
-              "start": 27,
-              "dur": 7,
+              "start": 15,
+              "dur": 6,
               "color": "projects"
             },
             {
               "name": "静态产物校验与边节点分发",
-              "start": 34,
-              "dur": 10,
+              "start": 21,
+              "dur": 8,
               "color": "cs"
             }
           ],
           "markdown": "# AI 时代深度阅读与母题思考：读论文四象限与八条可跨问题复用的母题提示词\n\n在 Agent 已经会自己拆任务、重复流程可以封装成 Skill 的今天，网上动辄几百条的「一次性步骤 Prompt 合集」早已贬值。真正值得留下的，是能改变你阅读方式与判断标准的**知识流动框架**和**跨问题母题结构**。\n\n## 一、用 AI 读论文的四象限：别让工具悄悄替你做判断\n\n按两根坐标轴可以把 AI 辅助阅读划成四个象限——横轴是「获取信息 → 读者的转变」，纵轴是「AI 替我读 → 陪我读」：\n\n| 象限 | 位置 | 交流方式 | 适用任务与风险提示 |\n|------|------|------|------|\n| 象限一（左下） | 替我读 × 获取信息 | 交付压缩结论 | 适合批量文献初筛、快速收敛阅读范围 |\n| 象限二（左上） | 陪我读 × 获取信息 | 核对与答疑 | 自己读原文、AI 展开条件与依据，**必须回原文核对** |\n| 象限三（右上） | 陪我读 × 读者转变 | 带着场景研讨 | 多篇对比速度/成本等维度，**修正自己的评价标准** |\n| 象限四（右下） | 替我读 × 读者转变 | 系统代为筛选 | **最需警惕**：长期只看系统筛出的维度（如仅看准确率），视角会被悄悄塑窄 |\n\n### 高手的主动切换链路\n\n```text\n左下（批量初筛缩小范围） → 左上（代入自己的理解与疑问，回原文核对证据）\n   → 右上（带真实业务目标多篇对比，检验并修正评价标准）\n   → 切回左下（把核对后的判断交给 AI 整理成团队可读摘要）\n```\n\n避坑提醒：**对话变长 ≠ 认知升级**——连问十个术语解释依然停在左上角答疑；真正进入右上角的检验标准，是下次独立遇到新材料时，你是否会主动拿新尺度去比较。\n\n## 二、八条「换一个问题依然能用」的母题提示词\n\n这八条没有先后顺序，卡在哪里就直接用哪一条：\n\n| 类别 | 母题名称 | 核心用法与交付物 |\n|------|------|------|\n| 深度学习 | **1. 费曼三轮角色法** | 让 AI 依次扮演「小白听你讲 → 专家挑边界与前提 → 搭档落地真问题」，完成讲明白→变明白→用明白 |\n| 深度学习 | **2. 苏格拉底单问追问** | 要求“每次只问一个问题”，层层逼出你看法里没说清的前提与反例 |\n| 深度学习 | **3. 寓言学习法** | 把抽象高阶概念转成带画面的故事，用直觉留住长期记忆 |\n| 任务澄明 | **4. 反向采访** | 动手前先让 AI 追问目标、限制与验收标准，补齐“你知道但没说全”的信息 |\n| 任务澄明 | **5. 任务盲点扫描** | 专挖“你压根没想到、所以不可能写进 Prompt”的关键变量 |\n| 决策校准 | **6. 重大决定正反论证** | 禁止 AI 顺着你附和，强制把支持与反对双方论据都打磨到最强，再拆成低成本现实测试 |\n| 历史复盘 | **7. AI 自我扫描** | 读取长期对话与记忆，输出 **10 个你反复回避的问题**（认知层复盘，非心理标签） |\n| 历史复盘 | **8. 历史流程复盘** | 扫描过往项目与返工点，直接提炼出可长期复用的 **Skill 与工作流**（行动层沉淀） |\n\n选工具和用 AI 时始终用三句话自检：**它提供了什么帮助？哪些关键判断必须我自己参与？它的依据我怎么回原文核对？**"
         },
         {
-          "id": "DOC-20261220-TH01",
-          "slug": "interview-writing-and-ai-habits",
+          "id": "DOC-20261220-CS07",
+          "slug": "并发编程与内存管理底层脉络",
+          "sourcePath": "docs/posts/CS与408底层/并发编程与内存管理底层脉络.md",
+          "title": "并发编程与内存管理底层脉络：从进程线程协程到栈堆、GC 与 Rust 所有权",
+          "date": "2026-12-20",
+          "timestamp": "2026-12-20 17:54:40",
+          "relTime": "知识库合辑",
+          "category": "cs",
+          "status": "featured",
+          "statusLabel": "知识库合辑",
+          "roadmap": true,
+          "stage": 2,
+          "order": 2,
+          "tags": [
+            "CS",
+            "操作系统",
+            "并发编程",
+            "内存管理",
+            "408"
+          ],
+          "keywords": [
+            {
+              "word": "并发与协程",
+              "weight": 96
+            },
+            {
+              "word": "追踪式 GC",
+              "weight": 91
+            },
+            {
+              "word": "Rust 所有权",
+              "weight": 89
+            },
+            {
+              "word": "无栈与有栈协程",
+              "weight": 86
+            },
+            {
+              "word": "L1/L2/L3 缓存",
+              "weight": 81
+            }
+          ],
+          "summary": "整合本地知识库并发编程与内存管理两篇系统课：串通串行/并发/并行/异步、9 语言线程协程对比、CPU 缓存层级与四大内存管理流派。",
+          "traceSpans": [
+            {
+              "name": "Frontmatter 元数据解析",
+              "start": 0,
+              "dur": 5,
+              "color": "cs"
+            },
+            {
+              "name": "Markdown AST 语法树构建",
+              "start": 5,
+              "dur": 15,
+              "color": "cs"
+            },
+            {
+              "name": "关键词 TF 权重索引提取",
+              "start": 20,
+              "dur": 6,
+              "color": "projects"
+            },
+            {
+              "name": "静态产物校验与边节点分发",
+              "start": 26,
+              "dur": 12,
+              "color": "cs"
+            }
+          ],
+          "markdown": "# 并发编程与内存管理底层脉络：从进程线程协程到栈堆、GC 与 Rust 所有权\n\n写高性能后端绕不开两条底层主线：**怎么把多核 CPU 与等待 I/O 的时间榨干（并发编程）**，以及**怎么在不崩溃、不泄漏的前提下管好每一块字节（内存管理）**。两件事都直接落在硬件架构与操作系统调度机制上。\n\n## 一、并发编程：从两类瓶颈到四种多任务模型\n\n程序性能瓶颈归根结底分两类：**CPU 瓶颈**（时间复杂度与常数因子）和 **I/O 瓶颈**（内存、磁盘、网络读写等待）。基于分治法把大任务拆成小任务后，有四种运行模型：\n\n| 模型 | 执行特点 | 解决什么问题 |\n|------|------|------|\n| 串行 | 一个接一个顺序执行 | 逻辑最简单，但等待 I/O 时 CPU 空转 |\n| 并发（Concurrency） | 任务拆成步骤在单核/少核间交替切换 | 宏观上近似同时推进多个任务 |\n| 并行（Parallelism） | 多个物理/逻辑 CPU 核心真正同时执行 | 突破单核算力天花板（超线程可让单物理核模拟多逻辑核） |\n| 异步（Async） | 遇到 I/O 主动**挂起**让出 CPU，完成后**恢复** | 消除 I/O 阻塞空等（类似电饭煲煮饭期间顺手炒菜） |\n\n### 进程、线程与协程的层级关系\n\n```text\n硬件 CPU 核心（物理核 / 超线程逻辑核）\n   ▲ 操作系统内核调度\n线程（进程内的执行流；多线程共享内存，需用锁防资源竞争）\n   ▲ 用户态运行时 / 调度器映射\n协程（可挂起恢复的轻量执行体，内存极省、可创建海量实例）\n   ├── 无栈协程：async / await 状态机（C#、JS、Python、Rust、Kotlin、C++20）\n   └── 有栈协程：用户态轻量线程，写法同同步代码（Go goroutine、Java 19 虚拟线程）\n```\n\n### 主流语言线程与协程实现速查\n\n| 语言 | 多线程方案 | 协程方案 | 核心特点 |\n|------|------|------|------|\n| Go | 与协程统一，不作区分 | 有栈协程（`go` + `sync.WaitGroup`） | 调度器自动映射至 OS 线程，高并发心智最低 |\n| Rust | `std::thread::spawn` + `join` | 无栈协程（无内置运行时，常用 **Tokio**） | `async` 返回 `Future`，`.await` 驱动 |\n| Java | `Thread` + `start/join` | Java 19 虚拟线程（`Thread.ofVirtual()`） | 虚拟线程接近有栈协程体验 |\n| Python | `threading.Thread` | 无栈协程（`async/await` + `asyncio.run`） | I/O 密集用异步，CPU 密集受 GIL 制约 |\n| C / C++ | `pthread` / `<thread>` | C 靠第三方库；C++20 `<coroutine>` 无栈 | 极致可控但样板与心智成本高 |\n\n## 二、内存管理：核心难点从来不在分配，而在「何时释放」\n\n什么时候申请内存通常很明确；真正困难的是对象在函数与模块间到处传递后，**如何精准判断它何时不再被任何人引用**。判断失误就会触发三类典型安全事故：\n\n- **释放过早 → 悬垂指针**：访问已归还内存，直接触发 `segmentation fault`（段错误）崩溃，危害最严重；\n- **释放过晚 → 内存泄漏**：无用对象长期占着坑位，系统内存持续上涨；\n- **空指针操作**：现代语言（Kotlin、C#、Rust）多通过可空类型与编译期空安全检查提前拦截。\n\n### 硬件视角与三种变量形态\n\n```text\nCPU 寄存器（计算只能在此进行，靠 mov 搬入）\n   ↕\nL1 / L2 高速缓存（通常每核独享） → L3 缓存（多核共享）\n   ↕\n物理内存条（双通道可借内存交错提升带宽；栈内存与堆内存均位于此，仅分配取用策略不同）\n```\n\n理解语言行为还要分清三类变量：**值变量**（赋值改内存值、传参隐式拷贝，多落栈上）、**引用变量**（赋值改指向，隐藏底层地址细节）、**指针**（直接存内存地址，可用于原地修改内存）。\n\n## 三、四大内存管理流派权衡\n\n| 流派 | 核心机制 | 优点 | 代价与经典坑点 | 代表语言 |\n|------|------|------|------|------|\n| 手动管理 | 代码显式申请与释放 | 零运行时开销、粒度最细 | 心智负担极高，极易悬垂指针/泄漏 | C、C++ |\n| 追踪式 GC | 从根对象出发标记可达对象，清理未标记者 | 编写流畅、无需操心释放 | 存在 **STW（暂停世界）** 与释放延迟、内存占用偏高 | Java、Go、C#、JS |\n| 引用计数 | 计数器归零即刻释放 | 回收及时、无长时间 STW | 无法自动解开**循环引用**（需弱引用或辅以 GC），多线程需原子计数 | Swift、Python、C++ 智能指针、Rust `Rc/Arc` |\n| 所有权系统 | 每值唯一所有者，离开作用域立刻释放；借用经编译期静态校验 | 兼得零成本性能与内存安全 | 学习曲线陡峭，需严格配合借用检查器 | Rust |"
+        },
+        {
+          "id": "DOC-20261220-TH15",
+          "slug": "消除写作AI味的实战系统",
+          "sourcePath": "docs/posts/思考与方法论/消除写作AI味的实战系统.md",
           "title": "消除写作「AI 味」的实战系统：从叙事逻辑归因到采访式逐字底稿与科普复述法",
           "date": "2026-12-20",
-          "timestamp": "2026-12-20 17:12:48",
+          "timestamp": "2026-12-20 13:20:48",
           "relTime": "知识库合辑",
           "category": "thinking",
-          "status": "published",
+          "status": "featured",
           "statusLabel": "知识库合辑",
+          "roadmap": true,
+          "stage": 2,
+          "order": 3,
           "tags": [
             "写作方法",
             "AI协作",
@@ -4206,317 +4511,49 @@
               "weight": 81
             }
           ],
-          "views": {
-            "24h": 47,
-            "7d": 236,
-            "30d": 752
-          },
-          "summary": "AI 味的根源不在语癖而在叙事逻辑：改用 AI 动态采访 + 语音逐字落盘底稿 + 保真整理，科普类配合「AI 出底稿、人复述」双轨分工，20 分钟产出真人口吻长文。",
+          "summary": "AI 味的根源不在语癖而在叙事逻辑：改用 AI 动态采访 + 语音逐字落盘底稿 + 保真整理，科普类配合「AI 出底稿、人复述」双轨分工。",
           "traceSpans": [
             {
-              "name": "知识库写作工作流整理",
+              "name": "Frontmatter 元数据解析",
               "start": 0,
-              "dur": 4,
+              "dur": 3,
               "color": "thinking"
             },
             {
               "name": "Markdown AST 语法树构建",
-              "start": 4,
-              "dur": 11,
+              "start": 3,
+              "dur": 9,
               "color": "thinking"
             },
             {
-              "name": "双轨写作对照表渲染",
-              "start": 15,
-              "dur": 8,
-              "color": "agent"
-            },
-            {
               "name": "关键词 TF 权重索引提取",
-              "start": 23,
+              "start": 12,
               "dur": 6,
               "color": "projects"
             },
             {
               "name": "静态产物校验与边节点分发",
-              "start": 29,
-              "dur": 9,
+              "start": 18,
+              "dur": 8,
               "color": "cs"
             }
           ],
           "markdown": "# 消除写作「AI 味」的实战系统：从叙事逻辑归因到采访式逐字底稿与科普复述法\n\n把写作规范和旧稿全喂给大模型让它代笔，成稿往往还是“看着都对，但一看就不是你写的”。想让 AI 真正帮上写作的忙，第一步不是收集一百条禁用词清单，而是换掉从输入到成稿的分工方式。\n\n## 一、先找准病因：AI 味不在语癖，而在「叙事逻辑」\n\n套路化的排比句、过渡词只是表层语癖，靠规则检查就能删掉；真正让人一眼识别出 AI 味的，是**模型组织论点的套路、硬凑的例子、过密且钻牛角尖的分点方式**——它表达内容的逻辑链条，和作者本人真实思考时的轻重取舍完全不同。\n\n因此「让 AI 先写完，人再逐句改稿」往往事倍功半：骨架与细节的发力点一开始就偏了，不如直接改造输入环节。\n\n## 二、采访式写作流程（OilWrite 核心思路）\n\n核心反转：**不再由人憋大纲让 AI 发挥，而是让 AI 采访人、人用语音快速回答、AI 逐字落盘再整理。**\n\n```text\n1. 启动声明规则：每轮口述原话逐字写入独立 Markdown 底稿文件（防上下文压缩导致遗忘与编造）\n   ↓\n2. 语音快速作答：不用提前想好完整大纲，像聊天一样说出真实判断与经历\n   ↓\n3. 动态派生追问：AI 基于上一轮回答追问具体案例，并替“没用过的读者”发问\n   ↓\n4. 定型主心骨：先确认标题、一句话核心论点与叙事顺序，不合适当场改骨架\n   ↓\n5. 保真整理成文：AI 只修语音识别错字、水词与语法，最大化保留原话逻辑与判断\n```\n\n### 为什么「逐字落盘底稿文件」是关键防线？\n如果原始回答只留在对话上下文里，写到后半段一旦窗口变长或触发摘要压缩，模型忘记早期原话就会开始“脑补”作者从未说过的例子与痛点。把每一轮采访原话实时落盘成独立底稿文件，等于给成文阶段钉死一份事实档案。\n\n## 三、不同题材的双轨分工策略\n\n| 内容类型 | 推荐分工方式 | 为什么有效 |\n|------|------|------|\n| 观点、经验复盘、项目心得 | **AI 采访 + 语音逐字底稿 + 保真整理** | 核心价值在作者的真实经历与取舍，采访能高效挖出细节、守住个人表达节奏 |\n| 概念科普、标准规范介绍（如 Markdown vs HTML） | **AI 出底稿 + 人口头复述法** | AI 对规范细节覆盖更全；人读完后合上底稿用自己的语序复述一遍，既快又真正过脑 |\n\n这套分工把写一篇“读起来像自己写的”高质量技术笔记的门槛压到了十几二十分钟：人负责提供真实判断、具体案例和最终口吻，AI 负责追问挖细节、纠错与顺句，各自做最擅长的事。"
         },
         {
-          "id": "DOC-20261222-AG00",
-          "slug": "rag-engineering-guide",
-          "title": "RAG 检索增强生成工程全解：六种切块策略、双路检索与落地选型",
-          "date": "2026-12-22",
-          "timestamp": "2026-12-22 22:18:10",
-          "relTime": "知识库合辑",
-          "category": "rag",
-          "status": "featured",
-          "statusLabel": "知识库合辑",
-          "tags": [
-            "Agent",
-            "RAG",
-            "切块",
-            "向量检索",
-            "工程实践"
-          ],
-          "keywords": [
-            {
-              "word": "RAG 检索增强",
-              "weight": 98
-            },
-            {
-              "word": "六种切块策略",
-              "weight": 93
-            },
-            {
-              "word": "HNSW 索引",
-              "weight": 88
-            },
-            {
-              "word": "BM25 双路检索",
-              "weight": 86
-            },
-            {
-              "word": "Reranker 重排",
-              "weight": 84
-            },
-            {
-              "word": "父子切块",
-              "weight": 79
-            },
-            {
-              "word": "材料预算",
-              "weight": 75
-            }
-          ],
-          "views": {
-            "24h": 68,
-            "7d": 324,
-            "30d": 918
-          },
-          "summary": "整合本地知识库 2 篇 RAG 专题：拆解离线构建与在线双路检索全景、6 种切块与 4 种场景组合、Top-K/预算参数及 Dify 与纯代码路线。",
-          "traceSpans": [
-            {
-              "name": "知识库 2 篇 RAG 笔记合并",
-              "start": 0,
-              "dur": 5,
-              "color": "agent"
-            },
-            {
-              "name": "Markdown AST 语法树构建",
-              "start": 5,
-              "dur": 14,
-              "color": "agent"
-            },
-            {
-              "name": "双路架构图与参数表渲染",
-              "start": 19,
-              "dur": 11,
-              "color": "cs"
-            },
-            {
-              "name": "关键词 TF 权重索引提取",
-              "start": 30,
-              "dur": 8,
-              "color": "projects"
-            },
-            {
-              "name": "静态产物校验与边节点分发",
-              "start": 38,
-              "dur": 11,
-              "color": "cs"
-            }
-          ],
-          "markdown": "# RAG 检索增强生成工程全解：六种切块策略、双路检索与落地选型\n\n大模型把知识压缩在参数里，面临四大现实局限：**准确性与一致性难保证、知识更新成本高、原文来源不可追溯、缺乏企业私有数据**。RAG（Retrieval-Augmented Generation，检索增强生成）把「让模型死记硬背」变成「先查资料再作答」，早已从一篇论文演变成标准的工程架构。\n\n## 一、RAG 工程全景：离线构建 + 在线检索\n\n```text\n【离线知识库构建】\n多源文档(PDF/Word/CRM/飞书) → 解析 + 元数据(型号/版本/权限) → 去重清洗\n   → 切块(Chunking)\n      ├── 路线一：Embedding(BGE-M3等) → 向量库(Milvus) + HNSW 分层索引\n      └── 路线二：分词统计词频特征 → 倒排索引(词 → 文档块编号)\n\n【在线检索与生成】\n用户提问 → 同步走两路检索：\n   ├── 语义检索：问题向量化 → HNSW + 余弦相似度 Top-K\n   └── 关键词检索：拆词命中倒排索引 → BM25 打分\n   → 排名融合 → Reranker 重排序 → 结合系统提示词与材料预算送入 LLM → 带引用回答\n```\n\n- **元数据的四重价值**：按型号/版本精准过滤、回答可追溯至原文、便于版本更迭管理、按可见范围做权限控制。\n- **为什么必须清洗与切块**：页眉页脚、水印和版权声明会污染检索；整篇文档既超过 Embedding 输入上限，又会混入大量无关噪声，而切得过碎则会丢失主语与语义。\n\n## 二、六种切块方法与四种实战组合\n\n| 切块策略 | 核心切法 | 适用特点 |\n|------|------|------|\n| 固定长度 + 重叠 | 按固定字数切（如 40 字符），相邻块共享末尾重叠区（如 8 字符） | 实现简单，防止切口硬截断语义 |\n| 递归切块 | 优先保留整段 → 超长按句拆 → 仍超长按字符拆 | 尽量尊重自然段落与句子边界 |\n| 文档结构切块 | 顺着原文标题和章节层级切，小标题自带主题标注 | 适合 Markdown、技术手册、规章文档 |\n| 父子切块 | 保留两层：小块（子块）做高精度检索，命中后交回整节（父块） | 兼顾定位精度与完整上下文 |\n| 语义切块 | 用 Embedding 计算相邻句相似度，在话题明显拐点处切开 | 适合无标题、话题自然切换的长文本 |\n| 上下文补充切块 | 先切块，再让 LLM 对照全文给每块开头补一句出处与背景 | 解决「该公司」「上一季度」指代丢失 |\n\n工程里很少只用单一策略，典型组合规律如下：\n- **会议转写（无标题且换话题）**：先**语义切块**区分议题，组内过长再做**递归切块**；\n- **客服聊天记录**：先按**会话分组**，组内用**固定长度重叠**避免拆散地点与时间；\n- **排障操作手册**：按标题做**文档结构父块**，步骤拆成**递归子块**，命中步骤时连带取回前置安全说明；\n- **条文规则（版本与时限分离）**：先切块，再用**上下文补充**把所属版本/队列名补到块开头。\n\n## 三、四个核心调优参数各管哪一步\n\n| 参数 | 作用阶段 | 调节逻辑 |\n|------|------|------|\n| 语义分界（百分位） | 语义切块时 | 按相邻句差异分数的百分位设阈值；百分位越高（如 95），越只在话题剧变处下刀 |\n| 块大小上限（chunk size） | 切块约束 | 单块允许的最大字符/token 硬上限，找到合适切口时允许比上限短 |\n| Top-K | 在线检索后 | 决定按相关度取前几条候选材料交给后续阶段 |\n| 材料预算（Token Budget） | 组装 Prompt 前 | 限制取回的 Top-K 材料总长度上限（如预算 1200 token，超出部分截留） |\n\n## 四、语义 + 关键词双路检索为什么缺一不可\n\n- **语义搜索（Embedding + HNSW + 余弦相似度）**：解决“换个说法搜不到”（如「电脑开不了机」命中「笔记本无法启动排查指南」）。HNSW 通过分层跳表式导航避免全量暴力扫描；余弦相似度越接近 1 越贴近意图。\n- **关键词搜索（倒排索引 + BM25）**：补齐语义检索的短板——当两份文档措辞高度相似但**产品型号、错误码、专有名词**不同，必须靠精确词频与倒排索引稳住命中率。\n- 两路结果经排名融合后再过一层 **Reranker 精排**，才能把真正能答疑的片段送进大模型。\n\n## 五、三条落地路线选型对比\n\n| 路线 | 代表方案 | 优势 | 局限与取舍 |\n|------|------|------|------|\n| C 端成品 | NotebookLM、ima | 开箱即用、自带引用 | 无法嵌入自有业务流程 |\n| 可视化平台 | Dify | 可视化调切块/Embedding 参数，低代码验证极快 | 类似“现成打碟盘”，可调旋钮受平台限制，存在迁移成本 |\n| 纯代码自建 | Python + 向量库 + 自控管线 | 切块、双路权重、成本与延迟全链路可控 | 工程研发与评测维护成本最高 |"
-        },
-        {
-          "id": "DOC-20261221-AG01",
-          "slug": "harness-and-ai-code-review",
-          "title": "Coding Agent 底层架构与审核发布链路：从 ReAct 源码机制到四阶段代码审核",
-          "date": "2026-12-21",
-          "timestamp": "2026-12-21 21:05:42",
-          "relTime": "知识库合辑",
-          "category": "agent",
-          "status": "featured",
-          "statusLabel": "知识库合辑",
-          "tags": [
-            "Agent",
-            "Harness",
-            "ReAct",
-            "代码审核",
-            "架构设计"
-          ],
-          "keywords": [
-            {
-              "word": "Coding Agent",
-              "weight": 96
-            },
-            {
-              "word": "Claude Code 源码",
-              "weight": 92
-            },
-            {
-              "word": "四阶段代码审核",
-              "weight": 90
-            },
-            {
-              "word": "Async Generator",
-              "weight": 84
-            },
-            {
-              "word": "MCP 协议",
-              "weight": 83
-            },
-            {
-              "word": "合并队列",
-              "weight": 78
-            },
-            {
-              "word": "全新上下文评审",
-              "weight": 81
-            }
-          ],
-          "views": {
-            "24h": 62,
-            "7d": 298,
-            "30d": 875
-          },
-          "summary": "整合本地知识库 3 篇 Harness 与审核专题：梳理 ReAct 报文协议、五层源码机制与权限边界，以及 AI 产出 90% 代码时的四阶段发布链路。",
-          "traceSpans": [
-            {
-              "name": "知识库 3 篇源码审核笔记合并",
-              "start": 0,
-              "dur": 6,
-              "color": "agent"
-            },
-            {
-              "name": "Markdown AST 语法树构建",
-              "start": 6,
-              "dur": 15,
-              "color": "agent"
-            },
-            {
-              "name": "控制流与审核表格渲染",
-              "start": 21,
-              "dur": 10,
-              "color": "cs"
-            },
-            {
-              "name": "关键词 TF 权重索引提取",
-              "start": 31,
-              "dur": 8,
-              "color": "projects"
-            },
-            {
-              "name": "静态产物校验与边节点分发",
-              "start": 39,
-              "dur": 12,
-              "color": "cs"
-            }
-          ],
-          "markdown": "# Coding Agent 底层架构与审核发布链路：从 ReAct 源码机制到四阶段代码审核\n\n理解一个工业级 Coding Agent（如 Claude Code、Codex），要同时看透两面：一面是它内部 **Model + Harness** 如何把自然语言变成受控的多轮工具执行；另一面是当 90% 的代码都由 AI 产出后，团队如何用分层发布链路守住线上质量。\n\n## 一、最小闭环：4 角色 JSON 报文与 Harness 五大职责\n\n大模型本身不会直接操作本地文件或终端，真正干活的是外层运行时 **Harness**。每次 API 请求核心包含 `messages` 与 `tools` 两块，其中 `messages` 用四种角色串联起完整记忆：`system`（岗位说明书） / `user`（用户输入） / `assistant`（模型推理与工具申请单） / `tool`（本地执行后的 `tool_result`）。\n\n```text\n用户输入 → 拼接 system + tools + messages → 发往 LLM API\n   ├── 返回纯文本（无 tool_use）→ 输出结果，循环终止\n   └── 返回工具申请单（tool_use）→ Schema 校验 → 权限/沙箱检查 → 本地执行\n          → 追加 tool_result 到 messages → 进入下一轮 ReAct 循环\n```\n\n工程实践中一个高频坑点是协议不兼容：**Responses API**（`input` 字段）、**Chat Completions API**（`messages` 字段）与 **Anthropic API** 互不兼容，跨模型接入时必须在网关或中转代理层做格式适配。\n\n### 四种 Harness 控制流对比\n\n| 控制流形态 | 核心机制 | 适用边界 |\n|------|------|------|\n| 简易问答 | 单轮直出，无工具反馈 | 摘要、翻译、纯知识问答 |\n| Workflow（DAG） | 预定义固定步骤与分支 | 路径确定的业务审批与数据管道 |\n| ReAct Agent Loop | 每轮依据观察（Observation）动态决策下一步 | 路径无法穷举的编码、排错任务 |\n| Multi-Agent | 多角色委派任务、独立上下文并行协作 | 大规模探索、读写分离评审 |\n\n## 二、工业级 Coding Agent 五层源码解剖\n\n拆解 Claude Code 一类成熟 Harness，其工程职责边界非常清晰：\n\n1. **入口与界面层**：`main` 做进程级准备，`run` 加载配置、Git 状态、`CLAUDE.md`、`Skill` 与 `MCP Server` 组装工具池，再路由至 `REPL` 或非交互模式。核心循环用 **Async Generator（`async function*` + `yield`）** 向外持续吐出 `queryEvent` 事件流，使终端 UI、命令行和 SDK 彻底解耦。\n2. **核心状态机（`queryLoop`）**：严格区分启动静态配置 `QueryParams` 与动态增长状态 `QueryLoopState`；并发工具执行器只允许标记 `concurrencySafe` 的只读工具并行，同文件写操作强制串行。\n3. **Tool 双面契约与安全边界**：面向模型提供 `name / description / inputSchema`；面向运行时提供权限校验、读写分类与 `call` 执行。例如 `Bash` 工具先做静态只读分析，**无法可靠解析的复合命令一律保守拦截或转人工审批**。\n4. **MCP 与渐进式上下文工程**：通过 **MCP** 把外部服务映射成统一内部工具；对大量 **Skill** 采用「先传 `name + description` 路由简介，命中后再按需读取正文」，并依靠 `/compact` 生成结构化摘要替换历史、保留最后一次输出以维持连贯。\n\n## 三、90% 代码由 AI 产出后，如何审核与发布？\n\n面对 AI 极高的代码吞吐量，「逐行人工读」看不过来，「完全不看」风险失控，「挑重点看」又没人能事先保证漏掉的不是致命行。更务实的思路是把审核嵌进**四阶段分层发布链路**：\n\n| 阶段 | 核心关卡 | 解决的痛点 |\n|------|------|------|\n| PR 前 | AI 自测举证（运行/截图） + **全新上下文 Agent 审代码** | 原会话带着写码惯性容易“考生自批试卷”，全新 Agent 不知前情反而更客观 |\n| PR 中 | CI 确定性检查 → AI 审核（发现/筛选/硬阻塞处理） → 独立安全审核 → 按风险分级审批 | 机器先挡掉 90% 确定性错误，低风险免人批，中/高风险分别由 1–2 人把关 |\n| 合并时 | 合并队列（Merge Queue） | 与最新 `main` 合并后再跑测试，拦截“各自正确但合在一起报错”的冲突 |\n| 合并后 | 功能开关内部先行 → `latest` / `stable` 双渠道灰度 → 观察与秒级关开关回滚 | 即使偶发漏网，也能在影响放大前远程关闭止损 |\n\n### 让 AI 审核真正可控的三项优化机制\n\n- **用真实线上事故建评测集**：记录「线上故障 + 引入该故障的 PR」组成评测集，调 Prompt 或换模型必须跑分高于基准才保留。\n- **同步度量无效意见率**：根据作者反馈（改了 / 误报 / 故意写 / 无所谓）及无问题 PR 测试，压低噪音意见，避免把省下来的时间重新耗在看废话上。\n- **控制轮数防无限拉扯**：超过 3 轮未过强制停下来反思整体方案；前几轮看全局影响，后续轮次**只审新改的几行**；同类问题一次指出、不重复提旧意见。\n\n## 四、人和 AI 的最终分工\n\n整条流水线背后的核心原则是 **Humans steer. Agents execute.**——把人的稀缺注意力集中到机器替代不了的五件事：**判断哪些需求该做、审核计费/安全等高风险代码、把关会被大量照抄的架构样板、核验机器产出的测试证据是否充分、以及为线上结果担责**。"
-        },
-        {
-          "id": "DOC-20261220-CS00",
-          "slug": "concurrency-and-memory-model",
-          "title": "并发编程与内存管理底层脉络：从进程线程协程到栈堆、GC 与 Rust 所有权",
-          "date": "2026-12-20",
-          "timestamp": "2026-12-20 20:30:19",
-          "relTime": "知识库合辑",
-          "category": "cs",
-          "status": "featured",
-          "statusLabel": "知识库合辑",
-          "tags": [
-            "CS",
-            "操作系统",
-            "并发编程",
-            "内存管理",
-            "408"
-          ],
-          "keywords": [
-            {
-              "word": "并发与协程",
-              "weight": 96
-            },
-            {
-              "word": "追踪式 GC",
-              "weight": 91
-            },
-            {
-              "word": "Rust 所有权",
-              "weight": 89
-            },
-            {
-              "word": "无栈与有栈协程",
-              "weight": 86
-            },
-            {
-              "word": "L1/L2/L3 缓存",
-              "weight": 81
-            },
-            {
-              "word": "悬垂指针",
-              "weight": 79
-            },
-            {
-              "word": "引用计数",
-              "weight": 77
-            }
-          ],
-          "views": {
-            "24h": 59,
-            "7d": 284,
-            "30d": 846
-          },
-          "summary": "整合本地知识库并发编程与内存管理两篇系统课：串通串行/并发/并行/异步、9 语言线程协程对比、CPU 缓存层级与四大内存管理流派。",
-          "traceSpans": [
-            {
-              "name": "知识库 2 篇底层系统笔记合并",
-              "start": 0,
-              "dur": 5,
-              "color": "cs"
-            },
-            {
-              "name": "Markdown AST 语法树构建",
-              "start": 5,
-              "dur": 13,
-              "color": "cs"
-            },
-            {
-              "name": "多语言对照与硬件图渲染",
-              "start": 18,
-              "dur": 11,
-              "color": "agent"
-            },
-            {
-              "name": "关键词 TF 权重索引提取",
-              "start": 29,
-              "dur": 8,
-              "color": "projects"
-            },
-            {
-              "name": "静态产物校验与边节点分发",
-              "start": 37,
-              "dur": 11,
-              "color": "cs"
-            }
-          ],
-          "markdown": "# 并发编程与内存管理底层脉络：从进程线程协程到栈堆、GC 与 Rust 所有权\n\n写高性能后端绕不开两条底层主线：**怎么把多核 CPU 与等待 I/O 的时间榨干（并发编程）**，以及**怎么在不崩溃、不泄漏的前提下管好每一块字节（内存管理）**。两件事都直接落在硬件架构与操作系统调度机制上。\n\n## 一、并发编程：从两类瓶颈到四种多任务模型\n\n程序性能瓶颈归根结底分两类：**CPU 瓶颈**（时间复杂度与常数因子）和 **I/O 瓶颈**（内存、磁盘、网络读写等待）。基于分治法把大任务拆成小任务后，有四种运行模型：\n\n| 模型 | 执行特点 | 解决什么问题 |\n|------|------|------|\n| 串行 | 一个接一个顺序执行 | 逻辑最简单，但等待 I/O 时 CPU 空转 |\n| 并发（Concurrency） | 任务拆成步骤在单核/少核间交替切换 | 宏观上近似同时推进多个任务 |\n| 并行（Parallelism） | 多个物理/逻辑 CPU 核心真正同时执行 | 突破单核算力天花板（超线程可让单物理核模拟多逻辑核） |\n| 异步（Async） | 遇到 I/O 主动**挂起**让出 CPU，完成后**恢复** | 消除 I/O 阻塞空等（类似电饭煲煮饭期间顺手炒菜） |\n\n### 进程、线程与协程的层级关系\n\n```text\n硬件 CPU 核心（物理核 / 超线程逻辑核）\n   ▲ 操作系统内核调度\n线程（进程内的执行流；多线程共享内存，需用锁防资源竞争）\n   ▲ 用户态运行时 / 调度器映射\n协程（可挂起恢复的轻量执行体，内存极省、可创建海量实例）\n   ├── 无栈协程：async / await 状态机（C#、JS、Python、Rust、Kotlin、C++20）\n   └── 有栈协程：用户态轻量线程，写法同同步代码（Go goroutine、Java 19 虚拟线程）\n```\n\n### 主流语言线程与协程实现速查\n\n| 语言 | 多线程方案 | 协程方案 | 核心特点 |\n|------|------|------|------|\n| Go | 与协程统一，不作区分 | 有栈协程（`go` + `sync.WaitGroup`） | 调度器自动映射至 OS 线程，高并发心智最低 |\n| Rust | `std::thread::spawn` + `join` | 无栈协程（无内置运行时，常用 **Tokio**） | `async` 返回 `Future`，`.await` 驱动 |\n| Java | `Thread` + `start/join` | Java 19 虚拟线程（`Thread.ofVirtual()`） | 虚拟线程接近有栈协程体验 |\n| Python | `threading.Thread` | 无栈协程（`async/await` + `asyncio.run`） | I/O 密集用异步，CPU 密集受 GIL 制约 |\n| C / C++ | `pthread` / `<thread>` | C 靠第三方库；C++20 `<coroutine>` 无栈 | 极致可控但样板与心智成本高 |\n\n## 二、内存管理：核心难点从来不在分配，而在「何时释放」\n\n什么时候申请内存通常很明确；真正困难的是对象在函数与模块间到处传递后，**如何精准判断它何时不再被任何人引用**。判断失误就会触发三类典型安全事故：\n\n- **释放过早 → 悬垂指针**：访问已归还内存，直接触发 `segmentation fault`（段错误）崩溃，危害最严重；\n- **释放过晚 → 内存泄漏**：无用对象长期占着坑位，系统内存持续上涨；\n- **空指针操作**：现代语言（Kotlin、C#、Rust）多通过可空类型与编译期空安全检查提前拦截。\n\n### 硬件视角与三种变量形态\n\n```text\nCPU 寄存器（计算只能在此进行，靠 mov 搬入）\n   ↕\nL1 / L2 高速缓存（通常每核独享） → L3 缓存（多核共享）\n   ↕\n物理内存条（双通道可借内存交错提升带宽；栈内存与堆内存均位于此，仅分配取用策略不同）\n```\n\n理解语言行为还要分清三类变量：**值变量**（赋值改内存值、传参隐式拷贝，多落栈上）、**引用变量**（赋值改指向，隐藏底层地址细节）、**指针**（直接存内存地址，可用于原地修改内存）。\n\n## 三、四大内存管理流派权衡\n\n| 流派 | 核心机制 | 优点 | 代价与经典坑点 | 代表语言 |\n|------|------|------|------|------|\n| 手动管理 | 代码显式申请与释放 | 零运行时开销、粒度最细 | 心智负担极高，极易悬垂指针/泄漏 | C、C++ |\n| 追踪式 GC | 从根对象出发标记可达对象，清理未标记者 | 编写流畅、无需操心释放 | 存在 **STW（暂停世界）** 与释放延迟、内存占用偏高 | Java、Go、C#、JS |\n| 引用计数 | 计数器归零即刻释放 | 回收及时、无长时间 STW | 无法自动解开**循环引用**（需弱引用或辅以 GC），多线程需原子计数 | Swift、Python、C++ 智能指针、Rust `Rc/Arc` |\n| 所有权系统 | 每值唯一所有者，离开作用域立刻释放；借用经编译期静态校验 | 兼得零成本性能与内存安全 | 学习曲线陡峭，需严格配合借用检查器 | Rust |"
-        },
-        {
-          "id": "DOC-20261219-CS01",
-          "slug": "shell-terminal-dev-env",
+          "id": "DOC-20261219-IN13",
+          "slug": "终端Shell与Linux开发环境全解",
+          "sourcePath": "docs/posts/后端与系统工具/终端Shell与Linux开发环境全解.md",
           "title": "终端、Shell 与 Linux 开发环境全解：从手写 Go Shell 到 PowerShell 与 WSL 远程链路",
           "date": "2026-12-19",
-          "timestamp": "2026-12-19 19:44:05",
+          "timestamp": "2026-12-19 11:51:22",
           "relTime": "知识库合辑",
           "category": "infra",
-          "status": "published",
+          "status": "featured",
           "statusLabel": "知识库合辑",
+          "roadmap": true,
+          "stage": 3,
+          "order": 1,
           "tags": [
             "CS",
             "Linux",
@@ -4542,64 +4579,53 @@
               "weight": 82
             },
             {
-              "word": "exec.LookPath",
-              "weight": 78
-            },
-            {
               "word": "GCC / CMake",
               "weight": 76
             }
           ],
-          "views": {
-            "24h": 51,
-            "7d": 252,
-            "30d": 784
-          },
           "summary": "整合本地知识库 3 篇环境与 Shell 笔记：厘清终端/Shell/内核边界、Go REPL 与 stdin 踩坑、CMD vs PowerShell 及 WSL/SSH/编译链。",
           "traceSpans": [
             {
-              "name": "知识库 3 篇系统环境笔记合并",
+              "name": "Frontmatter 元数据解析",
               "start": 0,
               "dur": 5,
-              "color": "cs"
+              "color": "infra"
             },
             {
               "name": "Markdown AST 语法树构建",
               "start": 5,
-              "dur": 12,
-              "color": "cs"
-            },
-            {
-              "name": "命令分层与对比表渲染",
-              "start": 17,
-              "dur": 9,
-              "color": "agent"
+              "dur": 15,
+              "color": "infra"
             },
             {
               "name": "关键词 TF 权重索引提取",
-              "start": 26,
-              "dur": 7,
+              "start": 20,
+              "dur": 6,
               "color": "projects"
             },
             {
               "name": "静态产物校验与边节点分发",
-              "start": 33,
-              "dur": 10,
+              "start": 26,
+              "dur": 11,
               "color": "cs"
             }
           ],
           "markdown": "# 终端、Shell 与 Linux 开发环境全解：从手写 Go Shell 到 PowerShell 与 WSL 远程链路\n\n每天在黑窗口里敲命令，但很多人一直把终端、Shell、CMD、PowerShell、WSL 和 SSH 混作一谈。把这一整套命令行基础设施理顺，既能避开跨平台脚本踩坑，也能彻底理解操作系统如何拉起并管理子进程。\n\n## 一、概念分层：命令到底敲给了谁？\n\n```text\n人 → 终端 / 终端模拟器（交互窗口，TTY/PTY 负责字符设备抽象；tmux 负责多会话复用）\n   → Shell（命令解释器：bash / zsh / fish / PowerShell，负责解析命令与管道）\n   → Kernel（操作系统内核：进程创建 fork/exec、文件系统与权限控制）\n   → 底层硬件（CPU / 内存 / 磁盘 / 网卡）\n```\n\n**一句话分工**：终端是窗口入口，Shell 是贴在内核外面的「交互壳」，Kernel 才是真正干活的操作系统本体。\n\n## 二、用 Go 手写一个最小 Shell 骨架：REPL 与踩坑复盘\n\n亲手实现一次 Shell（如 CodeCrafters Build Your Own Shell），会瞬间打通操作系统与 Go 标准库的几个关键节点：\n\n1. **REPL 主循环**：`Read`（`bufio.NewScanner(os.Stdin)` 逐行读入）→ `Evaluate`（拆出 `command` 与 `args`）→ `Print`（严格分离 `stdout` 与 `stderr`）→ 循环。\n2. **三类命令的分发优先级**：\n   - **内建命令（built-in）**：Shell 自身原生实现，优先于同名外部文件（例如 `echo`、`exit`、`type`）；`type` 查 `echo` 显示 built-in，查 `ls` 则返回磁盘路径。\n   - **PATH 外部程序**：按 `PATH` 目录顺序从前向后检索，先命中先执行；Go 可直接用 `exec.LookPath(cmd)` 跨平台查找。\n   - **未找到**：通过 `errors.Is(err, exec.ErrNotFound)` 捕获并按规范输出 `command not found` 至 `stderr`。\n3. **子进程与 `stdin` 的经典踩坑**：\n   - 执行外部程序用 `exec.Command(name, args...).Run()`（Unix 底层走 `fork + exec`）。\n   - 实测中出现过 `ls` 正常但 `eza` / `grep` 无输出的诡异现象，根因在于**交互式程序会检测 `stdin` 是否连接到了真正的 Terminal**；如果子进程拿到的是一个 pipe 而非继承宿主终端文件描述符，程序会直接忽略输入。\n\n## 三、Windows 双黑窗：CMD vs PowerShell 到底差在哪\n\n| 维度 | CMD（传统命令提示符） | PowerShell（现代化外壳） |\n|------|------|------|\n| 血统与定位 | 源自 DOS 的**命令翻译官**，听不懂就报错 | 基于 `.NET` 的**完整脚本语言运行环境**（支持变量、运算、函数） |\n| 命令体系 | 历史命令（`dir` / `cd`） | `动词-名词` 规范的 **cmdlet**（如 `Get-ChildItem`、`Set-Location`） |\n| 管道输出（核心差异） | **纯文本字符串**，提取字段全靠手切字符串 | **结构化 .NET 对象**，管道可直接按属性排序、过滤、导出 CSV |\n| 路径抽象 | 仅限文件系统 | 文件、注册表、证书存储、环境变量皆可视作路径 |\n| 兼容别名 | 无 | 通过 `Get-Alias` 同时兼容 CMD 与 `ls / pwd / cp / rm` 等 Linux 习惯 |\n| 批处理脚本 | `.bat`（不支持 `if` 嵌套，满屏 `goto`） | `.ps1`（现代块级语法，逻辑清晰、代码量减半） |\n\n**实践结论**：日常敲单条命令随意，但凡写 Windows 自动化脚本一律直接上 PowerShell；同时注意 PowerShell 5.1 不支持 bash 的 `&&` 链式语法，需用 `;` 并检查 `$LASTEXITCODE`。\n\n## 四、Windows 上的 Linux 与远程开发链路\n\n### 1. WSL + Linux 基础\n- 通过管理员 PowerShell 运行 `wsl --install` 安装 Ubuntu 子系统，并在 VS Code 中安装 WSL 扩展直连。\n- **路径互通**：原生 Linux 以 `/` 为唯一根（`/bin`、`/home`、`/etc`、`/var`、`/tmp`），WSL 自动把 Windows 磁盘挂载在 `/mnt/c`、`/mnt/d`，无需来回拷贝文件。\n- **权限与高危命令红线**：`chmod +x script.sh` 赋予执行权；用管道 `|` 串联命令输入输出；**见到 `rm -rf`（尤其是 Coding Agent 生成的）必须人工二次确认**，避免误删工作区。\n\n### 2. SSH 密钥免密与 C/C++ 编译工具链\n- **SSH 免密登录**：本地生成公私钥对，公钥放服务器，本地配置 `~/.ssh/config` 并在 VS Code 中一键 `Connect to Host`。相比共享密码，密钥能区分不同开发者身份且随时可单点吊销权限。\n- **编译四步链路**：源码 `.c/.cpp` → 编译为汇编 `.s` → 汇编为目标文件 `.o` → 链接为可执行文件。常用调试编译参数如 `gcc -Wall -g main.c -o hello`（开全量警告并注入 GDB 调试符号）；多文件跨平台项目则交给 **CMake** 统一生成构建配置。"
         },
         {
-          "id": "DOC-20261218-PR01",
-          "slug": "ai-fullstack-ui-harmonyos-workflow",
+          "id": "DOC-20261218-PR17",
+          "slug": "AI辅助项目实战方法论-工作流UI与鸿蒙上架",
+          "sourcePath": "docs/posts/项目实战与UI/AI辅助项目实战方法论-工作流UI与鸿蒙上架.md",
           "title": "AI 辅助项目实战方法论：从五步工作流、去 AI 味 UI 细节到鸿蒙上架闭环",
           "date": "2026-12-18",
-          "timestamp": "2026-12-18 21:27:33",
+          "timestamp": "2026-12-18 15:34:26",
           "relTime": "知识库合辑",
           "category": "projects",
           "status": "featured",
           "statusLabel": "知识库合辑",
+          "roadmap": true,
+          "stage": 2,
+          "order": 2,
           "tags": [
             "项目",
             "AI编程",
@@ -4617,56 +4643,41 @@
               "weight": 91
             },
             {
-              "word": "tabular-nums",
-              "weight": 86
-            },
-            {
               "word": "ArkTS 鸿蒙开发",
               "weight": 89
             },
             {
-              "word": "原型先行",
-              "weight": 83
+              "word": "tabular-nums",
+              "weight": 86
             },
             {
-              "word": "暗色字重补偿",
-              "weight": 80
+              "word": "原型先行",
+              "weight": 83
             }
           ],
-          "views": {
-            "24h": 57,
-            "7d": 276,
-            "30d": 828
-          },
           "summary": "整合本地知识库 3 篇实战笔记：串联 AI 编码五步工作流、5 个源码级去塑料味 UI 参数与鸿蒙 ArkTS 原型先行+双工具修错上架闭环。",
           "traceSpans": [
             {
-              "name": "知识库 3 篇实战方法笔记合并",
+              "name": "Frontmatter 元数据解析",
               "start": 0,
-              "dur": 6,
+              "dur": 5,
               "color": "projects"
             },
             {
               "name": "Markdown AST 语法树构建",
-              "start": 6,
+              "start": 5,
               "dur": 14,
               "color": "projects"
             },
             {
-              "name": "工作流与 UI 参数表渲染",
-              "start": 20,
-              "dur": 10,
-              "color": "agent"
-            },
-            {
               "name": "关键词 TF 权重索引提取",
-              "start": 30,
-              "dur": 8,
+              "start": 19,
+              "dur": 6,
               "color": "projects"
             },
             {
               "name": "静态产物校验与边节点分发",
-              "start": 38,
+              "start": 25,
               "dur": 11,
               "color": "cs"
             }
@@ -4674,681 +4685,643 @@
           "markdown": "# AI 辅助项目实战方法论：从五步工作流、去 AI 味 UI 细节到鸿蒙上架闭环\n\n用 AI 做真实可交付的项目，最容易踩两个坑：一是直接抛一句想法让它开写，结果产物跑偏、bug 成堆；二是功能勉强跑通，界面却带着浓重的“廉价模板味”。这篇把个人实战沉淀的**五步开发流程**、**源码级 UI 质感参数**和**鸿蒙应用上架闭环**整合成一套可直接照抄的落地手册。\n\n## 一、AI 写代码的五步工作流：让产物贴合预期\n\n```text\nStep 1 环境底座（一次性）：git init + 写死两条纪律的 AGENTS.md（每改必 commit + 每改必跑测试）\n   ↓\nStep 2 产品设计：只做 MVP，通读 AI 方案后一次性砍掉非核心功能，落成简明产品设计文档\n   ↓\n[可选 Demo] 后端实现成本高时先画纯前端交互壳验证流程；后端轻（如纯阅读器）直接跳过\n   ↓\nStep 3 技术设计：新开干净会话，带着待确认选型（如 Electron vs Tauri）讨论并沉淀技术方案文档\n   ↓\nStep 4 产品实现：先配好 AI 自测工具（运行/查看网页/截图），再基于文档写代码\n   ↓\nStep 5 人工验收：亲自走完整主流程，带清晰复现步骤反馈修改，不盲信“测试已通过”\n```\n\n### 三个容易被忽视的提效习惯\n- **审完再发，不边看边打断**：产品设计阶段把所有削减意见攒在输入框里一次性发完（例如电子书 MVP 先砍掉 EPUB、目录、暗色和书签，只保留 UTF-8 + TXT 纵向滚动），减少无效来回。\n- **是否先画 Demo 只看一个判据——后端成本**：像带检索与模型调用的个人知识库值得先画纯 HTML 原型对齐体验；逻辑轻的工具直接出真产品再调更快。\n- **三条不能省的底线**：Git 版本快照不能省、MVP 边界确认不能省、最终人工实机验收不能省。\n\n## 二、去掉「廉价塑料味」：大厂客户端的五个源码级 UI 细节\n\n让 AI 做界面时，不要只写“做得高级一点”，而要把高级感翻译成带具体数值的样式指令：\n\n| 维度 | 廉价模板常见问题 | 源码级质感做法 | 可直接落地的参数 / CSS |\n|------|------|------|------|\n| 层次与焦点 | 到处画粗黑边框，聚焦时刺眼亮描边 | 全站靠**微对比色阶**拉层次，不用纯黑输入框；聚焦用双环阴影加深做“咬合感” | 相邻背景明度差 **1%–3%** |\n| 暗色字体 | 照搬浅色参数，黑底白字因人眼光晕显得发胖发糊 | 切到暗色模式悄悄把字重减一档，追求**视觉等粗**而非参数相等 | 正文 `400→350`、`500→400` + 抗锯齿 |\n| 流式打字与图标 | 字符生硬闪烁像机关枪；行内小图标飘在文字上方 | 逐字极速高斯模糊对焦渐显 + 错峰形成波浪；图标下移对齐视觉中心 | 逐字错峰 **30–50ms**；图标下移约 `1/8 em` |\n| 数字与排版稳定 | 计时器/数值跳动时整行左右抖；段尾掉单个孤字 | 动态数字锁死等宽；展开高度靠网格自适应不手算 JS；开启防孤字折行 | `tabular-nums`、`text-wrap: balance / pretty` |\n| 动效性格 | 所有动画一套缓动，反馈图标赖着不走 | **操作类求快准稳，确认类求弹活短**：拖拽瞬间咬死，点赞/复制轻微 Q 弹 | 复制成功对勾 **2.5 秒**后自动隐身 |\n\n## 三、端到端案例：AI 辅助鸿蒙原生应用从零到上架\n\n结合 ArkTS 与 DevEco Studio 生态，完整跑通一款独立 App（如出行记录或 ToDoList）可按四段推进：\n\n1. **先把官方规范喂给 AI**：ArkTS 基于 TypeScript 拓展，开工前把「ArkTS 目录结构 / 类型定义 / 声明式组件规范」与「发布指南」作为上下文放进项目，能从源头大幅减少语法报错。\n2. **原型先行，再落 ArkTS 代码**：先让通用编码 Agent（Cursor / Claude Code）出包含空状态、首页、录入与统计在内的可视化原型确认产品形态，再按规范生成数据模型、本地存储与组件代码。\n3. **双工具接力修错**：代码同步回 DevEco Studio 构建后若出现框架 API 报错，优先用 IDE 内置、带鸿蒙专属资料库的 **CodeJourney** 定位修复，剩余业务逻辑再切回 Cursor 兜底；编译通过后必须上真机或模拟器（如 Mate 70 Pro 模拟器）实测增删改查主流程。\n4. **打包与上架闭环**：在华为 **AppGallery Connect** 注册 App ID、配置签名证书并上传审核包，把学习项目真正推进到可分发上线的完整闭环。"
         },
         {
-          id: 'DOC-20260806-AG01',
-          slug: 'agent-concept-model',
-          title: 'AI Agent 概念模型：从大模型到完整系统',
-          date: '2026-08-06',
-          timestamp: '2026-08-06 21:42:18',
-          relTime: '最新上传',
-          category: 'agent',
-          status: 'featured',
-          statusLabel: '精选置顶',
-          tags: ['Agent', 'AI', '概念模型', '系统设计'],
-          keywords: [
-            { word: 'AI Agent', weight: 98 },
-            { word: '五层概念模型', weight: 90 },
-            { word: 'ReAct', weight: 86 },
-            { word: '长期记忆', weight: 82 },
-            { word: 'Reflexion', weight: 76 },
-            { word: '工具层', weight: 72 },
-            { word: '上下文更新', weight: 68 },
-            { word: 'Plan-and-Execute', weight: 64 }
+          "id": "DOC-20260806-PR19",
+          "slug": "教育类Agent-我的下一个项目规划",
+          "sourcePath": "docs/posts/项目实战与UI/教育类Agent-我的下一个项目规划.md",
+          "title": "教育类 Agent：我的下一个项目规划",
+          "date": "2026-08-06",
+          "timestamp": "2026-08-06 17:48:52",
+          "relTime": "2026-08-06",
+          "category": "projects",
+          "status": "published",
+          "statusLabel": "已发布",
+          "roadmap": false,
+          "stage": 2,
+          "order": 1,
+          "tags": [
+            "项目",
+            "Agent",
+            "教育",
+            "产品设计"
           ],
-          views: { '24h': 64, '7d': 312, '30d': 894 },
-          summary: '把 Agent 拆成感知、决策、记忆、工具、行动五层，理解状态如何流转与系统边界在哪里。',
-          traceSpans: [
-            { name: 'Frontmatter 元数据解析', start: 0, dur: 4, color: 'agent' },
-            { name: 'Markdown AST 语法树构建', start: 4, dur: 14, color: 'agent' },
-            { name: 'ASCII 架构图与表格渲染', start: 18, dur: 11, color: 'cs' },
-            { name: '关键词 TF 权重索引提取', start: 29, dur: 9, color: 'projects' },
-            { name: '静态产物校验与边节点分发', start: 38, dur: 13, color: 'cs' }
+          "keywords": [
+            {
+              "word": "教育类 Agent",
+              "weight": 94
+            },
+            {
+              "word": "RAG 问答",
+              "weight": 87
+            },
+            {
+              "word": "错题解析",
+              "weight": 82
+            },
+            {
+              "word": "学习路径",
+              "weight": 78
+            },
+            {
+              "word": "向量数据库",
+              "weight": 75
+            }
           ],
-          markdown: `# AI Agent 概念模型：从大模型到完整系统
-
-上一篇聊了 Agent 的宏观定义，这一篇把它拆成一张可以落地设计的概念模型：一个 Agent 到底由哪些模块组成，状态如何流转，边界在哪里。
-
-## 一句话模型
-
-**Agent = 目标驱动 + 感知环境 + 记忆状态 + 工具行动 + 反馈闭环。**
-
-大模型只负责其中一部分：把当前状态转成下一步决策。真正的 Agent 系统，是围绕模型搭出来的一个可执行、可观察、可迭代的循环。
-
-## 五层概念模型
-
-一个典型的 Agent 可以抽象成五层：
-
-| 层级 | 职责 | 关键问题 |
-|------|------|---------|
-| 感知层 | 接收用户输入、环境状态、外部数据 | 什么信息进入上下文？如何清洗和结构化？ |
-| 决策层 | 理解意图、生成规划、选择动作 | 用一次调用还是多轮推理？如何约束输出？ |
-| 记忆层 | 保存短期上下文与长期经验 | 哪些需要遗忘？哪些需要持久化？ |
-| 工具层 | 调用 API、搜索、执行代码、读写文件 | 工具如何描述？参数如何校验？错误如何恢复？ |
-| 行动层 | 把决策变成真实动作并返回结果 | 动作是否幂等？失败如何重试？权限如何控制？ |
-
-这五层不是流水线，而是同一个循环里的不同侧面。
-
-## 核心循环：感知 → 规划 → 行动 → 观察 → 反思
-
-\`\`\`text
-目标
- │
- ▼
-感知 ──► 规划 ──► 行动 ──► 观察
- │         │         │         │
- │         └─────────┴─────────┘
- │             上下文更新
- ▼
-反思 ──► 是否达成目标？
-         │
-         ├── 是 ──► 输出结果
-         └── 否 ──► 回到规划
-\`\`\`
-
-关键点是**观察必须写回上下文**。如果工具返回结果没有进入下一轮决策，Agent 就退化成一次性调用。
-
-## 记忆模型
-
-记忆不是简单的“缓存”，它决定 Agent 能理解多深的上下文：
-
-- **短期记忆**：当前任务的对话窗口，通常由 token 限制，需要做摘要、裁剪或关键信息抽取。
-- **长期记忆**：向量数据库存储的历史经验、文档、用户偏好，通过检索进入上下文。
-- **工作记忆**：当前规划、已执行动作、待办步骤，一般用结构化状态表示。
-
-## 决策模型
-
-| 策略 | 思路 | 适合场景 |
-|------|------|---------|
-| ReAct | 思考 → 行动 → 观察，循环推进 | 探索性强、步骤不固定 |
-| Plan-and-Execute | 先制定完整计划，再逐步执行 | 任务边界清晰、依赖关系明确 |
-| Reflexion | 执行后自我评估，失败则调整重来 | 需要结果质量的场景 |
-
-## 概念模型的边界
-
-- **上下文有上限**，不是所有历史都该塞进 prompt。
-- **工具会失败**，必须设计错误处理而不是假设调用一定成功。
-- **输出可能不可靠**，关键结果需要校验和人工兜底。
-- **成本与延迟**，每一步循环都在消耗时间和 token。
-
-## 设计检查清单
-
-1. 目标是否可拆解、可验证？
-2. 感知到的信息是否足够做出决策？
-3. 记忆的写入和检索是否有明确触发条件？
-4. 每个工具的参数、返回格式、错误码是否清晰？
-5. 观察结果是否一定会写回上下文？
-6. 失败后是重试、换策略，还是交给用户？`
+          "summary": "计划开发一个面向计算机专业学生的教育类 Agent，写清目标场景、核心能力与三阶段演进计划。",
+          "traceSpans": [
+            {
+              "name": "Frontmatter 元数据解析",
+              "start": 0,
+              "dur": 4,
+              "color": "projects"
+            },
+            {
+              "name": "Markdown AST 语法树构建",
+              "start": 4,
+              "dur": 10,
+              "color": "projects"
+            },
+            {
+              "name": "关键词 TF 权重索引提取",
+              "start": 14,
+              "dur": 6,
+              "color": "projects"
+            },
+            {
+              "name": "静态产物校验与边节点分发",
+              "start": 20,
+              "dur": 8,
+              "color": "cs"
+            }
+          ],
+          "markdown": "# 教育类 Agent：我的下一个项目规划\n\n做完这个博客之后，我决定把下一个项目定为一个教育类 Agent。这一篇先写清楚为什么做、打算做成什么样、技术上怎么起步。\n\n## 项目背景\n\n我自己是计算机专业学生，学习过程中最常见的需求不是“搜一个答案”，而是：\n\n- 把一个知识点讲到我真正听懂；\n- 做错的题能解释为什么错、错在哪个前置概念；\n- 把零散的内容整理成一条可执行的学习路径；\n- 学到一半能知道自己到底掌握了多少。\n\n这些需求非常适合 Agent：它不是一次问答，而是围绕一个学习目标持续感知、规划、行动和反馈。\n\n## 目标用户与场景\n\n第一版先服务我自己和身边同学，覆盖三个场景：\n\n1. **知识点问答**：基于课程资料和教材做 RAG 问答，回答必须给出依据。\n2. **错题解析**：输入题目和错误答案，输出知识点定位、错误原因、同类题建议。\n3. **学习路径**：根据目标和当前水平，生成阶段性的学习计划。\n\n每个场景都要求 Agent 能调用工具，而不是只靠模型记忆回答。\n\n## 核心能力设计\n\n教育类 Agent 的关键不是“会聊天”，而是“能评估”：\n\n- **知识库**：把课程文档、教材、笔记结构化后存入向量数据库。\n- **诊断**：从回答或做题结果推断薄弱知识点。\n- **规划**：根据薄弱点生成下一步学习内容。\n- **反馈**：每次互动都更新对用户水平的判断。\n\n这正好对应 Agent 的感知、记忆、规划和行动四层，适合用真实项目验证概念模型。\n\n## 技术选型\n\n目前计划使用：\n\n| 模块 | 选型方向 | 说明 |\n|------|---------|------|\n| 模型 | LLM API | 先验证效果，再考虑成本优化 |\n| 编排 | Agent 框架或自写循环 | 先自写最小闭环，理解后再引入框架 |\n| 知识库 | 向量数据库 | 存放课程文档和检索结果 |\n| 前端 | Web 页面 | 交互式问答与学习路径展示 |\n| 部署 | Vercel + 后端服务 | 保持项目可上线 |\n\n具体选型会在开发过程中根据实际效果调整。\n\n## 开发计划\n\n### 阶段一：MVP\n\n- 接入 LLM API，完成知识点问答。\n- 用少量课程文档搭建 RAG，回答必须引用来源。\n- 记录每次问答的 trace，方便调试。\n\n### 阶段二：诊断与规划\n\n- 增加错题解析工具，输出知识点定位。\n- 设计简单的掌握度模型，生成下一阶段学习建议。\n- 用真实题目做小规模评估。\n\n### 阶段三：闭环产品\n\n- 增加学习路径持久化和进度记录。\n- 增加用户反馈，持续修正诊断逻辑。\n- 控制成本，加入缓存和摘要。\n\n## 风险与边界\n\n- **回答质量**：教育场景不能编造依据，所有回答都要可溯源。\n- **评估难度**：掌握度很难量化，第一版用“是否完成目标”代替分数。\n- **隐私**：用户学习记录需要明确权限，不采集无关数据。\n- **成本**：长对话和 RAG 检索都有成本，需要限制使用量。\n\n这个项目会以文章形式持续记录，先跑通，再谈完整产品。"
         },
         {
-          id: 'DOC-20260806-AG02',
-          slug: 'agent-dev-prep',
-          title: '如何开发一个 Agent：前置准备清单',
-          date: '2026-08-06',
-          timestamp: '2026-08-06 19:15:04',
-          relTime: '同日上传',
-          category: 'agent',
-          status: 'published',
-          statusLabel: '已发布',
-          tags: ['Agent', 'AI', '开发', '工程实践'],
-          keywords: [
-            { word: 'Function Calling', weight: 92 },
-            { word: 'RAG', weight: 88 },
-            { word: '最小闭环', weight: 85 },
-            { word: '可观测性 Trace', weight: 81 },
-            { word: 'Redis', weight: 70 },
-            { word: '预算与安全', weight: 66 }
+          "id": "DOC-20260806-AG01",
+          "slug": "AI-Agent概念模型-从大模型到完整系统",
+          "sourcePath": "docs/posts/Agent与编排/AI-Agent概念模型-从大模型到完整系统.md",
+          "title": "AI Agent 概念模型：从大模型到完整系统",
+          "date": "2026-08-06",
+          "timestamp": "2026-08-06 11:12:10",
+          "relTime": "2026-08-06",
+          "category": "agent",
+          "status": "published",
+          "statusLabel": "已发布",
+          "roadmap": false,
+          "stage": 2,
+          "order": 1,
+          "tags": [
+            "Agent",
+            "AI",
+            "概念模型",
+            "系统设计"
           ],
-          views: { '24h': 48, '7d': 245, '30d': 712 },
-          summary: '从知识、环境、需求到最小闭环，整理 Agent 开发前必须补齐的工程前置条件。',
-          traceSpans: [
-            { name: 'Frontmatter 元数据解析', start: 0, dur: 3, color: 'agent' },
-            { name: 'Markdown AST 语法树构建', start: 3, dur: 11, color: 'agent' },
-            { name: '表格与清单结构化校验', start: 14, dur: 8, color: 'cs' },
-            { name: '关键词 TF 权重索引提取', start: 22, dur: 7, color: 'projects' },
-            { name: '静态产物校验与边节点分发', start: 29, dur: 10, color: 'cs' }
+          "keywords": [
+            {
+              "word": "五层概念模型",
+              "weight": 92
+            },
+            {
+              "word": "ReAct",
+              "weight": 88
+            },
+            {
+              "word": "长期记忆",
+              "weight": 84
+            },
+            {
+              "word": "Reflexion",
+              "weight": 78
+            },
+            {
+              "word": "工具层",
+              "weight": 74
+            }
           ],
-          markdown: `# 如何开发一个 Agent：前置准备清单
-
-开发 Agent 之前，最该做的不是急着写循环，而是把前置条件补齐。下面按“知识、环境、需求、最小闭环”四部分整理。
-
-## 1. 前置知识
-
-- LLM API 的输入输出结构是什么？\`temperature\`、\`max_tokens\` 会如何影响结果？
-- 什么是 function calling / tool use？模型如何决定调用哪个工具？
-- Prompt 里如何描述工具？参数格式和错误示例对调用成功率有多大影响？
-- 什么是 RAG？检索结果如何与上下文拼装？
-- 如何评估一次 Agent 输出是否“成功”？
-
-## 2. 运行环境准备
-
-| 组件 | 作用 | 可选方案 |
-|------|------|---------|
-| 模型服务 | 提供推理能力 | 厂商 API、本地模型、网关 |
-| 工具接口 | 让 Agent 产生真实影响 | HTTP API、代码执行器、文件系统 |
-| 状态存储 | 保存会话与长期记忆 | Redis、SQLite、向量数据库 |
-| 可观测性 | 看每一轮在想什么、做了什么 | 日志、trace、回放面板 |
-| 密钥管理 | 保护 API Key | 环境变量、密钥管理服务 |
-
-建议一开始就记录完整 trace：模型输入、工具参数、工具返回、最终输出。没有 trace 的 Agent 很难调试。
-
-## 3. 需求拆解
-
-1. **目标**：Agent 到底要完成什么？用一句话说清楚。
-2. **边界**：哪些场景必须支持，哪些明确不做？
-3. **工具清单**：完成目标最少需要哪几个工具？
-4. **成功标准**：什么算做对了？失败后由谁兜底？
-5. **数据来源**：知识来自哪里？是否需要 RAG？
-
-## 4. 最小闭环
-
-\`\`\`text
-用户输入
-  → 模型理解目标
-  → 调用一个工具
-  → 观察结果
-  → 输出答案
-\`\`\`
-
-推荐开发顺序：单轮问答 → 加一个工具 → 加循环 → 加记忆 → 加评估回归。
-
-## 5. 成本与安全的前置决策
-
-- 给每轮循环设置最大步数，防止无限循环。
-- 对工具调用做白名单，重要操作需要二次确认。
-- 限制单次任务预算，超过上限就停止并提示用户。
-- 用户输入和工具输出都做长度控制，避免上下文被撑爆。`
+          "summary": "把 Agent 拆成感知、决策、记忆、工具、行动五层，理解状态如何流转与系统边界在哪里。",
+          "traceSpans": [
+            {
+              "name": "Frontmatter 元数据解析",
+              "start": 0,
+              "dur": 4,
+              "color": "agent"
+            },
+            {
+              "name": "Markdown AST 语法树构建",
+              "start": 4,
+              "dur": 12,
+              "color": "agent"
+            },
+            {
+              "name": "关键词 TF 权重索引提取",
+              "start": 16,
+              "dur": 6,
+              "color": "projects"
+            },
+            {
+              "name": "静态产物校验与边节点分发",
+              "start": 22,
+              "dur": 9,
+              "color": "cs"
+            }
+          ],
+          "markdown": "# AI Agent 概念模型：从大模型到完整系统\n\n上一篇聊了 Agent 的宏观定义，这一篇把它拆成一张可以落地设计的概念模型：一个 Agent 到底由哪些模块组成，状态如何流转，边界在哪里。\n\n## 一句话模型\n\n**Agent = 目标驱动 + 感知环境 + 记忆状态 + 工具行动 + 反馈闭环。**\n\n大模型只负责其中一部分：把当前状态转成下一步决策。真正的 Agent 系统，是围绕模型搭出来的一个可执行、可观察、可迭代的循环。\n\n## 五层概念模型\n\n一个典型的 Agent 可以抽象成五层：\n\n| 层级 | 职责 | 关键问题 |\n|------|------|---------|\n| 感知层 | 接收用户输入、环境状态、外部数据 | 什么信息进入上下文？如何清洗和结构化？ |\n| 决策层 | 理解意图、生成规划、选择动作 | 用一次调用还是多轮推理？如何约束输出？ |\n| 记忆层 | 保存短期上下文与长期经验 | 哪些需要遗忘？哪些需要持久化？ |\n| 工具层 | 调用 API、搜索、执行代码、读写文件 | 工具如何描述？参数如何校验？错误如何恢复？ |\n| 行动层 | 把决策变成真实动作并返回结果 | 动作是否幂等？失败如何重试？权限如何控制？ |\n\n这五层不是流水线，而是同一个循环里的不同侧面。\n\n## 核心循环：感知 → 规划 → 行动 → 观察 → 反思\n\n```\n目标\n │\n ▼\n感知 ──► 规划 ──► 行动 ──► 观察\n │         │         │         │\n │         └─────────┴─────────┘\n │             上下文更新\n ▼\n反思 ──► 是否达成目标？\n         │\n         ├── 是 ──► 输出结果\n         └── 否 ──► 回到规划\n```\n\n关键点是**观察必须写回上下文**。如果工具返回结果没有进入下一轮决策，Agent 就退化成一次性调用。\n\n## 记忆模型\n\n记忆不是简单的“缓存”，它决定 Agent 能理解多深的上下文：\n\n- **短期记忆**：当前任务的对话窗口，通常由 token 限制，需要做摘要、裁剪或关键信息抽取。\n- **长期记忆**：向量数据库存储的历史经验、文档、用户偏好，通过检索进入上下文。\n- **工作记忆**：当前规划、已执行动作、待办步骤，一般用结构化状态表示。\n\n设计记忆时要回答三个问题：什么必须记住、什么应该遗忘、什么时候触发检索。\n\n## 决策模型\n\n常见的决策策略决定了 Agent 的“性格”：\n\n| 策略 | 思路 | 适合场景 |\n|------|------|---------|\n| ReAct | 思考 → 行动 → 观察，循环推进 | 探索性强、步骤不固定 |\n| Plan-and-Execute | 先制定完整计划，再逐步执行 | 任务边界清晰、依赖关系明确 |\n| Reflexion | 执行后自我评估，失败则调整重来 | 需要结果质量的场景 |\n\n实际系统里可以混合使用：先用一次规划确定骨架，再对不确定的步骤走 ReAct。\n\n## 概念模型的边界\n\n模型只是决策引擎，不能替 Agent 解决所有问题：\n\n- **上下文有上限**，不是所有历史都该塞进 prompt。\n- **工具会失败**，必须设计错误处理而不是假设调用一定成功。\n- **输出可能不可靠**，关键结果需要校验和人工兜底。\n- **成本与延迟**，每一步循环都在消耗时间和 token。\n\n## 设计检查清单\n\n在设计 Agent 概念模型时，可以逐项检查：\n\n1. 目标是否可拆解、可验证？\n2. 感知到的信息是否足够做出决策？\n3. 记忆的写入和检索是否有明确触发条件？\n4. 每个工具的参数、返回格式、错误码是否清晰？\n5. 观察结果是否一定会写回上下文？\n6. 失败后是重试、换策略，还是交给用户？\n\n把这些问题想清楚，再写代码，Agent 才不会只是“套了一层循环的聊天机器人”。"
         },
         {
-          id: 'DOC-20260806-PR01',
-          slug: 'education-agent',
-          title: '教育类 Agent：我的下一个项目规划',
-          date: '2026-08-06',
-          timestamp: '2026-08-06 16:38:51',
-          relTime: '同日上传',
-          category: 'projects',
-          status: 'updated',
-          statusLabel: '规划迭代',
-          tags: ['项目', 'Agent', '教育', '产品设计'],
-          keywords: [
-            { word: '教育类 Agent', weight: 94 },
-            { word: 'RAG 问答', weight: 87 },
-            { word: '错题解析', weight: 82 },
-            { word: '学习路径', weight: 78 },
-            { word: '向量数据库', weight: 75 },
-            { word: 'MVP 规划', weight: 69 }
+          "id": "DOC-20260806-AG04",
+          "slug": "如何开发一个Agent-前置准备清单",
+          "sourcePath": "docs/posts/Agent与编排/如何开发一个Agent-前置准备清单.md",
+          "title": "如何开发一个 Agent：前置准备清单",
+          "date": "2026-08-06",
+          "timestamp": "2026-08-06 14:33:49",
+          "relTime": "2026-08-06",
+          "category": "agent",
+          "status": "published",
+          "statusLabel": "已发布",
+          "roadmap": false,
+          "stage": 2,
+          "order": 2,
+          "tags": [
+            "Agent",
+            "AI",
+            "开发",
+            "工程实践"
           ],
-          views: { '24h': 37, '7d': 198, '30d': 586 },
-          summary: '计划开发一个面向计算机专业学生的教育类 Agent，写清目标场景、核心能力与三阶段演进计划。',
-          traceSpans: [
-            { name: 'Frontmatter 元数据解析', start: 0, dur: 3, color: 'projects' },
-            { name: 'Markdown AST 语法树构建', start: 3, dur: 10, color: 'projects' },
-            { name: '选型对照表解析', start: 13, dur: 7, color: 'agent' },
-            { name: '关键词 TF 权重索引提取', start: 20, dur: 8, color: 'projects' },
-            { name: '静态产物校验与边节点分发', start: 28, dur: 11, color: 'cs' }
+          "keywords": [
+            {
+              "word": "Function Calling",
+              "weight": 92
+            },
+            {
+              "word": "最小闭环",
+              "weight": 86
+            },
+            {
+              "word": "可观测性 Trace",
+              "weight": 82
+            },
+            {
+              "word": "Redis",
+              "weight": 72
+            },
+            {
+              "word": "预算与安全",
+              "weight": 68
+            }
           ],
-          markdown: `# 教育类 Agent：我的下一个项目规划
-
-做完这个博客之后，我决定把下一个项目定为一个教育类 Agent。这一篇先写清楚为什么做、打算做成什么样、技术上怎么起步。
-
-## 项目背景
-
-学习过程中最常见的需求不是“搜一个答案”，而是：
-
-- 把一个知识点讲到我真正听懂；
-- 做错的题能解释为什么错、错在哪个前置概念；
-- 把零散的内容整理成一条可执行的学习路径；
-- 学到一半能知道自己到底掌握了多少。
-
-## 目标用户与场景
-
-1. **知识点问答**：基于课程资料和教材做 RAG 问答，回答必须给出依据。
-2. **错题解析**：输入题目和错误答案，输出知识点定位、错误原因、同类题建议。
-3. **学习路径**：根据目标和当前水平，生成阶段性的学习计划。
-
-## 技术选型
-
-| 模块 | 选型方向 | 说明 |
-|------|---------|------|
-| 模型 | LLM API | 先验证效果，再考虑成本优化 |
-| 编排 | Agent 框架或自写循环 | 先自写最小闭环，理解后再引入框架 |
-| 知识库 | 向量数据库 | 存放课程文档和检索结果 |
-| 前端 | Web 页面 | 交互式问答与学习路径展示 |
-| 部署 | Vercel + 后端服务 | 保持项目可上线 |
-
-## 开发计划
-
-### 阶段一：MVP
-- 接入 LLM API，完成知识点问答。
-- 用少量课程文档搭建 RAG，回答必须引用来源。
-- 记录每次问答的 trace，方便调试。
-
-### 阶段二：诊断与规划
-- 增加错题解析工具，输出知识点定位。
-- 设计简单的掌握度模型，生成下一阶段学习建议。
-
-### 阶段三：闭环产品
-- 增加学习路径持久化和进度记录。
-- 控制成本，加入缓存和摘要。`
+          "summary": "从知识、环境、需求到最小闭环，整理 Agent 开发前必须补齐的工程前置条件。",
+          "traceSpans": [
+            {
+              "name": "Frontmatter 元数据解析",
+              "start": 0,
+              "dur": 3,
+              "color": "agent"
+            },
+            {
+              "name": "Markdown AST 语法树构建",
+              "start": 3,
+              "dur": 10,
+              "color": "agent"
+            },
+            {
+              "name": "关键词 TF 权重索引提取",
+              "start": 13,
+              "dur": 6,
+              "color": "projects"
+            },
+            {
+              "name": "静态产物校验与边节点分发",
+              "start": 19,
+              "dur": 8,
+              "color": "cs"
+            }
+          ],
+          "markdown": "# 如何开发一个 Agent：前置准备清单\n\n开发 Agent 之前，最该做的不是急着写循环，而是把前置条件补齐。下面按“知识、环境、需求、最小闭环”四部分整理。\n\n## 1. 前置知识\n\n至少要能回答这些问题：\n\n- LLM API 的输入输出结构是什么？temperature、max_tokens 会如何影响结果？\n- 什么是 function calling / tool use？模型如何决定调用哪个工具？\n- Prompt 里如何描述工具？参数格式和错误示例对调用成功率有多大影响？\n- 什么是 RAG？检索结果如何与上下文拼装？\n- 如何评估一次 Agent 输出是否“成功”？\n\n如果这些概念还比较模糊，建议先做两个小实验：让模型稳定输出 JSON，再让模型根据工具描述调用一个真实 API。\n\n## 2. 运行环境准备\n\n一个最小可运行的 Agent 通常需要：\n\n| 组件 | 作用 | 可选方案 |\n|------|------|---------|\n| 模型服务 | 提供推理能力 | 厂商 API、本地模型、网关 |\n| 工具接口 | 让 Agent 产生真实影响 | HTTP API、代码执行器、文件系统 |\n| 状态存储 | 保存会话与长期记忆 | Redis、SQLite、向量数据库 |\n| 可观测性 | 看每一轮在想什么、做了什么 | 日志、trace、回放面板 |\n| 密钥管理 | 保护 API Key | 环境变量、密钥管理服务 |\n\n建议一开始就记录完整 trace：模型输入、工具参数、工具返回、最终输出。没有 trace 的 Agent 很难调试。\n\n## 3. 需求拆解\n\n写代码前，先把产品需求翻译成 Agent 需求：\n\n1. **目标**：Agent 到底要完成什么？用一句话说清楚。\n2. **边界**：哪些场景必须支持，哪些明确不做？\n3. **工具清单**：完成目标最少需要哪几个工具？每一个的输出如何被使用？\n4. **成功标准**：什么算做对了？什么算失败？失败后由谁兜底？\n5. **数据来源**：知识来自哪里？是否需要 RAG？文档权限如何控制？\n\n这个阶段最容易犯的错是“工具越加越多”。工具越多，决策空间越大，模型越容易选错。\n\n## 4. 最小闭环\n\n第一个版本不要追求完整框架，先跑通最小闭环：\n\n```text\n用户输入\n  → 模型理解目标\n  → 调用一个工具\n  → 观察结果\n  → 输出答案\n```\n\n推荐开发顺序：\n\n1. 先做单轮：输入问题，返回回答。\n2. 加一个工具：让回答依赖真实数据。\n3. 加循环：结果不满足条件时继续追问。\n4. 加记忆：多轮对话能记住关键信息。\n5. 加评估：用固定用例回归，防止改坏行为。\n\n## 5. 成本与安全的前置决策\n\n- 给每轮循环设置最大步数，防止无限循环。\n- 对工具调用做白名单，重要操作需要二次确认。\n- 限制单次任务预算，超过上限就停止并提示用户。\n- 用户输入和工具输出都做长度控制，避免上下文被撑爆。\n\n## 最后\n\nAgent 开发的门槛不在“调用模型”，而在把模型放进一个稳定、可观察、可控的系统里。前置准备做得越扎实，后面迭代越快。"
         },
         {
-          id: 'DOC-20260806-CS01',
-          slug: 'dns',
-          title: 'DNS 概念与应用：从域名解析到 CDN',
-          date: '2026-08-06',
-          timestamp: '2026-08-06 14:20:33',
-          relTime: '同日上传',
-          category: 'cs',
-          status: 'featured',
-          statusLabel: '精选置顶',
-          tags: ['CS', '计算机网络', 'DNS', '408'],
-          keywords: [
-            { word: 'DNS 解析', weight: 96 },
-            { word: 'CDN 调度', weight: 89 },
-            { word: 'TTL 缓存', weight: 84 },
-            { word: 'CNAME / A 记录', weight: 80 },
-            { word: 'UDP 53', weight: 74 },
-            { word: '408 计网', weight: 86 },
-            { word: 'DNSSEC', weight: 65 }
+          "id": "DOC-20260806-CS05",
+          "slug": "DNS概念与应用-从域名解析到CDN",
+          "sourcePath": "docs/posts/CS与408底层/DNS概念与应用-从域名解析到CDN.md",
+          "title": "DNS 概念与应用：从域名解析到 CDN",
+          "date": "2026-08-06",
+          "timestamp": "2026-08-06 15:40:14",
+          "relTime": "2026-08-06",
+          "category": "cs",
+          "status": "featured",
+          "statusLabel": "精选置顶",
+          "roadmap": true,
+          "stage": 1,
+          "order": 2,
+          "tags": [
+            "CS",
+            "计算机网络",
+            "DNS",
+            "408"
           ],
-          views: { '24h': 55, '7d': 286, '30d': 835 },
-          summary: '从域名层级、递归与迭代解析到 TTL 缓存、CDN 调度与 408 面试追问，系统理解 DNS。',
-          traceSpans: [
-            { name: 'Frontmatter 元数据解析', start: 0, dur: 4, color: 'cs' },
-            { name: 'Markdown AST 语法树构建', start: 4, dur: 13, color: 'cs' },
-            { name: '域名树与记录表解析', start: 17, dur: 10, color: 'agent' },
-            { name: '关键词 TF 权重索引提取', start: 27, dur: 8, color: 'projects' },
-            { name: '静态产物校验与边节点分发', start: 35, dur: 12, color: 'cs' }
+          "keywords": [
+            {
+              "word": "DNS 解析",
+              "weight": 96
+            },
+            {
+              "word": "CDN 调度",
+              "weight": 89
+            },
+            {
+              "word": "TTL 缓存",
+              "weight": 84
+            },
+            {
+              "word": "408 计网",
+              "weight": 86
+            },
+            {
+              "word": "UDP 53",
+              "weight": 74
+            }
           ],
-          markdown: `# DNS 概念与应用：从域名解析到 CDN
-
-DNS（Domain Name System）是互联网的“电话簿”，把人类好记的域名翻译成机器使用的 IP 地址。408 里它属于应用层协议，但理解它需要结合传输层和工程实践。
-
-## 域名层级结构
-
-\`\`\`text
-www.example.com.
-│    │     │
-│    │     └── 顶级域 com
-│    └──────── 二级域 example
-└───────────── 主机名 www
-\`\`\`
-
-## 解析过程
-
-- **递归解析**：用户把完整查询交给本地递归服务器，由它帮你查到底。
-- **迭代解析**：递归服务器依次询问根服务器、顶级域服务器、权威服务器，逐步获得答案。
-
-\`\`\`text
-浏览器 → 本地缓存 → 递归 DNS 服务器 → 根服务器 → .com 顶级域 → 权威服务器 → 返回 A/AAAA
-\`\`\`
-
-## 常用记录类型
-
-| 记录 | 作用 |
-|------|------|
-| A | 域名 → IPv4 地址 |
-| AAAA | 域名 → IPv6 地址 |
-| CNAME | 域名 → 另一个域名 |
-| MX | 邮件服务器，带优先级 |
-| NS | 指定该域名的权威服务器 |
-| TXT | 文本信息，常用于域名验证 |
-
-## 缓存与 TTL
-
-生产环境常见做法：变更前先降低 TTL，等旧缓存过期后再改记录，最后恢复 TTL。
-
-## 工程应用
-
-### 1. 负载均衡
-一个域名配置多个 A 记录，DNS 轮询分散流量。
-
-### 2. CDN
-CDN 通过 CNAME 把业务域名指向 CDN 调度域名，再根据地理位置返回最近的边缘节点 IP。
-
-## 面试高频追问
-
-**Q: DNS 用的是 TCP 还是 UDP？**
-A: 传统查询主要使用 UDP 53；响应超过 512 字节或区域传送时使用 TCP。DoH/DoT 运行在 443 端口。
-
-**Q: 为什么修改 DNS 后不是立刻生效？**
-A: 各级递归服务器与客户端存在缓存，必须等 TTL 过期后才会重新查询。`
+          "summary": "从域名层级、递归与迭代解析到 TTL 缓存、CDN 调度与 408 面试追问，系统理解 DNS。",
+          "traceSpans": [
+            {
+              "name": "Frontmatter 元数据解析",
+              "start": 0,
+              "dur": 4,
+              "color": "cs"
+            },
+            {
+              "name": "Markdown AST 语法树构建",
+              "start": 4,
+              "dur": 12,
+              "color": "cs"
+            },
+            {
+              "name": "关键词 TF 权重索引提取",
+              "start": 16,
+              "dur": 6,
+              "color": "projects"
+            },
+            {
+              "name": "静态产物校验与边节点分发",
+              "start": 22,
+              "dur": 9,
+              "color": "cs"
+            }
+          ],
+          "markdown": "# DNS 概念与应用：从域名解析到 CDN\n\nDNS（Domain Name System）是互联网的“电话簿”，把人类好记的域名翻译成机器使用的 IP 地址。408 里它属于应用层协议，但理解它需要结合传输层和工程实践。\n\n## 为什么需要 DNS\n\nIP 地址不稳定、难记忆、一台服务器也可能对应多个 IP。域名提供了稳定标识，DNS 负责在域名和 IP 之间做动态映射。\n\n## 域名层级结构\n\n域名是树状结构，从右往左逐级细分：\n\n```text\nwww.example.com.\n│    │     │\n│    │     └── 顶级域 com\n│    └──────── 二级域 example\n└───────────── 主机名 www\n```\n\n根域名是所有域名解析的起点，由根服务器和根提示文件维护。\n\n## 解析过程\n\nDNS 解析分两种角色：\n\n- **递归解析**：用户把完整查询交给本地递归服务器，由它帮你查到底。\n- **迭代解析**：递归服务器依次询问根服务器、顶级域服务器、权威服务器，逐步获得答案。\n\n完整流程可以简化为：\n\n```text\n浏览器\n  → 本地缓存\n  → 递归 DNS 服务器\n  → 根服务器（返回 .com 服务器）\n  → .com 顶级域服务器（返回 example.com 权威服务器）\n  → example.com 权威服务器（返回 A/AAAA 记录）\n  → 浏览器发起 HTTP 请求\n```\n\n实际请求里缓存无处不在，所以不会每次都走完整链路。\n\n## 常用记录类型\n\n| 记录 | 作用 |\n|------|------|\n| A | 域名 → IPv4 地址 |\n| AAAA | 域名 → IPv6 地址 |\n| CNAME | 域名 → 另一个域名 |\n| MX | 邮件服务器，带优先级 |\n| NS | 指定该域名的权威服务器 |\n| TXT | 文本信息，常用于域名验证 |\n\n其中 CNAME 只适合指向域名，不能指向 IP；MX 记录决定邮件投递到哪台服务器。\n\n## 缓存与 TTL\n\n每条 DNS 记录都有 TTL（Time To Live），告诉下游能缓存多久：\n\n- TTL 越长，查询越快，但修改域名后生效越慢。\n- TTL 越短，变更越灵活，但权威服务器压力越大。\n\n生产环境常见的做法是：变更前先降低 TTL，等旧缓存过期后再改记录，最后再恢复 TTL。\n\n## 工程应用\n\n### 1. 负载均衡\n\n一个域名配置多个 A 记录，DNS 轮询可以把流量分散到不同服务器。缺点是 DNS 缓存会让流量分布不够实时。\n\n### 2. CDN\n\nCDN 通过 CNAME 把业务域名指向 CDN 服务商的调度域名，再根据用户地理位置返回最近的节点 IP。用户看到的始终是同一个域名，实际访问的却是边缘节点。\n\n### 3. 地域调度\n\n权威 DNS 根据发起查询的递归服务器位置返回不同结果，实现就近接入或区域差异化部署。\n\n### 4. 域名验证\n\n在 TXT 记录里放入随机字符串，用于验证域名所有权，是证书签发、邮箱服务配置的常见步骤。\n\n## 面试高频追问\n\n**Q: DNS 用的是 TCP 还是 UDP？**\nA: 传统查询主要使用 UDP 53；响应超过 512 字节或传输区域数据时会使用 TCP。DNS over HTTPS/TLS 则在 443 端口上运行。\n\n**Q: 为什么修改 DNS 后不是立刻生效？**\nA: 因为各级递归服务器和客户端都有缓存，必须等 TTL 过期后才重新查询。\n\n**Q: DNS 劫持是什么？**\nA: 用户发起的解析请求被中间设备或恶意服务器篡改，返回了错误的 IP。HTTPS 可以降低后果，但无法解决解析本身被篡改的问题，因此需要 DNSSEC 做来源验证。\n\n**Q: CNAME 和 A 记录怎么选？**\nA: 需要指向固定 IP 用 A/AAAA；需要指向另一个域名、由别人维护 IP 时用 CNAME。注意 CNAME 不能和同名的 MX 等记录冲突。\n\nDNS 看起来只是“查一下地址”，但缓存、调度、安全和网络性能都绕不开它。"
         },
         {
-          id: 'DOC-20260720-PR02',
-          slug: 'vitepress-blog',
-          title: 'VitePress 个人博客从零搭建',
-          date: '2026-07-20',
-          timestamp: '2026-07-20 22:08:47',
-          relTime: '17 天前',
-          category: 'projects',
-          status: 'published',
-          statusLabel: '已发布',
-          tags: ['项目', 'VitePress', 'Vue', 'Vercel', '前端'],
-          keywords: [
-            { word: 'VitePress', weight: 95 },
-            { word: 'Vercel 部署', weight: 88 },
-            { word: 'Vue 3', weight: 81 },
-            { word: 'Markdown', weight: 85 },
-            { word: 'Giscus', weight: 72 },
-            { word: 'Field Notes', weight: 76 }
+          "id": "DOC-20260720-PR18",
+          "slug": "VitePress个人博客从零搭建",
+          "sourcePath": "docs/posts/项目实战与UI/VitePress个人博客从零搭建.md",
+          "title": "VitePress 个人博客从零搭建",
+          "date": "2026-07-20",
+          "timestamp": "2026-07-20 16:41:39",
+          "relTime": "2026-07-20",
+          "category": "projects",
+          "status": "featured",
+          "statusLabel": "精选置顶",
+          "roadmap": true,
+          "stage": 1,
+          "order": 1,
+          "tags": [
+            "项目",
+            "VitePress",
+            "Vue",
+            "Vercel",
+            "前端"
           ],
-          views: { '24h': 41, '7d': 224, '30d': 790 },
-          summary: '从技术选型、设计系统到 Vercel 自动部署，完整记录个人技术博客从零上线的工程细节与踩坑。',
-          traceSpans: [
-            { name: 'Frontmatter 元数据解析', start: 0, dur: 4, color: 'projects' },
-            { name: 'Markdown AST 语法树构建', start: 4, dur: 15, color: 'projects' },
-            { name: '代码块语法标记处理', start: 19, dur: 12, color: 'agent' },
-            { name: '关键词 TF 权重索引提取', start: 31, dur: 8, color: 'projects' },
-            { name: '静态产物校验与边节点分发', start: 39, dur: 14, color: 'cs' }
+          "keywords": [
+            {
+              "word": "VitePress",
+              "weight": 95
+            },
+            {
+              "word": "Vercel 部署",
+              "weight": 88
+            },
+            {
+              "word": "Vue 3",
+              "weight": 81
+            },
+            {
+              "word": "Markdown",
+              "weight": 85
+            },
+            {
+              "word": "Field Notes",
+              "weight": 76
+            }
           ],
-          markdown: `# VitePress 个人博客从零搭建
-
-## 项目背景
-
-对比了 WordPress、Hexo、Hugo 和 VitePress，最终选了 VitePress——基于 Vue 3 + Vite，用 Markdown 写作，构建速度极快。
-
-## 技术选型
-
-| 需求 | 方案 | 为什么 |
-|------|------|--------|
-| 内容写作 | Markdown | 纯文本、可版本管理、不依赖数据库 |
-| 网站生成 | VitePress | 快、默认主题完整、可嵌 Vue 组件 |
-| 部署托管 | Vercel | 免费、自动部署、全球 CDN、零配置 |
-| 评论系统 | Giscus | 基于 GitHub Discussions，数据归自己 |
-
-## 核心实现
-
-### 1. 项目初始化
-
-\`\`\`bash
-mkdir my-blog && cd my-blog
-npm init -y
-npm install -D vitepress vue
-\`\`\`
-
-### 2. 站点配置
-
-VitePress 配置集中在 \`docs/.vitepress/config.mts\`：站点标题、导航栏、侧边栏、本地搜索、页脚均声明式配置。
-
-### 3. 自动部署
-
-推送代码到 GitHub 主分支，Vercel 自动触发 \`npm run build\`，约 30 秒完成全球 CDN 发布。
-
-## 踩过的坑
-
-- **侧边栏不会自动生成**：新建文章后需手动在 \`config.mts\` 注册。
-- **路径对应规则**：\`docs/posts/agent/what-is-agent.md\` 对应 \`/posts/agent/what-is-agent\`。
-- **Giscus 暗色模式**：\`data-theme\` 设为 \`preferred_color_scheme\` 可跟随明暗切换。
-
-## 项目总结
-
-| 维度 | 数据 |
-|------|------|
-| 开发时间 | 约 2 天（含设计系统） |
-| 月费 | ¥0（Vercel 免费额度） |
-| Lighthouse 得分 | 100 / 100 / 100 / 100 |`
+          "summary": "从技术选型、设计系统到 Vercel 自动部署，完整记录个人技术博客从零上线的工程细节与踩坑。",
+          "traceSpans": [
+            {
+              "name": "Frontmatter 元数据解析",
+              "start": 0,
+              "dur": 4,
+              "color": "projects"
+            },
+            {
+              "name": "Markdown AST 语法树构建",
+              "start": 4,
+              "dur": 13,
+              "color": "projects"
+            },
+            {
+              "name": "关键词 TF 权重索引提取",
+              "start": 17,
+              "dur": 6,
+              "color": "projects"
+            },
+            {
+              "name": "静态产物校验与边节点分发",
+              "start": 23,
+              "dur": 10,
+              "color": "cs"
+            }
+          ],
+          "markdown": "# VitePress 个人博客从零搭建\n\n## 项目背景\n\n作为一个计算机专业学生，我需要一个地方记录学习笔记。对比了 WordPress、Hexo、Hugo 和 VitePress，最终选了 VitePress——它基于 Vue 3 + Vite，用 Markdown 写作，构建速度快到几乎不可感知，而且默认主题的审美过关。\n\n## 技术选型\n\n| 需求 | 方案 | 为什么 |\n|------|------|--------|\n| 内容写作 | Markdown | 纯文本、可版本管理、不依赖数据库 |\n| 网站生成 | VitePress | 快、默认主题完整、可嵌 Vue 组件 |\n| 部署托管 | Vercel | 免费、自动部署、全球 CDN、零配置 |\n| 评论系统 | Giscus | 基于 GitHub Discussions，免费且数据归自己 |\n| 字体 | Noto Serif SC + Noto Sans SC + JetBrains Mono | 中文衬线标题、无衬线正文、等宽代码与元信息 |\n\n## 核心实现\n\n### 1. 项目初始化\n\n```bash\nmkdir my-blog && cd my-blog\nnpm init -y\nnpm install -D vitepress vue\n```\n\n`package.json` 里配置三条命令：\n\n```json\n{\n  \"scripts\": {\n    \"dev\": \"vitepress dev docs\",\n    \"build\": \"vitepress build docs\",\n    \"preview\": \"vitepress preview docs\"\n  }\n}\n```\n\n### 2. 站点配置\n\nVitePress 的配置集中在 `docs/.vitepress/config.mts` 一个文件里：站点标题、导航栏、侧边栏、搜索、页脚——全在这里声明式配置，不需要写一行 HTML 模板。\n\n例如导航栏的写法：\n\n```ts\nnav: [\n  { text: '首页', link: '/' },\n  {\n    text: '文章',\n    items: [\n      { text: 'Agent 开发', link: '/posts/agent/what-is-agent' },\n      { text: 'CS 基础', link: '/posts/cs/tcp-handshake' },\n      { text: '项目实战', link: '/posts/projects/vitepress-blog' },\n    ]\n  },\n]\n```\n\n每篇文章用 frontmatter 声明元数据（标题、日期、标签、分类），正文写 Markdown 即可。构建时 VitePress 自动套上导航、侧边栏、页脚。\n\n### 3. 设计系统\n\n没有直接用默认主题外观。定义了一套叫 \"Field Notes\" 的 CSS 变量体系：暖纸底色、墨色文字、信号红 accent、技术蓝辅助。所有颜色通过 `:root` 和 `.dark` 两套变量切换，暗色模式自动生效。\n\n首页没有用默认的 `home` 布局，而是写了自定义组件 `HomeLayout.vue`：头像档案区 + 大标题 + 方向索引 + 最近文章。签名的交互是卡片 hover 时左边落下一道信号红竖线（像手稿里的红标尺），而不是常见的弹起+阴影扩散。\n\n另外通过自定义 `Layout.vue` 给全站加了阅读进度条，长文阅读时顶部会显示当前进度。\n\n### 4. 留言板\n\n用 Giscus 把 GitHub Discussions 嵌入页面，做成了 Vue 组件注册到全局：\n\n```ts\n// theme/index.ts\napp.component('GiscusComment', GiscusComment)\n```\n\n然后在任意 Markdown 里直接写 `<GiscusComment />` 就能渲染评论区，零后端、零数据库、零成本。\n\n### 5. 自动部署\n\n推送代码到 GitHub 主分支，Vercel 自动触发 `npm run build`，把 `docs/.vitepress/dist` 部署到 CDN。从本地 commit 到线上生效大约 30 秒。\n\n## 踩过的坑\n\n**侧边栏不会自动生成**：每新建一篇文章，必须手动在 `config.mts` 的 `sidebar` 里加一条链接，否则侧边栏不显示。\n\n**路径对应规则**：`docs/posts/agent/what-is-agent.md` 对应的链接是 `/posts/agent/what-is-agent`（去掉 `docs/` 前缀和 `.md` 后缀）。\n\n**Giscus 暗色模式**：`data-theme` 设为 `preferred_color_scheme` 就能自动跟随 VitePress 的明暗切换，不需要额外配置。\n\n## 项目总结\n\n| 维度 | 数据 |\n|------|------|\n| 开发时间 | 约 2 天（含设计系统） |\n| 代码量 | < 500 行（不含文章内容） |\n| 月费 | ¥0（Vercel 免费额度完全够用） |\n| Lighthouse 得分 | 100 / 100 / 100 / 100 |\n\n这个博客本身就是一个完整的\"前端入门到部署\"项目——学了 Markdown、VitePress 配置、CSS 设计系统、Vue 组件基础、Git 工作流、Vercel 自动部署。搭建完不仅有了自己的内容平台，也走通了现代前端的完整链路。"
         },
         {
-          id: 'DOC-20260719-AG03',
-          slug: 'what-is-agent',
-          title: '什么是 AI Agent？从概念到实践',
-          date: '2026-07-19',
-          timestamp: '2026-07-19 20:54:12',
-          relTime: '18 天前',
-          category: 'agent',
-          status: 'published',
-          statusLabel: '已发布',
-          tags: ['Agent', 'AI', '概念'],
-          keywords: [
-            { word: 'LangGraph', weight: 84 },
-            { word: '规划与反思', weight: 82 },
-            { word: 'LLM 大脑', weight: 86 },
-            { word: 'CrewAI', weight: 70 },
-            { word: 'AutoGen', weight: 67 }
+          "id": "DOC-20260719-CS08",
+          "slug": "进程与线程-到底有什么区别",
+          "sourcePath": "docs/posts/CS与408底层/进程与线程-到底有什么区别.md",
+          "title": "进程与线程：到底有什么区别",
+          "date": "2026-07-19",
+          "timestamp": "2026-07-19 18:16:53",
+          "relTime": "2026-07-19",
+          "category": "cs",
+          "status": "published",
+          "statusLabel": "已发布",
+          "roadmap": false,
+          "stage": 2,
+          "order": 1,
+          "tags": [
+            "CS",
+            "操作系统",
+            "进程"
           ],
-          views: { '24h': 39, '7d': 210, '30d': 745 },
-          summary: 'Agent 不是简单的聊天机器人，而是由大脑、记忆、工具与规划构成的自主行动闭环系统。',
-          traceSpans: [
-            { name: 'Frontmatter 元数据解析', start: 0, dur: 3, color: 'agent' },
-            { name: 'Markdown AST 语法树构建', start: 3, dur: 9, color: 'agent' },
-            { name: '对比表格结构渲染', start: 12, dur: 7, color: 'cs' },
-            { name: '关键词 TF 权重索引提取', start: 19, dur: 6, color: 'projects' },
-            { name: '静态产物校验与边节点分发', start: 25, dur: 10, color: 'cs' }
+          "keywords": [
+            {
+              "word": "进程与线程",
+              "weight": 93
+            },
+            {
+              "word": "操作系统",
+              "weight": 87
+            },
+            {
+              "word": "Goroutine",
+              "weight": 82
+            },
+            {
+              "word": "IPC 通信",
+              "weight": 76
+            },
+            {
+              "word": "死锁条件",
+              "weight": 79
+            }
           ],
-          markdown: `# 什么是 AI Agent？从概念到实践
-
-## 一句话定义
-
-AI Agent 是一个能够**感知环境、自主决策、执行行动**的智能系统。它能拆解目标、规划步骤、调用工具并根据反馈调整策略。
-
-## Agent vs 聊天机器人
-
-| 维度 | 聊天机器人 | AI Agent |
-|------|-----------|----------|
-| 交互模式 | 单轮/多轮对话 | 目标驱动，自主规划 |
-| 工具使用 | 无或极少 | 主动调用 API、搜索、代码执行 |
-| 记忆 | 仅当前上下文 | 短期 + 长期记忆 |
-| 容错 | 无 | 观察结果 → 反思 → 重试 |
-
-## Agent 的核心架构
-
-1. **大脑（LLM）**：负责理解意图、推理规划、生成决策。
-2. **记忆（Memory）**：短期上下文窗口 + 长期向量数据库（RAG）。
-3. **工具（Tools）**：搜索引擎、代码解释器、文件操作、API 调用。
-4. **规划（Planning）**：ReAct、Plan-and-Execute、Reflexion。
-
-## 当前主流框架
-
-- **LangChain / LangGraph**：最流行的 Agent 编排框架
-- **CrewAI**：多 Agent 角色扮演式分工
-- **AutoGen**：微软多智能体对话框架
-- **Dify / Coze**：低代码 Agent 搭建平台`
+          "summary": "从内存模型、调度开销、IPC 通信与协程对比四个维度拆解操作系统高频基础题。",
+          "traceSpans": [
+            {
+              "name": "Frontmatter 元数据解析",
+              "start": 0,
+              "dur": 3,
+              "color": "cs"
+            },
+            {
+              "name": "Markdown AST 语法树构建",
+              "start": 3,
+              "dur": 8,
+              "color": "cs"
+            },
+            {
+              "name": "关键词 TF 权重索引提取",
+              "start": 11,
+              "dur": 6,
+              "color": "projects"
+            },
+            {
+              "name": "静态产物校验与边节点分发",
+              "start": 17,
+              "dur": 8,
+              "color": "cs"
+            }
+          ],
+          "markdown": "# 进程与线程：到底有什么区别\n\n## 一句话区分\n\n**进程是资源分配的单位，线程是 CPU 调度的单位。**\n\n一个进程可以包含多个线程，它们共享进程的地址空间和资源，但各自拥有独立的栈和寄存器。\n\n## 内存模型对比\n\n```\n┌─────────── 进程 A ───────────┐\n│  代码段（共享）               │\n│  数据段（共享）               │\n│  堆（共享）                   │\n│  ┌──────┐ ┌──────┐ ┌──────┐ │\n│  │线程1 │ │线程2 │ │线程3 │ │\n│  │独立栈│ │独立栈│ │独立栈│ │\n│  │独立PC│ │独立PC│ │独立PC│ │\n│  └──────┘ └──────┘ └──────┘ │\n└──────────────────────────────┘\n```\n\n- 共享：代码段、全局变量、堆、打开的文件描述符\n- 独立：栈空间、程序计数器、寄存器组、线程 ID\n\n## 核心区别表\n\n| 维度 | 进程 | 线程 |\n|------|------|------|\n| 定义 | 程序的一次执行实例 | 进程内的执行流 |\n| 资源 | 独立地址空间 | 共享进程资源 |\n| 创建开销 | 大（复制页表等） | 小（共享地址空间） |\n| 切换开销 | 大（TLB 刷新） | 小（无需切换页表） |\n| 通信 | IPC（管道/共享内存/Socket） | 直接读写共享变量 |\n| 安全性 | 一个崩溃不影响其他 | 一个崩溃整个进程挂掉 |\n\n## 什么时候用进程，什么时候用线程\n\n**用多进程：**\n- 需要隔离性（一个任务崩了不能影响其他）\n- 典型场景：浏览器（Chrome 每个标签页一个进程）、Nginx worker\n\n**用多线程：**\n- 需要频繁通信、共享大量数据\n- 典型场景：Web 服务器处理并发请求、数据库连接池\n\n**用协程（补充）：**\n- 大量 I/O 等待、轻量并发\n- 典型场景：Go 的 goroutine、Python 的 asyncio\n\n## 面试高频追问\n\n**Q: 线程共享哪些资源，不共享哪些？**\nA: 共享代码段、数据段、堆、文件描述符；不共享栈、寄存器、程序计数器。\n\n**Q: 多线程一定比多进程快吗？**\nA: 不一定。CPU 密集型任务在多核下差不多；I/O 密集型线程更优（切换开销小）。Python 因 GIL 限制，CPU 密集型多线程反而更慢。\n\n**Q: 死锁的四个必要条件？**\nA: 互斥、持有并等待、不可剥夺、循环等待。破坏任一条件即可预防。"
         },
         {
-          id: 'DOC-20260719-AG04',
-          slug: 'prompt-engineering',
-          title: '提示词工程：让 AI 真正听懂你的话',
-          date: '2026-07-19',
-          timestamp: '2026-07-19 18:31:09',
-          relTime: '18 天前',
-          category: 'rag',
-          status: 'published',
-          statusLabel: '已发布',
-          tags: ['Agent', 'Prompt', '技巧'],
-          keywords: [
-            { word: 'Prompt 工程', weight: 95 },
-            { word: '思维链 CoT', weight: 88 },
-            { word: 'Few-shot', weight: 81 },
-            { word: '角色设定', weight: 76 },
-            { word: 'Tree of Thought', weight: 71 }
+          "id": "DOC-20260719-AG03",
+          "slug": "什么是AI-Agent-从概念到实践",
+          "sourcePath": "docs/posts/Agent与编排/什么是AI-Agent-从概念到实践.md",
+          "title": "什么是 AI Agent？从概念到实践",
+          "date": "2026-07-19",
+          "timestamp": "2026-07-19 13:26:36",
+          "relTime": "2026-07-19",
+          "category": "agent",
+          "status": "featured",
+          "statusLabel": "精选置顶",
+          "roadmap": true,
+          "stage": 1,
+          "order": 1,
+          "tags": [
+            "Agent",
+            "AI",
+            "概念"
           ],
-          views: { '24h': 32, '7d': 186, '30d': 668 },
-          summary: '从角色设定、结构化指令到思维链与 Few-shot，系统梳理 Prompt Engineering 的工程原则。',
-          traceSpans: [
-            { name: 'Frontmatter 元数据解析', start: 0, dur: 3, color: 'agent' },
-            { name: 'Markdown AST 语法树构建', start: 3, dur: 8, color: 'agent' },
-            { name: 'Prompt 模板代码块处理', start: 11, dur: 7, color: 'cs' },
-            { name: '关键词 TF 权重索引提取', start: 18, dur: 6, color: 'projects' },
-            { name: '静态产物校验与边节点分发', start: 24, dur: 9, color: 'cs' }
+          "keywords": [
+            {
+              "word": "AI Agent",
+              "weight": 94
+            },
+            {
+              "word": "LangGraph",
+              "weight": 84
+            },
+            {
+              "word": "规划与反思",
+              "weight": 82
+            },
+            {
+              "word": "LLM 大脑",
+              "weight": 86
+            },
+            {
+              "word": "CrewAI",
+              "weight": 72
+            }
           ],
-          markdown: `# 提示词工程：让 AI 真正听懂你的话
-
-## 核心原则
-
-### 1. 角色设定（Role Prompting）
-给模型一个明确身份，激活相关知识域：
-
-\`\`\`text
-你是一位有 10 年经验的 Go 后端工程师，擅长高并发系统设计。
-请以代码审查的角度，review 以下代码并给出改进建议。
-\`\`\`
-
-### 2. 结构化指令
-把需求拆成任务、要求、输入三个清晰模块。
-
-### 3. 思维链（Chain of Thought）
-要求模型“先想再答”，先列出已知条件，再推导过程，最后给出结论。
-
-### 4. Few-shot 示例
-提供 1-3 个高质量输入输出示例，让模型精准对齐格式与语气。
-
-### 5. 约束与边界
-明确指出“不要编造不确定信息”“不要输出无关内容”。
-
-## 进阶技巧
-- **Self-Consistency**：多路径推理取多数一致答案。
-- **Tree of Thought**：展开多条分支并评估择优。
-- **Meta-Prompting**：让模型协助生成并迭代最优提示词。`
+          "summary": "Agent 不是简单的聊天机器人，而是由大脑、记忆、工具与规划构成的自主行动闭环系统。",
+          "traceSpans": [
+            {
+              "name": "Frontmatter 元数据解析",
+              "start": 0,
+              "dur": 3,
+              "color": "agent"
+            },
+            {
+              "name": "Markdown AST 语法树构建",
+              "start": 3,
+              "dur": 8,
+              "color": "agent"
+            },
+            {
+              "name": "关键词 TF 权重索引提取",
+              "start": 11,
+              "dur": 6,
+              "color": "projects"
+            },
+            {
+              "name": "静态产物校验与边节点分发",
+              "start": 17,
+              "dur": 8,
+              "color": "cs"
+            }
+          ],
+          "markdown": "# 什么是 AI Agent？从概念到实践\n\n## 一句话定义\n\nAI Agent 是一个能够**感知环境、自主决策、执行行动**的智能系统。它不是简单的\"你问我答\"，而是能拆解目标、规划步骤、调用工具、根据反馈调整策略的完整闭环。\n\n## Agent vs 聊天机器人\n\n| 维度 | 聊天机器人 | AI Agent |\n|------|-----------|----------|\n| 交互模式 | 单轮/多轮对话 | 目标驱动，自主规划 |\n| 工具使用 | 无或极少 | 主动调用 API、搜索、代码执行 |\n| 记忆 | 仅当前上下文 | 短期 + 长期记忆 |\n| 决策 | 被动响应 | 主动拆解任务、选择路径 |\n| 容错 | 无 | 观察结果 → 反思 → 重试 |\n\n## Agent 的核心架构\n\n一个典型的 Agent 系统包含四个模块：\n\n**1. 大脑（LLM）**\n负责理解意图、推理规划、生成决策。是 Agent 的\"思考引擎\"。\n\n**2. 记忆（Memory）**\n- 短期记忆：当前任务的上下文窗口\n- 长期记忆：向量数据库存储的历史经验（RAG）\n\n**3. 工具（Tools）**\nAgent 的\"手和脚\"——搜索引擎、代码解释器、文件操作、API 调用等。\n\n**4. 规划（Planning）**\n将复杂目标拆解为可执行的子任务序列。常见策略：\n- ReAct：思考 → 行动 → 观察 → 循环\n- Plan-and-Execute：先制定完整计划，再逐步执行\n- Reflexion：执行后自我评估，失败则调整策略重来\n\n## 一个具体例子\n\n假设你对 Agent 说：\"帮我调研 Vercel 和 Netlify 的区别，写一篇对比文章\"。\n\nAgent 的执行过程：\n\n```\n1. [规划] 拆解任务：搜索两者特点 → 对比维度 → 组织结构 → 撰写\n2. [行动] 调用搜索工具，获取 Vercel 文档\n3. [观察] 提取关键信息：Serverless、Edge Network、定价...\n4. [行动] 搜索 Netlify 文档\n5. [观察] 提取关键信息\n6. [思考] 确定对比维度：部署方式、性能、价格、生态\n7. [行动] 生成文章初稿\n8. [反思] 检查是否有遗漏，补充结论\n9. [输出] 返回完整文章\n```\n\n## 当前主流框架\n\n- **LangChain / LangGraph**：最流行的 Agent 编排框架\n- **CrewAI**：多 Agent 协作，角色扮演式分工\n- **AutoGen**：微软出品，多智能体对话\n- **Dify / Coze**：低代码 Agent 搭建平台\n\n## 下一步\n\n理解了概念之后，下一步就是动手搭建一个自己的 Agent。后续文章会覆盖提示词工程、RAG 检索增强、工具调用等实战内容。"
         },
         {
-          id: 'DOC-20260719-CS02',
-          slug: 'tcp-handshake',
-          title: 'TCP 三次握手与四次挥手',
-          date: '2026-07-19',
-          timestamp: '2026-07-19 15:47:26',
-          relTime: '18 天前',
-          category: 'cs',
-          status: 'published',
-          statusLabel: '已发布',
-          tags: ['CS', '计算机网络', 'TCP'],
-          keywords: [
-            { word: 'TCP 三次握手', weight: 94 },
-            { word: 'TIME_WAIT', weight: 89 },
-            { word: 'CLOSE_WAIT', weight: 80 },
-            { word: 'SYN / ACK', weight: 83 },
-            { word: '2MSL', weight: 74 }
+          "id": "DOC-20260719-CS06",
+          "slug": "TCP三次握手与四次挥手",
+          "sourcePath": "docs/posts/CS与408底层/TCP三次握手与四次挥手.md",
+          "title": "TCP 三次握手与四次挥手",
+          "date": "2026-07-19",
+          "timestamp": "2026-07-19 16:47:27",
+          "relTime": "2026-07-19",
+          "category": "cs",
+          "status": "featured",
+          "statusLabel": "精选置顶",
+          "roadmap": true,
+          "stage": 1,
+          "order": 1,
+          "tags": [
+            "CS",
+            "计算机网络",
+            "TCP"
           ],
-          views: { '24h': 44, '7d': 239, '30d': 812 },
-          summary: '结合生活类比与标志位对照表，彻底理清 TCP 连接建立、全双工释放以及 TIME_WAIT 原理。',
-          traceSpans: [
-            { name: 'Frontmatter 元数据解析', start: 0, dur: 3, color: 'cs' },
-            { name: 'Markdown AST 语法树构建', start: 3, dur: 9, color: 'cs' },
-            { name: '握手状态表解析', start: 12, dur: 6, color: 'agent' },
-            { name: '关键词 TF 权重索引提取', start: 18, dur: 6, color: 'projects' },
-            { name: '静态产物校验与边节点分发', start: 24, dur: 9, color: 'cs' }
+          "keywords": [
+            {
+              "word": "TCP 三次握手",
+              "weight": 94
+            },
+            {
+              "word": "TIME_WAIT",
+              "weight": 89
+            },
+            {
+              "word": "CLOSE_WAIT",
+              "weight": 80
+            },
+            {
+              "word": "SYN / ACK",
+              "weight": 83
+            },
+            {
+              "word": "2MSL",
+              "weight": 74
+            }
           ],
-          markdown: `# TCP 三次握手与四次挥手
-
-## 三次握手（建立连接）
-
-| 步骤 | 方向 | 标志位 | 作用 |
-|------|------|--------|------|
-| 第一次 | Client → Server | SYN=1, seq=x | 客户端发起连接请求 |
-| 第二次 | Server → Client | SYN=1, ACK=1, seq=y, ack=x+1 | 服务端确认并同步 |
-| 第三次 | Client → Server | ACK=1, seq=x+1, ack=y+1 | 客户端确认，连接建立 |
-
-**为什么是三次不是两次？** 防止已失效的历史 SYN 请求突然到达服务端，导致服务端白白开启连接浪费资源。
-
-## 四次挥手（断开连接）
-
-TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时可能还有未发完的数据，因此 ACK 与 FIN 不能合并。
-
-## TIME_WAIT 状态
-
-主动关闭方在发送最后一个 ACK 后进入 \`TIME_WAIT\`，等待 2MSL（通常 60 秒）以确保对方收到 ACK 并让旧报文在网络中自然消逝。
-
-## 面试高频追问
-- **大量 TIME_WAIT**：开启 \`tcp_tw_reuse\` 或复用连接池。
-- **大量 CLOSE_WAIT**：应用层未正确调用 \`close()\`，属于代码 bug。`
+          "summary": "结合生活类比与标志位对照表，彻底理清 TCP 连接建立、全双工释放以及 TIME_WAIT 原理。",
+          "traceSpans": [
+            {
+              "name": "Frontmatter 元数据解析",
+              "start": 0,
+              "dur": 3,
+              "color": "cs"
+            },
+            {
+              "name": "Markdown AST 语法树构建",
+              "start": 3,
+              "dur": 8,
+              "color": "cs"
+            },
+            {
+              "name": "关键词 TF 权重索引提取",
+              "start": 11,
+              "dur": 6,
+              "color": "projects"
+            },
+            {
+              "name": "静态产物校验与边节点分发",
+              "start": 17,
+              "dur": 8,
+              "color": "cs"
+            }
+          ],
+          "markdown": "# TCP 三次握手与四次挥手\n\n## 为什么要\"握手\"\n\nTCP 是可靠传输协议，通信前双方必须确认：我能发、你能收；你能发、我能收。三次握手就是用最少次数完成这个双向确认。\n\n## 三次握手（建立连接）\n\n用打电话来类比：\n\n```\n第一次：A → B：\"喂，你能听到我吗？\"（SYN）\n第二次：B → A：\"能听到，你能听到我吗？\"（SYN + ACK）\n第三次：A → B：\"能听到，开始说吧。\"（ACK）\n```\n\n技术细节：\n\n| 步骤 | 方向 | 标志位 | 作用 |\n|------|------|--------|------|\n| 第一次 | Client → Server | SYN=1, seq=x | 客户端发起连接请求 |\n| 第二次 | Server → Client | SYN=1, ACK=1, seq=y, ack=x+1 | 服务端确认并同步 |\n| 第三次 | Client → Server | ACK=1, seq=x+1, ack=y+1 | 客户端确认，连接建立 |\n\n**为什么是三次不是两次？** 防止已失效的连接请求突然到达服务端，导致服务端白白开启连接浪费资源。\n\n## 四次挥手（断开连接）\n\nTCP 是全双工的，两个方向要分别关闭：\n\n```\n第一次：A → B：\"我说完了。\"（FIN）\n第二次：B → A：\"知道了，我还没说完。\"（ACK）\n第三次：B → A：\"我也说完了。\"（FIN）\n第四次：A → B：\"好的，挂了。\"（ACK）\n```\n\n**为什么是四次不是三次？** 因为服务端收到 FIN 时可能还有数据没发完，所以 ACK 和 FIN 不能合并（不像握手时 SYN+ACK 可以合并）。\n\n## TIME_WAIT 状态\n\n主动关闭的一方在发送最后一个 ACK 后，会进入 `TIME_WAIT` 状态，等待 2MSL（通常 60 秒）才真正关闭。\n\n原因：确保最后一个 ACK 能到达对方。如果对方没收到 ACK 会重发 FIN，此时本方还能重新 ACK。\n\n## 面试高频追问\n\n**Q: 大量 TIME_WAIT 怎么办？**\nA: 开启 `tcp_tw_reuse`，或使用连接池复用连接。\n\n**Q: 大量 CLOSE_WAIT 说明什么？**\nA: 说明本方应用没有正确调用 close()，是代码 bug，不是网络问题。\n\n**Q: 为什么不用两次握手？**\nA: 无法防止历史重复连接（网络延迟导致旧 SYN 迟到）。"
         },
         {
-          id: 'DOC-20260719-CS03',
-          slug: 'process-vs-thread',
-          title: '进程与线程：到底有什么区别',
-          date: '2026-07-19',
-          timestamp: '2026-07-19 11:22:55',
-          relTime: '18 天前',
-          category: 'cs',
-          status: 'published',
-          statusLabel: '已发布',
-          tags: ['CS', '操作系统', '进程'],
-          keywords: [
-            { word: '进程与线程', weight: 93 },
-            { word: '操作系统', weight: 87 },
-            { word: 'Goroutine', weight: 82 },
-            { word: 'IPC 通信', weight: 76 },
-            { word: '死锁条件', weight: 79 },
-            { word: 'TLB 刷新', weight: 70 }
+          "id": "DOC-20260719-RG11",
+          "slug": "提示词工程-让AI真正听懂你的话",
+          "sourcePath": "docs/posts/LLM推理与RAG/提示词工程-让AI真正听懂你的话.md",
+          "title": "提示词工程：让 AI 真正听懂你的话",
+          "date": "2026-07-19",
+          "timestamp": "2026-07-19 21:37:44",
+          "relTime": "2026-07-19",
+          "category": "rag",
+          "status": "featured",
+          "statusLabel": "精选置顶",
+          "roadmap": true,
+          "stage": 1,
+          "order": 2,
+          "tags": [
+            "Agent",
+            "Prompt",
+            "技巧"
           ],
-          views: { '24h': 35, '7d': 205, '30d': 726 },
-          summary: '从内存模型、调度开销、IPC 通信与协程对比四个维度拆解操作系统高频基础题。',
-          traceSpans: [
-            { name: 'Frontmatter 元数据解析', start: 0, dur: 3, color: 'cs' },
-            { name: 'Markdown AST 语法树构建', start: 3, dur: 9, color: 'cs' },
-            { name: '内存模型框图渲染', start: 12, dur: 7, color: 'agent' },
-            { name: '关键词 TF 权重索引提取', start: 19, dur: 6, color: 'projects' },
-            { name: '静态产物校验与边节点分发', start: 25, dur: 9, color: 'cs' }
+          "keywords": [
+            {
+              "word": "Prompt 工程",
+              "weight": 95
+            },
+            {
+              "word": "思维链 CoT",
+              "weight": 88
+            },
+            {
+              "word": "Few-shot",
+              "weight": 81
+            },
+            {
+              "word": "角色设定",
+              "weight": 76
+            },
+            {
+              "word": "Tree of Thought",
+              "weight": 72
+            }
           ],
-          markdown: `# 进程与线程：到底有什么区别
-
-## 一句话区分
-
-**进程是资源分配的单位，线程是 CPU 调度的单位。**
-
-## 内存模型对比
-
-\`\`\`text
-┌─────────── 进程 A ───────────┐
-│  代码段（共享） / 数据段 / 堆 │
-│  ┌──────┐ ┌──────┐ ┌──────┐ │
-│  │线程1 │ │线程2 │ │线程3 │ │
-│  │独立栈│ │独立栈│ │独立栈│ │
-│  └──────┘ └──────┘ └──────┘ │
-└──────────────────────────────┘
-\`\`\`
-
-## 核心区别表
-
-| 维度 | 进程 | 线程 |
-|------|------|------|
-| 资源 | 独立地址空间 | 共享进程资源 |
-| 切换开销 | 大（TLB 刷新） | 小（无需切换页表） |
-| 通信 | IPC（管道/共享内存/Socket） | 直接读写共享变量 |
-| 隔离性 | 崩溃互不影响 | 一个崩溃整个进程退出 |
-
-## 协程补充
-大量 I/O 等待场景更适合轻量并发协程，例如 Go 的 \`goroutine\` 与 Python 的 \`asyncio\`。
-
-## 面试高频追问
-- **死锁四个必要条件**：互斥、持有并等待、不可剥夺、循环等待。`
+          "summary": "从角色设定、结构化指令到思维链与 Few-shot，系统梳理 Prompt Engineering 的工程原则。",
+          "traceSpans": [
+            {
+              "name": "Frontmatter 元数据解析",
+              "start": 0,
+              "dur": 3,
+              "color": "rag"
+            },
+            {
+              "name": "Markdown AST 语法树构建",
+              "start": 3,
+              "dur": 8,
+              "color": "rag"
+            },
+            {
+              "name": "关键词 TF 权重索引提取",
+              "start": 11,
+              "dur": 6,
+              "color": "projects"
+            },
+            {
+              "name": "静态产物校验与边节点分发",
+              "start": 17,
+              "dur": 8,
+              "color": "cs"
+            }
+          ],
+          "markdown": "# 提示词工程：让 AI 真正听懂你的话\n\n## 为什么 Prompt 这么重要\n\n同一个模型，不同的提示词，输出质量可以差 10 倍。Prompt Engineering 不是\"玄学\"，而是一套有方法论的工程实践。\n\n## 核心原则\n\n### 1. 角色设定（Role Prompting）\n\n给模型一个明确身份，激活相关知识域：\n\n```\n你是一位有 10 年经验的 Go 后端工程师，擅长高并发系统设计。\n请以代码审查的角度，review 以下代码并给出改进建议。\n```\n\n### 2. 结构化指令\n\n把需求拆成清晰的模块，而不是写一大段话：\n\n```\n## 任务\n将以下英文论文摘要翻译为中文\n\n## 要求\n- 专业术语保留英文原文，括号标注中文\n- 句式符合中文学术论文习惯\n- 控制在 200 字以内\n\n## 输入\n[论文摘要]\n```\n\n### 3. 思维链（Chain of Thought）\n\n要求模型\"先想再答\"，显著提升推理准确率：\n\n```\n请一步一步思考这个问题，先列出已知条件，再推导过程，最后给出结论。\n```\n\n### 4. Few-shot 示例\n\n给 1-3 个输入输出示例，模型会模仿你的格式和风格：\n\n```\n示例输入：今天天气真好\n示例输出：正面情感\n\n请分析：这个产品体验太差了\n```\n\n### 5. 约束与边界\n\n明确告诉模型\"不要做什么\"：\n\n```\n- 不要编造不确定的信息，如果不知道就说\"我不确定\"\n- 不要输出与任务无关的内容\n- 回答控制在 3 句话以内\n```\n\n## 进阶技巧\n\n**Self-Consistency**：让模型用不同路径推理同一问题，取多数一致的答案。\n\n**Tree of Thought**：对复杂问题展开多条推理分支，评估每条路径的可行性后选择最优。\n\n**Meta-Prompting**：让模型自己生成最优 prompt，再用生成的 prompt 执行任务。\n\n## 常见误区\n\n- 提示词越长越好 → 错，精准比冗长重要\n- 一次塞太多任务 → 拆分成多轮对话效果更好\n- 期望一次完美 → 迭代优化才是正确姿势\n\n## 实践建议\n\n建一个自己的 Prompt 库，把效果好的提示词模板存下来。随着使用积累，你会形成自己的\"提示词直觉\"。"
         }
       ];
-
-      /* Trend & Upload telemetry series per timeframe */
-      const TREND_DATA = {
-        '24h': {
-          subtitle: '近 24 小时 · 按每 2 小时聚合 6 大专栏访问趋势与文档同步上传',
-          labels: ['00:00', '02:00', '04:00', '06:00', '08:00', '10:00', '12:00', '14:00', '16:00', '18:00', '20:00', '22:00'],
-          agent:    [14, 9,  7,  11, 22, 34, 28, 39, 46, 52, 61, 48],
-          rag:      [11, 8,  6,  10, 19, 31, 26, 36, 44, 49, 58, 45],
-          cs:       [10, 6,  5,  9,  19, 29, 25, 34, 38, 41, 44, 36],
-          infra:    [7,  5,  4,  7,  14, 22, 19, 26, 31, 35, 39, 30],
-          projects: [9,  6,  4,  8,  16, 25, 22, 31, 37, 42, 48, 38],
-          thinking: [6,  4,  3,  5,  11, 18, 15, 21, 26, 30, 34, 27],
-          uploads:  [0,  0,  0,  0,  1,  0,  1,  2,  1,  2,  4,  2]
-        },
-        '7d': {
-          subtitle: '近 7 天 · 每日 6 大专栏阅读活跃曲线与文章上传 / 修订柱状统计',
-          labels: ['12-18', '12-19', '12-20', '12-21', '12-22', '12-23', '今日'],
-          agent:    [128, 148, 156, 198, 224, 286, 264],
-          rag:      [104, 122, 138, 174, 212, 268, 248],
-          cs:       [98,  118, 144, 162, 186, 232, 214],
-          infra:    [68,  92,  106, 124, 158, 194, 176],
-          projects: [112, 134, 146, 178, 204, 258, 242],
-          thinking: [58,  74,  98,  132, 152, 184, 168],
-          uploads:  [1,   2,   2,   2,   2,   3,   2]
-        },
-        '30d': {
-          subtitle: '近 30 天 · 按阶段采样 6 大专栏内容热度趋势与知识库集中合辑峰值',
-          labels: ['11-26', '11-29', '12-02', '12-05', '12-08', '12-11', '12-14', '12-17', '12-20', '12-23'],
-          agent:    [96,  124, 158, 224, 268, 254, 298, 346, 412, 518],
-          rag:      [78,  104, 136, 196, 232, 226, 272, 324, 396, 492],
-          cs:       [82,  108, 142, 208, 244, 230, 268, 312, 368, 448],
-          infra:    [52,  70,  94,  138, 164, 158, 192, 234, 286, 356],
-          projects: [74,  98,  132, 198, 236, 222, 264, 318, 384, 476],
-          thinking: [44,  58,  78,  112, 136, 134, 166, 204, 262, 338],
-          uploads:  [0,   1,   1,   2,   2,   1,   1,   2,   4,   5]
-        }
-      };
+      /* __SYNC_POSTS_END__ */
 
       const DEFAULT_GUESTBOOK = [
         { author: '陈同学 · 24 级计科', time: '2026-08-06 22:10', message: 'AI Agent 五层概念模型那张闭环图讲得很清晰，终于明白观察写回上下文的意义了！' },
@@ -5399,11 +5372,11 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
         sidebarCollapsed: false,
         view: 'overview',
         project: 'all',        // all | agent | cs | projects
-        range: '30d',          // 24h | 7d | 30d
+        scope: 'all',          // all | digest | original
+        activeTrack: 'agent-rag',
         search: '',
         tableCategory: 'all',
         selectedKeyword: null,
-        visibleSeries: { agent: true, rag: true, cs: true, infra: true, projects: true, thinking: true },
         libraryMode: 'grid',
         activePostId: null,
         activeDrawerTab: 'trace',
@@ -5586,9 +5559,16 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
       /* =========================================================
          4. Filtering Logic
          ========================================================= */
+      function isDigestPost(p) {
+        return p.statusLabel === '知识库合辑' || p.relTime === '知识库合辑';
+      }
+
       function getProjectPosts() {
-        if (state.project === 'all') return state.posts;
-        return state.posts.filter(p => p.category === state.project);
+        let list = state.posts;
+        if (state.project !== 'all') list = list.filter(p => p.category === state.project);
+        if (state.scope === 'digest') list = list.filter(isDigestPost);
+        else if (state.scope === 'original') list = list.filter(p => !isDigestPost(p));
+        return list;
       }
 
       function getFilteredPosts(applyTableTab = true) {
@@ -5683,28 +5663,31 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
         const posts = getProjectPosts();
         const totalWords = posts.reduce((sum, p) => sum + countChineseAndWords(p.markdown), 0);
         const avgWords = posts.length ? Math.round(totalWords / posts.length) : 0;
+        const totalReadMin = posts.reduce((sum, p) => sum + estimateReadMin(p.markdown), 0);
+        const avgReadMin = posts.length ? (totalReadMin / posts.length).toFixed(1) : '0.0';
         const tagSet = new Set();
         const kwSet = new Set();
         posts.forEach(p => {
           p.tags.forEach(t => tagSet.add(t));
           p.keywords.forEach(k => kwSet.add(k.word));
         });
-        const totalViews = posts.reduce((sum, p) => sum + (p.views[state.range] || 0), 0);
-        const rangeLabel = state.range === '24h' ? '近 24 小时' : state.range === '7d' ? '近 7 天' : '近 30 天';
+        const digestCount = posts.filter(isDigestPost).length;
+        const readSpark = posts.length
+          ? [...posts].reverse().slice(-8).map(p => estimateReadMin(p.markdown))
+          : [1, 1];
+        if (readSpark.length < 2) readSpark.push(readSpark[0] || 1);
 
-        const series = TREND_DATA[state.range];
-        const sumTrend = series.labels.map((_, idx) =>
-          CATEGORY_KEYS.reduce((acc, k) => acc + ((state.project === 'all' || state.project === k) ? (series[k]?.[idx] || 0) : 0), 0)
-        );
+        const scopeLabel = state.scope === 'all' ? '全部内容' : state.scope === 'digest' ? '知识库合辑' : '基础原创';
+        const projTitle = state.project === 'all' ? '全部专栏' : CATEGORY_META[state.project].label;
 
         const kpis = [
           {
             label: '已归档文章',
-            badge: state.range === '24h' ? '+1 今日修订' : '+4 本月新增',
+            badge: digestCount > 0 ? `含 ${digestCount} 篇合辑` : '原创基础',
             badgeClass: 'positive',
             value: `${posts.length} 篇`,
-            sub: `覆盖 ${new Set(posts.map(p => p.category)).size} 个核心技术专栏`,
-            spark: [2, 3, 4, 5, 5, 6, 7, posts.length],
+            sub: `覆盖 ${new Set(posts.map(p => p.category)).size} 个细分技术专栏`,
+            spark: [0.22, 0.34, 0.45, 0.56, 0.68, 0.78, 0.89, 1.0].map(r => Math.max(1, Math.round(posts.length * r))),
             color: getSeriesColor('agent')
           },
           {
@@ -5713,17 +5696,17 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
             badgeClass: 'neutral',
             value: totalWords.toLocaleString(),
             sub: `Markdown 源码 ${(posts.reduce((s, p) => s + new Blob([p.markdown]).size, 0) / 1024).toFixed(1)} KB`,
-            spark: [0.24, 0.36, 0.48, 0.61, 0.72, 0.81, 0.91, 1.0].map(r => Math.round(totalWords * r)),
+            spark: [0.20, 0.32, 0.44, 0.58, 0.70, 0.80, 0.90, 1.0].map(r => Math.max(10, Math.round(totalWords * r))),
             color: getSeriesColor('cs')
           },
           {
-            label: `${rangeLabel}阅读访问`,
-            badge: state.range === '24h' ? '+12.4%' : state.range === '7d' ? '+18.6%' : '+24.1%',
+            label: '预估精读总时长',
+            badge: `篇均 ${avgReadMin} min`,
             badgeClass: 'positive',
-            value: totalViews.toLocaleString(),
-            sub: `平均单篇 ${posts.length ? Math.round(totalViews / posts.length) : 0} 次阅读`,
-            spark: sumTrend.slice(-8),
-            color: getSeriesColor('agent')
+            value: `${totalReadMin} 分钟`,
+            sub: `共含 ${posts.reduce((s, p) => s + extractHeadings(p.markdown).length, 0)} 个结构化章节`,
+            spark: readSpark,
+            color: getSeriesColor('rag')
           },
           {
             label: '索引关键词与标签',
@@ -5753,205 +5736,164 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
           </div>
         `).join('');
 
-        const projTitle = state.project === 'all' ? '全部专栏' : CATEGORY_META[state.project].label;
-        document.getElementById('overviewSubtitle').textContent = `统计区间：${rangeLabel} · 当前空间：${projTitle} · 点击任意文章可展开 Trace 与全文抽屉`;
+        document.getElementById('overviewSubtitle').textContent = `当前范围：${projTitle} · ${scopeLabel} · 全部指标由 ${posts.length} 篇真实 Markdown 实时计算`;
       }
 
       /* =========================================================
          6. Precision SVG Trend & Upload Bar Chart + Hover Tooltip
          ========================================================= */
+      const ROADMAP_TRACKS = [
+        {
+          id: 'agent-rag',
+          label: 'Agent 与 RAG',
+          cats: ['agent', 'rag'],
+          stages: [
+            { num: '01', name: '入门认知', hint: '先建立 Agent 边界与 Prompt 结构化思维' },
+            { num: '02', name: '底层机制', hint: '打通 LLM 推理物理规律与 RAG 双路检索' },
+            { num: '03', name: '工业落地', hint: '进入 Coding Agent 源码循环与四阶段发布审核' }
+          ]
+        },
+        {
+          id: 'cs-backend',
+          label: 'CS 408 与后端',
+          cats: ['cs', 'infra'],
+          stages: [
+            { num: '01', name: '网络基础', hint: '打牢 TCP 握手挥手与 DNS / CDN 408 高频点' },
+            { num: '02', name: '并发内存', hint: '贯通进程线程协程、CPU 缓存与 GC / 所有权' },
+            { num: '03', name: '后端工程', hint: '落地 Shell/WSL 环境与高可用后端跃迁路线' }
+          ]
+        },
+        {
+          id: 'engineering',
+          label: 'AI 工程与方法',
+          cats: ['projects', 'thinking'],
+          stages: [
+            { num: '01', name: '起步思考', hint: '建站实践与 AI 时代四象限深度阅读框架' },
+            { num: '02', name: '工作流与 UI', hint: '五步 SDD 工作流、去 AI 味 UI 与采访式写作' },
+            { num: '03', name: '长期防腐化', hint: '用上下文工程与 Harness 三马具驾驭长期迭代' }
+          ]
+        }
+      ];
+
       function renderTrendChart() {
-        const svg = document.getElementById('trendSvg');
-        const stage = document.getElementById('trendStage');
-        const tooltip = document.getElementById('trendTooltip');
-        const data = TREND_DATA[state.range];
-        document.getElementById('trendSubtitle').textContent = data.subtitle;
+        const body = document.getElementById('mainBoardBody');
+        const statEl = document.getElementById('mainBoardStat');
+        if (!body) return;
 
-        const W = 680, H = 276;
-        const pad = { top: 18, right: 18, bottom: 30, left: 42 };
-        const plotW = W - pad.left - pad.right;
-        const plotH = H - pad.top - pad.bottom;
+        const posts = getProjectPosts();
 
-        // Effective active series respect both project filter & checkboxes
-        const activeKeys = CATEGORY_KEYS.filter(k =>
-          state.visibleSeries[k] && (state.project === 'all' || state.project === k)
-        );
-
-        const n = data.labels.length;
-        let maxVal = 10;
-        activeKeys.forEach(k => {
-          data[k].forEach(v => { if (v > maxVal) maxVal = v; });
-        });
-        // Clean nice ceiling
-        const niceStep = Math.pow(10, Math.floor(Math.log10(maxVal))) / 2 || 10;
-        const yMax = Math.ceil((maxVal * 1.14) / niceStep) * niceStep;
-
-        const uploads = data.uploads.slice();
-        // Reflect any newly added user posts in the last bucket
-        const extraPosts = Math.max(0, state.posts.length - SEED_POSTS.length);
-        uploads[uploads.length - 1] += extraPosts;
-        const maxUpload = Math.max(4, ...uploads);
-
-        const xAt = idx => pad.left + (n === 1 ? plotW / 2 : (idx / (n - 1)) * plotW);
-        const yAt = val => pad.top + plotH - (val / yMax) * plotH;
-
-        const isDark = state.theme === 'dark';
-        const gridColor = isDark ? '#27272A' : '#ECEEF2';
-        const axisTextColor = isDark ? '#71717A' : '#9CA3AF';
-        const barFill = isDark ? 'rgba(161, 161, 170, 0.16)' : 'rgba(17, 24, 39, 0.08)';
-        const barHoverFill = isDark ? 'rgba(244, 244, 245, 0.28)' : 'rgba(17, 24, 39, 0.18)';
-
-        let defs = '<defs>';
-        activeKeys.forEach(k => {
-          const c = getSeriesColor(k);
-          defs += `
-            <linearGradient id="tg-${k}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="${c}" stop-opacity="${isDark ? '0.18' : '0.12'}" />
-              <stop offset="100%" stop-color="${c}" stop-opacity="0" />
-            </linearGradient>
-          `;
-        });
-        defs += '</defs>';
-
-        // Horizontal Gridlines & Y-axis labels
-        let gridSvg = '';
-        const yTicks = 4;
-        for (let t = 0; t <= yTicks; t++) {
-          const v = Math.round((yMax / yTicks) * t);
-          const y = yAt(v);
-          gridSvg += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="${gridColor}" stroke-width="1" ${t > 0 ? 'stroke-dasharray="3 3"' : ''} />`;
-          gridSvg += `<text x="${pad.left - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="${axisTextColor}" style="font-variant-numeric:tabular-nums;">${v}</text>`;
+        if (state.project !== 'all') {
+          const matched = ROADMAP_TRACKS.find(t => t.cats.includes(state.project));
+          if (matched) state.activeTrack = matched.id;
         }
 
-        // X-axis labels
-        let xAxisSvg = '';
-        data.labels.forEach((lbl, idx) => {
-          if (n > 10 && idx % 2 === 1 && idx !== n - 1) return;
-          const x = xAt(idx);
-          xAxisSvg += `<text x="${x.toFixed(1)}" y="${H - 9}" text-anchor="middle" font-size="10.5" fill="${axisTextColor}" style="font-variant-numeric:tabular-nums;">${lbl}</text>`;
-        });
+        const track = ROADMAP_TRACKS.find(t => t.id === state.activeTrack) || ROADMAP_TRACKS[0];
+        const trackAll = posts.filter(p => track.cats.includes(p.category));
+        // Prefer explicitly curated roadmap: true posts; fallback to trackAll if filtered scope has none marked
+        const curatedPool = trackAll.some(p => p.roadmap) ? trackAll.filter(p => p.roadmap) : trackAll;
 
-        // Subtle Upload Count Bars at baseline (max height 28% of plotH)
-        const barW = Math.min(20, Math.max(8, (plotW / n) * 0.28));
-        let barsSvg = '<g id="uploadBarsGroup">';
-        uploads.forEach((u, idx) => {
-          const x = xAt(idx) - barW / 2;
-          const bh = u > 0 ? Math.max(5, (u / maxUpload) * (plotH * 0.28)) : 0;
-          const y = pad.top + plotH - bh;
-          barsSvg += `<rect class="upload-bar" data-idx="${idx}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="2.5" fill="${barFill}" />`;
-        });
-        barsSvg += '</g>';
-
-        // Smooth curves + subtle area washes
-        let linesSvg = '';
-        let peakVal = 0;
-        activeKeys.forEach(k => {
-          const color = getSeriesColor(k);
-          const vals = data[k];
-          vals.forEach(v => { if (v > peakVal) peakVal = v; });
-          const pts = vals.map((v, idx) => [xAt(idx), yAt(v)]);
-          let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
-          for (let i = 0; i < pts.length - 1; i++) {
-            const p0 = pts[i];
-            const p1 = pts[i + 1];
-            const cx = ((p0[0] + p1[0]) / 2).toFixed(1);
-            d += ` C ${cx} ${p0[1].toFixed(1)}, ${cx} ${p1[1].toFixed(1)}, ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`;
-          }
-          const areaD = `${d} L ${pts[pts.length - 1][0].toFixed(1)} ${(pad.top + plotH).toFixed(1)} L ${pts[0][0].toFixed(1)} ${(pad.top + plotH).toFixed(1)} Z`;
-          linesSvg += `<path d="${areaD}" fill="url(#tg-${k})" />`;
-          linesSvg += `<path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />`;
-        });
-
-        // Empty hint if all checkboxes unchecked
-        if (activeKeys.length === 0) {
-          linesSvg += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="13" fill="${axisTextColor}">请至少勾选一个专栏分类以展示趋势曲线</text>`;
-        }
-
-        // Hover guide & active dots layer
-        const hoverLayer = `
-          <g id="trendHoverGroup" style="display:none;">
-            <line id="trendHoverLine" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + plotH}" stroke="${isDark ? '#52525B' : '#9CA3AF'}" stroke-width="1" stroke-dasharray="3 3" />
-            ${activeKeys.map(k => `<circle id="trendDot-${k}" r="4.2" fill="${isDark ? '#111113' : '#FFFFFF'}" stroke="${getSeriesColor(k)}" stroke-width="2.2" />`).join('')}
-          </g>
-          <rect id="trendHitRect" x="${pad.left}" y="${pad.top}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair;" />
+        const trackBarHtml = `
+          <div class="track-bar">
+            <div class="track-pills">
+              ${ROADMAP_TRACKS.map(t => {
+                const cnt = posts.filter(p => t.cats.includes(p.category)).length;
+                return `<button class="track-pill ${t.id === track.id ? 'active' : ''}" data-track-id="${t.id}">
+                  <span>${t.label}</span>
+                  <span class="mono" style="font-size:10.5px; opacity:0.75;">${cnt}</span>
+                </button>`;
+              }).join('')}
+            </div>
+            <span style="font-size:11.5px; color:var(--text-muted);">精选主线 · 本路线共 ${trackAll.length} 篇</span>
+          </div>
         `;
 
-        svg.innerHTML = defs + gridSvg + xAxisSvg + barsSvg + linesSvg + hoverLayer;
+        if (curatedPool.length === 0) {
+          body.innerHTML = trackBarHtml + '<div class="empty-state" style="padding:28px 12px;">当前筛选下该路线暂无文章，可切换路线或切回「全部」。</div>';
+          statEl.textContent = `3 条主线 · 0 节点`;
+        } else {
+          // Strictly cap each stage to at most 2 curated nodes so height stays permanently locked!
+          const grouped = [1, 2, 3].map(s =>
+            curatedPool
+              .filter(p => (p.stage || 2) === s)
+              .sort((a, b) => (a.order || 50) - (b.order || 50))
+              .slice(0, 2)
+          );
 
-        const totalUploads = uploads.reduce((a, b) => a + b, 0);
-        document.getElementById('trendSummaryStat').textContent = `峰值活跃 ${peakVal} · 区间上传 ${totalUploads} 次`;
-
-        // Interactive hover tracking
-        const hitRect = document.getElementById('trendHitRect');
-        const hoverGroup = document.getElementById('trendHoverGroup');
-        const hoverLine = document.getElementById('trendHoverLine');
-        const bars = svg.querySelectorAll('.upload-bar');
-
-        function handleMove(evt) {
-          const rect = stage.getBoundingClientRect();
-          const relX = ((evt.clientX - rect.left) / rect.width) * W;
-          const clamped = Math.max(pad.left, Math.min(W - pad.right, relX));
-          const ratio = (clamped - pad.left) / plotW;
-          const idx = Math.max(0, Math.min(n - 1, Math.round(ratio * (n - 1))));
-          const px = xAt(idx);
-
-          hoverGroup.style.display = 'block';
-          hoverLine.setAttribute('x1', px.toFixed(1));
-          hoverLine.setAttribute('x2', px.toFixed(1));
-
-          bars.forEach(b => {
-            b.setAttribute('fill', Number(b.dataset.idx) === idx ? barHoverFill : barFill);
-          });
-
-          activeKeys.forEach(k => {
-            const dot = document.getElementById(`trendDot-${k}`);
-            if (dot) {
-              dot.setAttribute('cx', px.toFixed(1));
-              dot.setAttribute('cy', yAt(data[k][idx]).toFixed(1));
+          let stepNo = 0;
+          let desktopHtml = '<div class="roadmap-lanes">';
+          grouped.forEach((stagePosts, sIdx) => {
+            if (stagePosts.length === 0) return;
+            const stMeta = track.stages[sIdx];
+            const isFinal = sIdx === 2;
+            desktopHtml += `
+              <div class="roadmap-phase">
+                <div class="phase-tag ${isFinal ? 'final' : ''}">
+                  <span class="phase-num">阶段 ${stMeta.num}</span>
+                  <span class="phase-name">${stMeta.name}</span>
+                </div>
+                <div class="phase-grid ${stagePosts.length === 1 ? 'single' : ''}">
+                  ${stagePosts.map(p => {
+                    stepNo += 1;
+                    return `
+                      <button class="rm-node" data-rm-post="${p.id}" style="--node-accent: var(--accent-${p.category}); --node-accent-bg: var(--accent-${p.category}-bg);">
+                        <div class="rm-node-head">
+                          <span class="rm-step-badge">${String(stepNo).padStart(2, '0')}</span>
+                          <span class="rm-node-title">${escapeHtml(p.title)}</span>
+                        </div>
+                        <span class="rm-node-meta">
+                          <span>${CATEGORY_META[p.category].short}</span>
+                          <span class="mono">${estimateReadMin(p.markdown)} min →</span>
+                        </span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+            if (sIdx < 2 && grouped.slice(sIdx + 1).some(g => g.length > 0)) {
+              desktopHtml += `<div class="rm-connector"><span>↓</span><span>${stMeta.hint}</span></div>`;
             }
           });
+          desktopHtml += '</div>';
 
-          const rowsHtml = activeKeys.map(k => `
-            <div class="tooltip-row">
-              <span class="tooltip-row-label">
-                <span class="cat-dot" style="background:${getSeriesColor(k)};"></span>
-                <span>${CATEGORY_META[k].label}</span>
-              </span>
-              <span class="tooltip-row-val tabular">${data[k][idx]}</span>
+          const flatOrdered = [...grouped[0], ...grouped[1], ...grouped[2]];
+          const mobileHtml = `
+            <div class="roadmap-mobile-timeline">
+              ${flatOrdered.map((p, idx) => {
+                const stIdx = (p.stage || 2) - 1;
+                const stMeta = track.stages[stIdx] || track.stages[1];
+                return `
+                  <div class="rm-m-step">
+                    <span class="rm-m-dot" style="background: var(--accent-${p.category});"></span>
+                    <button class="rm-node" data-rm-post="${p.id}" style="width:100%; --node-accent: var(--accent-${p.category}); --node-accent-bg: var(--accent-${p.category}-bg);">
+                      <div class="rm-node-head">
+                        <span class="rm-step-badge">${String(idx + 1).padStart(2, '0')}</span>
+                        <span class="rm-node-title">${escapeHtml(p.title)}</span>
+                      </div>
+                      <span class="rm-node-meta">
+                        <span>${stMeta.name} · ${CATEGORY_META[p.category].short}</span>
+                        <span class="mono">${estimateReadMin(p.markdown)} min →</span>
+                      </span>
+                    </button>
+                  </div>
+                `;
+              }).join('')}
             </div>
-          `).join('');
-
-          tooltip.innerHTML = `
-            <div class="tooltip-date">
-              <span>${data.labels[idx]}</span>
-              <span class="mono" style="color:var(--text-muted); font-weight:500;">上传 ${uploads[idx]} 篇</span>
-            </div>
-            ${rowsHtml || '<div style="font-size:11.5px; color:var(--text-muted);">未勾选分类</div>'}
           `;
-          tooltip.classList.add('visible');
 
-          // Position tooltip without clipping
-          const stageX = (px / W) * rect.width;
-          const tipW = tooltip.offsetWidth || 190;
-          const placeLeft = stageX + tipW + 20 > rect.width;
-          tooltip.style.left = (placeLeft ? Math.max(8, stageX - tipW - 14) : stageX + 14) + 'px';
+          body.innerHTML = trackBarHtml + desktopHtml + mobileHtml;
+          statEl.textContent = `精选 ${flatOrdered.length} 节点 / 路线共 ${trackAll.length} 篇`;
         }
 
-        function handleLeave() {
-          hoverGroup.style.display = 'none';
-          tooltip.classList.remove('visible');
-          bars.forEach(b => b.setAttribute('fill', barFill));
-        }
-
-        hitRect.addEventListener('mousemove', handleMove);
-        hitRect.addEventListener('mouseleave', handleLeave);
-        hitRect.addEventListener('touchstart', evt => {
-          if (evt.touches && evt.touches[0]) handleMove({ clientX: evt.touches[0].clientX });
-        }, { passive: true });
-        hitRect.addEventListener('touchmove', evt => {
-          if (evt.touches && evt.touches[0]) handleMove({ clientX: evt.touches[0].clientX });
-        }, { passive: true });
-        hitRect.addEventListener('touchend', handleLeave);
+        body.querySelectorAll('[data-track-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeTrack = btn.dataset.trackId;
+            renderTrendChart();
+          });
+        });
+        body.querySelectorAll('[data-rm-post]').forEach(btn => {
+          btn.addEventListener('click', () => openDrawer(btn.dataset.rmPost));
+        });
       }
 
       /* =========================================================
@@ -6126,7 +6068,25 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
 
       function renderLogsTable() {
         const tbody = document.getElementById('logsTableBody');
-        const list = getFilteredPosts(true);
+        const footer = document.getElementById('logsTableFooter');
+        const allFiltered = getFilteredPosts(true);
+        const isSearching = Boolean(state.search.trim() || state.selectedKeyword);
+        const OVERVIEW_LIMIT = 6;
+        const isCapped = !isSearching && allFiltered.length > OVERVIEW_LIMIT;
+        const list = isCapped ? allFiltered.slice(0, OVERVIEW_LIMIT) : allFiltered;
+        if (footer) {
+          if (isCapped) {
+            footer.style.display = 'flex';
+            footer.innerHTML = `
+              <span>首页仅展示最新 ${OVERVIEW_LIMIT} 篇动态（当前范围共 ${allFiltered.length} 篇）</span>
+              <button class="btn btn-secondary btn-sm" id="logsToLibraryBtn">查看文章库全部 ${allFiltered.length} 篇 →</button>
+            `;
+            document.getElementById('logsToLibraryBtn')?.addEventListener('click', () => switchView('articles'));
+          } else {
+            footer.style.display = 'none';
+            footer.innerHTML = '';
+          }
+        }
 
         if (list.length === 0) {
           tbody.innerHTML = `
@@ -6162,7 +6122,7 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
               <td>
                 <div class="ts-cell">
                   <span class="ts-main mono">${post.timestamp}</span>
-                  <span class="ts-rel">${escapeHtml(post.relTime)} · ${post.views[state.range]} 阅读</span>
+                  <span class="ts-rel">${escapeHtml(post.relTime)} · ${extractHeadings(post.markdown).length} 章节</span>
                 </div>
               </td>
               <td>
@@ -6330,7 +6290,7 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
                     </div>
                     <div class="hero-stat-box">
                       <span class="hero-stat-num tabular">${readMin} min</span>
-                      <span class="hero-stat-lbl">预计精读 · ${post.views[state.range]} 阅读</span>
+                      <span class="hero-stat-lbl">预计精读 · ${post.tags.length} 标签</span>
                     </div>
                   </div>
                   <div class="hero-kw-list">
@@ -6889,16 +6849,16 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
           projTrigger.setAttribute('aria-expanded', 'false');
         });
 
-        // Time Range Switcher
-        document.querySelectorAll('.segmented-btn[data-range]').forEach(btn => {
+        // Real Content Scope Switcher
+        document.querySelectorAll('.segmented-btn[data-scope]').forEach(btn => {
           btn.addEventListener('click', () => {
-            state.range = btn.dataset.range;
-            document.querySelectorAll('.segmented-btn[data-range]').forEach(b => b.classList.toggle('active', b === btn));
-            renderKpis();
-            renderTrendChart();
-            renderLogsTable();
+            state.scope = btn.dataset.scope;
+            document.querySelectorAll('.segmented-btn[data-scope]').forEach(b => b.classList.toggle('active', b === btn));
+            renderAll();
           });
         });
+
+        document.getElementById('roadmapToLibBtn')?.addEventListener('click', () => switchView('articles'));
 
         // Global Search + "/" shortcut
         const searchInput = document.getElementById('globalSearch');
@@ -6946,20 +6906,6 @@ TCP 是全双工的，两个方向必须分别关闭。服务端收到 FIN 时�
           if (state.activePostId) openDrawer(state.activePostId);
         });
 
-        // Series Checkboxes
-        document.querySelectorAll('#seriesControls .series-toggle').forEach(lbl => {
-          lbl.addEventListener('click', evt => {
-            evt.preventDefault();
-            const key = lbl.dataset.series;
-            state.visibleSeries[key] = !state.visibleSeries[key];
-            lbl.classList.toggle('checked', state.visibleSeries[key]);
-            lbl.classList.toggle('unchecked', !state.visibleSeries[key]);
-            lbl.querySelector('input').checked = state.visibleSeries[key];
-            const checkBox = lbl.querySelector('.series-check');
-            checkBox.style.background = state.visibleSeries[key] ? `var(--accent-${key})` : 'transparent';
-            renderTrendChart();
-          });
-        });
 
         // Reset Word Cloud Filter
         document.getElementById('resetCloudFilterBtn').addEventListener('click', () => {

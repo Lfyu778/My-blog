@@ -3,6 +3,12 @@ title: AI 编程与 Agent 长期工程化实战：从上下文机制到 Harness 
 date: 2026-12-23
 tags: [项目, Agent, 上下文工程, Harness, 工程实践]
 category: projects
+roadmap: true
+stage: 3
+order: 1
+statusLabel: 知识库合辑
+summary: 整合本地知识库 4 篇核心笔记：从有限白板、KV Cache 与四阶段水位线，到 Skill 编排、三马具约束与过 MVP 后的长期防腐化路线。
+keywords: [上下文工程:98, Harness 三马具:95, KV Cache:88, AGENTS.md:86, 因果链 Spec:85]
 ---
 
 # AI 编程与 Agent 长期工程化实战：从上下文机制到 Harness 三马具

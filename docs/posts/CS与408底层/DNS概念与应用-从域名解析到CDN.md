@@ -3,6 +3,11 @@ title: DNS 概念与应用：从域名解析到 CDN
 date: 2026-08-06
 tags: [CS, 计算机网络, DNS, 408]
 category: cs
+roadmap: true
+stage: 1
+order: 2
+summary: 从域名层级、递归与迭代解析到 TTL 缓存、CDN 调度与 408 面试追问，系统理解 DNS。
+keywords: [DNS 解析:96, CDN 调度:89, TTL 缓存:84, 408 计网:86, UDP 53:74]
 ---
 
 # DNS 概念与应用：从域名解析到 CDN

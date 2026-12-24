@@ -3,6 +3,11 @@ title: 什么是 AI Agent？从概念到实践
 date: 2026-07-19
 tags: [Agent, AI, 概念]
 category: agent
+roadmap: true
+stage: 1
+order: 1
+summary: Agent 不是简单的聊天机器人，而是由大脑、记忆、工具与规划构成的自主行动闭环系统。
+keywords: [AI Agent:94, LangGraph:84, 规划与反思:82, LLM 大脑:86, CrewAI:72]
 ---
 
 # 什么是 AI Agent？从概念到实践

@@ -3,6 +3,11 @@ title: VitePress 个人博客从零搭建
 date: 2026-07-20
 tags: [项目, VitePress, Vue, Vercel, 前端]
 category: projects
+roadmap: true
+stage: 1
+order: 1
+summary: 从技术选型、设计系统到 Vercel 自动部署，完整记录个人技术博客从零上线的工程细节与踩坑。
+keywords: [VitePress:95, Vercel 部署:88, Vue 3:81, Markdown:85, Field Notes:76]
 ---
 
 # VitePress 个人博客从零搭建
@@ -19,7 +24,7 @@ category: projects
 | 网站生成 | VitePress | 快、默认主题完整、可嵌 Vue 组件 |
 | 部署托管 | Vercel | 免费、自动部署、全球 CDN、零配置 |
 | 评论系统 | Giscus | 基于 GitHub Discussions，免费且数据归自己 |
-| 字体 | Lora + 系统字体 | 衬线标题有书本感，正文用系统字体保证加载速度 |
+| 字体 | Noto Serif SC + Noto Sans SC + JetBrains Mono | 中文衬线标题、无衬线正文、等宽代码与元信息 |
 
 ## 核心实现
 
@@ -67,9 +72,11 @@ nav: [
 
 ### 3. 设计系统
 
-没有直接用默认主题外观。定义了一套叫 "Botanist's Desk" 的 CSS 变量体系：松绿 accent、羊皮纸底色、Lora 衬线标题。所有颜色通过 `:root` 和 `.dark` 两套变量切换，暗色模式自动生效。
+没有直接用默认主题外观。定义了一套叫 "Field Notes" 的 CSS 变量体系：暖纸底色、墨色文字、信号红 accent、技术蓝辅助。所有颜色通过 `:root` 和 `.dark` 两套变量切换，暗色模式自动生效。
 
-签名的交互是卡片 hover 时左边出现绿色竖线（像读书画标注），而不是常见的弹起+阴影扩散。
+首页没有用默认的 `home` 布局，而是写了自定义组件 `HomeLayout.vue`：头像档案区 + 大标题 + 方向索引 + 最近文章。签名的交互是卡片 hover 时左边落下一道信号红竖线（像手稿里的红标尺），而不是常见的弹起+阴影扩散。
+
+另外通过自定义 `Layout.vue` 给全站加了阅读进度条，长文阅读时顶部会显示当前进度。
 
 ### 4. 留言板
 

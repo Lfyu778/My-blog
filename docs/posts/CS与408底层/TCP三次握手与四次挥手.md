@@ -3,6 +3,11 @@ title: TCP 三次握手与四次挥手
 date: 2026-07-19
 tags: [CS, 计算机网络, TCP]
 category: cs
+roadmap: true
+stage: 1
+order: 1
+summary: 结合生活类比与标志位对照表，彻底理清 TCP 连接建立、全双工释放以及 TIME_WAIT 原理。
+keywords: [TCP 三次握手:94, TIME_WAIT:89, CLOSE_WAIT:80, SYN / ACK:83, 2MSL:74]
 ---
 
 # TCP 三次握手与四次挥手

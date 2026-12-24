@@ -3,6 +3,12 @@ title: LLM 底层机制与推理优化：从分词注意力、约束解码到 KV
 date: 2026-12-23
 tags: [LLM, KV Cache, PagedAttention, 约束解码, Agent]
 category: rag
+roadmap: true
+stage: 2
+order: 3
+statusLabel: 知识库合辑
+summary: 深入 Agent 异常背后的模型物理规律：拆解 BPE 分词膨胀率、Attention Sink、XGrammar 约束解码、PagedAttention 分页显存与前缀缓存失效坑。
+keywords: [PagedAttention:97, 约束解码:93, Prefix Caching:90, Attention Sink:88, BPE 膨胀率:84]
 ---
 
 # LLM 底层机制与推理优化：从分词注意力、约束解码到 KV Cache 与 PagedAttention
