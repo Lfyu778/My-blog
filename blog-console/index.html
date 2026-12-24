@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Cpath d='M8 10h16M8 16h10M8 22h14' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='16' r='2.4' fill='%2360A5FA'/%3E%3C/svg%3E" />
-  <title>FieldNote Console — 个人技术博客与知识内容工作台</title>
+  <title>FieldNote Console — 落飞羽的技术Blog</title>
   <style>
     /* =========================================================
        Design System Tokens — Linear / Vercel / Stripe Inspired
@@ -3577,7 +3577,7 @@
           <div class="page-header">
             <div>
               <h1 class="page-title">总览看板</h1>
-              <p class="page-desc" id="overviewSubtitle">统计区间：近 30 天 · Agent 开发 / CS 基础 / 项目实战内容监控与发布流水</p>
+              <p class="page-desc" id="overviewSubtitle">当前范围：全部专栏 · 全部内容</p>
             </div>
             <div class="active-filters-bar" id="activeFiltersBar"></div>
           </div>
@@ -3591,16 +3591,15 @@
             <div class="card">
               <div class="card-header">
                 <div class="card-title-group">
-                  <span class="card-title">核心技术脉络 · 精选主线</span>
-                  <span class="card-subtitle">每阶段锁死 1–2 篇代表作防臃肿，点击节点直达全文阅读</span>
+                  <span class="card-title">精选阅读路线</span>
+                  <span class="card-subtitle">按主题分阶段整理代表文章，点击节点可直接阅读</span>
                 </div>
                 <button class="btn btn-secondary btn-sm" id="roadmapToLibBtn">进入文章库 →</button>
               </div>
               <div class="card-body">
                 <div id="mainBoardBody"></div>
                 <div class="chart-legend-note">
-                  <span>在 Markdown 头部标注 roadmap: true 自动入图，其余归档文章库</span>
-                  <span class="mono" id="mainBoardStat">3 条主线 · 精选节点</span>
+                  <span class="mono" id="mainBoardStat">3 条路线</span>
                 </div>
               </div>
             </div>
@@ -3609,8 +3608,8 @@
             <div class="card">
               <div class="card-header">
                 <div class="card-title-group">
-                  <span class="card-title">核心关键词词云</span>
-                  <span class="card-subtitle">按正文权重与出现频次生成，点击任意词过滤下方文章</span>
+                  <span class="card-title">关键词词云</span>
+                  <span class="card-subtitle">按正文出现频次生成，点击可筛选下方文章</span>
                 </div>
                 <button class="btn btn-secondary btn-sm" id="resetCloudFilterBtn" style="display:none;">清除词云筛选</button>
               </div>
@@ -3620,7 +3619,7 @@
                   <div class="cloud-tooltip" id="cloudTooltip"></div>
                 </div>
                 <div class="chart-legend-note">
-                  <span id="cloudCountStat">共索引 0 个高频技术关键词</span>
+                  <span id="cloudCountStat">共 0 个关键词</span>
                   <span>颜色对应主属专栏</span>
                 </div>
               </div>
@@ -3631,8 +3630,8 @@
           <div class="card">
             <div class="card-header">
               <div class="card-title-group">
-                <span class="card-title">最新上传与发布日志</span>
-                <span class="card-subtitle">点击任意一行文章，右侧滑出 Trace 详情、关键词解析与全文阅读面板</span>
+                <span class="card-title">最近更新</span>
+                <span class="card-subtitle">点击任意一行展开详情与正文</span>
               </div>
               <div class="table-toolbar">
                 <div class="filter-tab-group" id="tableCatTabs" style="flex-wrap:wrap;">
@@ -3654,10 +3653,10 @@
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th style="width: 174px;">上传时间戳</th>
-                    <th>最新上传内容与摘要</th>
+                    <th style="width: 174px;">更新时间</th>
+                    <th>文章标题与摘要</th>
                     <th style="width: 118px;">分类</th>
-                    <th style="width: 126px;">字数 / 耗时</th>
+                    <th style="width: 126px;">字数 / 时长</th>
                     <th style="width: 96px;">状态</th>
                     <th style="width: 132px; text-align: right;">操作</th>
                   </tr>
@@ -3675,9 +3674,9 @@
             <div>
               <h1 class="library-display-title">
                 <span>文章库</span>
-                <span class="library-volume-tag tabular" id="libraryVolumeTag">19 篇精编 · 6 大专栏</span>
+                <span class="library-volume-tag tabular" id="libraryVolumeTag">19 篇文章 · 6 个专栏</span>
               </h1>
-              <p class="page-desc" style="margin-top:6px;">聚焦高密度技术笔记与工程实战复盘——点击任意封面展开 Trace 权重分析与全文阅读</p>
+              <p class="page-desc" style="margin-top:6px;">收录全部技术笔记与项目复盘，点击卡片即可阅读全文</p>
             </div>
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <div class="active-filters-bar" id="libraryFiltersBar"></div>
@@ -3700,7 +3699,7 @@
           <div class="page-header">
             <div>
               <h1 class="page-title">知识图谱与统计</h1>
-              <p class="page-desc">从专栏占比、写作频次热力图与高频标签维度审视个人知识库结构</p>
+              <p class="page-desc">按专栏分布、提交频次与篇幅统计查看全站文章</p>
             </div>
           </div>
 
@@ -3721,7 +3720,7 @@
               <div class="card-header">
                 <div class="card-title-group">
                   <span class="card-title">近 16 周写作提交热力图</span>
-                  <span class="card-subtitle">每次深色方块代表笔记提交与修订活跃度</span>
+                  <span class="card-subtitle">颜色越深表示当天提交或修订次数越多</span>
                 </div>
               </div>
               <div class="card-body">
@@ -3733,7 +3732,7 @@
           <div class="card">
             <div class="card-header">
               <div class="card-title-group">
-                <span class="card-title">文章体量与章节结构对比</span>
+                <span class="card-title">各篇字数与章节数对比</span>
                 <span class="card-subtitle">点击任意条目直接打开详情抽屉阅读</span>
               </div>
             </div>
@@ -3748,7 +3747,7 @@
           <div class="page-header">
             <div>
               <h1 class="page-title">关于与留言板</h1>
-              <p class="page-desc">作者档案、技术栈、博客演进记录与本地持久化留言区</p>
+              <p class="page-desc">个人简介、常用技术栈与留言板</p>
             </div>
           </div>
 
@@ -3771,7 +3770,7 @@
                   </div>
                   <div>
                     <div style="font-weight:600; color:var(--text-primary); margin-bottom:4px;">写作信条</div>
-                    <p>写博客的目的不是展示，而是为了<strong>写下即思考</strong>。把复杂系统拆成可验证的概念模型、对照表与可执行步骤，才算真正弄懂。</p>
+                    <p>写博客主要是帮自己理清思路（<strong>写下即思考</strong>）：把没完全搞懂的概念拆成示意图、对比表和可复现的步骤，才算真的学会。</p>
                   </div>
                   <div>
                     <div style="font-weight:600; color:var(--text-primary);">核心技术栈</div>
@@ -3842,8 +3841,8 @@
     <div class="drawer-meta-strip" id="drawerMetaStrip"></div>
 
     <div class="drawer-tabs" role="tablist">
-      <button class="drawer-tab active" data-drawer-tab="trace" role="tab">关键词与 Trace 详情</button>
-      <button class="drawer-tab" data-drawer-tab="reader" role="tab">全文排版阅读</button>
+      <button class="drawer-tab active" data-drawer-tab="trace" role="tab">文章概览与关键词</button>
+      <button class="drawer-tab" data-drawer-tab="reader" role="tab">全文阅读</button>
       <button class="drawer-tab" data-drawer-tab="raw" role="tab">Markdown 源码</button>
     </div>
 
@@ -3860,7 +3859,7 @@
       <div class="card-header">
         <div class="card-title-group">
           <span class="card-title" id="newPostModalTitle">上传新 Markdown 文章</span>
-          <span class="card-subtitle">发布后将实时同步至 KPI、趋势图、关键词词云与日志表格</span>
+          <span class="card-subtitle">临时保存在当前浏览器，会同步更新看板与词云（正式文章请直接编辑 docs/posts/）</span>
         </div>
         <button class="icon-btn" id="closeNewPostModal" style="width:28px; height:28px;" aria-label="关闭弹窗">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -3891,7 +3890,7 @@
           </div>
           <label class="field-label">
             一句话摘要
-            <input type="text" class="form-input" id="npSummary" placeholder="用一句精炼的话概括本文核心机制或收获" required />
+            <input type="text" class="form-input" id="npSummary" placeholder="一句话概括这篇文章讲了什么" required />
           </label>
           <label class="field-label">
             Markdown 正文
@@ -3900,7 +3899,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" id="cancelNewPostBtn">取消</button>
-          <button type="submit" class="btn btn-primary">发布并写入看板</button>
+          <button type="submit" class="btn btn-primary">发布到当前看板</button>
         </div>
       </form>
     </div>
@@ -5686,12 +5685,12 @@
             badge: digestCount > 0 ? `含 ${digestCount} 篇合辑` : '原创基础',
             badgeClass: 'positive',
             value: `${posts.length} 篇`,
-            sub: `覆盖 ${new Set(posts.map(p => p.category)).size} 个细分技术专栏`,
+            sub: `分布在 ${new Set(posts.map(p => p.category)).size} 个专栏`,
             spark: [0.22, 0.34, 0.45, 0.56, 0.68, 0.78, 0.89, 1.0].map(r => Math.max(1, Math.round(posts.length * r))),
             color: getSeriesColor('agent')
           },
           {
-            label: '累计知识字数',
+            label: '累计字数',
             badge: `均值 ${avgWords.toLocaleString()} 字`,
             badgeClass: 'neutral',
             value: totalWords.toLocaleString(),
@@ -5700,11 +5699,11 @@
             color: getSeriesColor('cs')
           },
           {
-            label: '预估精读总时长',
+            label: '预计阅读时长',
             badge: `篇均 ${avgReadMin} min`,
             badgeClass: 'positive',
             value: `${totalReadMin} 分钟`,
-            sub: `共含 ${posts.reduce((s, p) => s + extractHeadings(p.markdown).length, 0)} 个结构化章节`,
+            sub: `共 ${posts.reduce((s, p) => s + extractHeadings(p.markdown).length, 0)} 个章节`,
             spark: readSpark,
             color: getSeriesColor('rag')
           },
@@ -5736,7 +5735,7 @@
           </div>
         `).join('');
 
-        document.getElementById('overviewSubtitle').textContent = `当前范围：${projTitle} · ${scopeLabel} · 全部指标由 ${posts.length} 篇真实 Markdown 实时计算`;
+        document.getElementById('overviewSubtitle').textContent = `当前范围：${projTitle} · ${scopeLabel}（共 ${posts.length} 篇）`;
       }
 
       /* =========================================================
@@ -5748,9 +5747,9 @@
           label: 'Agent 与 RAG',
           cats: ['agent', 'rag'],
           stages: [
-            { num: '01', name: '入门认知', hint: '先建立 Agent 边界与 Prompt 结构化思维' },
-            { num: '02', name: '底层机制', hint: '打通 LLM 推理物理规律与 RAG 双路检索' },
-            { num: '03', name: '工业落地', hint: '进入 Coding Agent 源码循环与四阶段发布审核' }
+            { num: '01', name: '入门认知', hint: '先理清 Agent 的基本概念和 Prompt 写法' },
+            { num: '02', name: '底层机制', hint: '了解大模型推理机制与 RAG 检索流程' },
+            { num: '03', name: '工业落地', hint: '看懂 Coding Agent 的执行循环与发布流程' }
           ]
         },
         {
@@ -5758,9 +5757,9 @@
           label: 'CS 408 与后端',
           cats: ['cs', 'infra'],
           stages: [
-            { num: '01', name: '网络基础', hint: '打牢 TCP 握手挥手与 DNS / CDN 408 高频点' },
-            { num: '02', name: '并发内存', hint: '贯通进程线程协程、CPU 缓存与 GC / 所有权' },
-            { num: '03', name: '后端工程', hint: '落地 Shell/WSL 环境与高可用后端跃迁路线' }
+            { num: '01', name: '网络基础', hint: 'TCP 握手挥手、DNS 解析与 CDN 等 408 考点' },
+            { num: '02', name: '并发内存', hint: '进程线程协程、CPU 缓存与内存管理机制' },
+            { num: '03', name: '后端工程', hint: 'Shell / WSL 环境配置与后端学习路线' }
           ]
         },
         {
@@ -5768,9 +5767,9 @@
           label: 'AI 工程与方法',
           cats: ['projects', 'thinking'],
           stages: [
-            { num: '01', name: '起步思考', hint: '建站实践与 AI 时代四象限深度阅读框架' },
-            { num: '02', name: '工作流与 UI', hint: '五步 SDD 工作流、去 AI 味 UI 与采访式写作' },
-            { num: '03', name: '长期防腐化', hint: '用上下文工程与 Harness 三马具驾驭长期迭代' }
+            { num: '01', name: '起步思考', hint: '个人建站记录与阅读筛选方法' },
+            { num: '02', name: '工作流与 UI', hint: 'AI 辅助开发流程、界面审美与写作技巧' },
+            { num: '03', name: '长期防腐化', hint: '用上下文管理和 Harness 应对长期项目迭代' }
           ]
         }
       ];
@@ -5803,13 +5802,13 @@
                 </button>`;
               }).join('')}
             </div>
-            <span style="font-size:11.5px; color:var(--text-muted);">精选主线 · 本路线共 ${trackAll.length} 篇</span>
+            <span style="font-size:11.5px; color:var(--text-muted);">本路线共 ${trackAll.length} 篇</span>
           </div>
         `;
 
         if (curatedPool.length === 0) {
           body.innerHTML = trackBarHtml + '<div class="empty-state" style="padding:28px 12px;">当前筛选下该路线暂无文章，可切换路线或切回「全部」。</div>';
-          statEl.textContent = `3 条主线 · 0 节点`;
+          statEl.textContent = `3 条路线 · 0 篇`;
         } else {
           // Strictly cap each stage to at most 2 curated nodes so height stays permanently locked!
           const grouped = [1, 2, 3].map(s =>
@@ -5882,7 +5881,7 @@
           `;
 
           body.innerHTML = trackBarHtml + desktopHtml + mobileHtml;
-          statEl.textContent = `精选 ${flatOrdered.length} 节点 / 路线共 ${trackAll.length} 篇`;
+          statEl.textContent = `已选 ${flatOrdered.length} 篇代表作 / 共 ${trackAll.length} 篇`;
         }
 
         body.querySelectorAll('[data-track-id]').forEach(btn => {
@@ -5930,7 +5929,7 @@
         const resetBtn = document.getElementById('resetCloudFilterBtn');
         const words = collectKeywords();
 
-        document.getElementById('cloudCountStat').textContent = `共索引 ${words.length} 个高频技术关键词`;
+        document.getElementById('cloudCountStat').textContent = `共 ${words.length} 个关键词`;
         resetBtn.style.display = state.selectedKeyword ? 'inline-flex' : 'none';
 
         const W = 430, H = 276;
@@ -6078,7 +6077,7 @@
           if (isCapped) {
             footer.style.display = 'flex';
             footer.innerHTML = `
-              <span>首页仅展示最新 ${OVERVIEW_LIMIT} 篇动态（当前范围共 ${allFiltered.length} 篇）</span>
+              <span>首页仅展示最新 ${OVERVIEW_LIMIT} 篇（当前范围共 ${allFiltered.length} 篇）</span>
               <button class="btn btn-secondary btn-sm" id="logsToLibraryBtn">查看文章库全部 ${allFiltered.length} 篇 →</button>
             `;
             document.getElementById('logsToLibraryBtn')?.addEventListener('click', () => switchView('articles'));
@@ -6153,7 +6152,7 @@
               </td>
               <td>
                 <div class="row-actions">
-                  <button class="row-action-btn" data-open-id="${post.id}">Trace</button>
+                  <button class="row-action-btn" data-open-id="${post.id}">详情</button>
                   <button class="row-action-btn" data-export-id="${post.id}" title="导出单篇 .md">MD</button>
                 </div>
               </td>
@@ -6193,7 +6192,7 @@
         const volTag = document.getElementById('libraryVolumeTag');
         if (volTag) {
           const activeCats = new Set(state.posts.map(p => p.category)).size;
-          volTag.textContent = state.posts.length + ' 篇精编 · ' + activeCats + ' 大专栏';
+          volTag.textContent = state.posts.length + ' 篇文章 · ' + activeCats + ' 个专栏';
         }
 
         // Render 6-column inline filter ribbon inside Articles Library
@@ -6267,7 +6266,7 @@
               <article class="post-hero-card" data-post-id="${post.id}" style="${accentVars}">
                 <div class="hero-main">
                   <div class="hero-eyebrow">
-                    <span class="hero-featured-pill">本期焦点</span>
+                    <span class="hero-featured-pill">最新一篇</span>
                     <span class="cat-badge ${post.category}">
                       <span class="cat-dot" style="background:currentColor;"></span>
                       ${cat.label}
@@ -6290,7 +6289,7 @@
                     </div>
                     <div class="hero-stat-box">
                       <span class="hero-stat-num tabular">${readMin} min</span>
-                      <span class="hero-stat-lbl">预计精读 · ${post.tags.length} 标签</span>
+                      <span class="hero-stat-lbl">预计阅读 · ${post.tags.length} 标签</span>
                     </div>
                   </div>
                   <div class="hero-kw-list">
@@ -6309,7 +6308,7 @@
                   </div>
                   <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:4px;">
                     <span class="mono" style="font-size:11.5px; color:var(--text-muted);">${post.id}</span>
-                    <span class="btn btn-primary btn-sm">展开全文与 Trace →</span>
+                    <span class="btn btn-primary btn-sm">阅读全文 →</span>
                   </div>
                 </div>
               </article>
@@ -6363,7 +6362,7 @@
               </div>
               <div class="post-card-footer">
                 <span class="tabular">${words.toLocaleString()} 字 · ${readMin} 分钟阅读 · ${sections} 节</span>
-                <span class="mono" style="font-weight:600; color:var(--card-accent);">打开 Trace →</span>
+                <span class="mono" style="font-weight:600; color:var(--card-accent);">阅读全文 →</span>
               </div>
             </article>
           `;
@@ -6542,7 +6541,7 @@
             <span class="meta-cell-val mono">${post.date}</span>
           </div>
           <div class="meta-cell">
-            <span class="meta-cell-label">正文体量</span>
+            <span class="meta-cell-label">字数与大小</span>
             <span class="meta-cell-val tabular">${words.toLocaleString()} 字 · ${byteSizeKB(post.markdown)}</span>
           </div>
           <div class="meta-cell">
@@ -6550,7 +6549,7 @@
             <span class="meta-cell-val tabular">${estimateReadMin(post.markdown)} 分钟</span>
           </div>
           <div class="meta-cell">
-            <span class="meta-cell-label">构建 Trace 耗时</span>
+            <span class="meta-cell-label">解析耗时</span>
             <span class="meta-cell-val mono">${totalMs} ms · ${headings.length} 节</span>
           </div>
         `;
@@ -6588,7 +6587,7 @@
 
           <div class="drawer-section">
             <div class="drawer-section-title">
-              <span>关键词权重分析（点击可联动主看板筛选）</span>
+              <span>关键词（点击可筛选看板）</span>
               <span class="mono" style="font-size:11px; color:var(--text-muted);">TF 归一化得分</span>
             </div>
             <div class="kw-weight-grid">
@@ -6608,7 +6607,7 @@
 
           <div class="drawer-section">
             <div class="drawer-section-title">
-              <span>文档构建与索引 Trace 瀑布图</span>
+              <span>构建解析耗时分布</span>
               <span class="mono" style="font-size:11px; color:var(--text-muted);">总计 ${totalMs} ms</span>
             </div>
             <div class="trace-waterfall">
