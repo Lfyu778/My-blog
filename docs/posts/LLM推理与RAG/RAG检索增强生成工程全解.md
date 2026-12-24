@@ -2,10 +2,10 @@
 title: RAG 检索增强生成工程全解：六种切块策略、双路检索与落地选型
 date: 2026-12-22
 tags: [Agent, RAG, 切块, 向量检索, 工程实践]
-category: agent
+category: rag
 roadmap: true
-stage: 2
-order: 4
+stage: 3
+order: 1
 statusLabel: 知识库合辑
 summary: 整合本地知识库 2 篇 RAG 专题：拆解离线构建与在线双路检索全景、6 种切块与 4 种场景组合、Top-K/预算参数及 Dify 与纯代码路线。
 keywords: [RAG 检索增强:98, 六种切块策略:93, HNSW 索引:88, BM25 双路检索:86, Reranker 重排:84]

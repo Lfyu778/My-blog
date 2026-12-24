@@ -3,9 +3,9 @@ title: 教育类 Agent：我的下一个项目规划
 date: 2026-08-06
 tags: [项目, Agent, 教育, 产品设计]
 category: projects
-roadmap: false
-stage: 2
-order: 1
+roadmap: true
+stage: 1
+order: 2
 summary: 计划开发一个面向计算机专业学生的教育类 Agent，写清目标场景、核心能力与三阶段演进计划。
 keywords: [教育类 Agent:94, RAG 问答:87, 错题解析:82, 学习路径:78, 向量数据库:75]
 ---

@@ -5,7 +5,7 @@ tags: [写作方法, AI协作, 采访式写作, 知识沉淀, 思考]
 category: thinking
 roadmap: true
 stage: 2
-order: 3
+order: 1
 statusLabel: 知识库合辑
 summary: AI 味的根源不在语癖而在叙事逻辑：改用 AI 动态采访 + 语音逐字落盘底稿 + 保真整理，科普类配合「AI 出底稿、人复述」双轨分工。
 keywords: [采访式写作:95, 逐字底稿落盘:90, 叙事逻辑去味:88, 科普复述法:84, 一句话主心骨:81]

@@ -3,9 +3,9 @@ title: 如何开发一个 Agent：前置准备清单
 date: 2026-08-06
 tags: [Agent, AI, 开发, 工程实践]
 category: agent
-roadmap: false
+roadmap: true
 stage: 2
-order: 2
+order: 1
 summary: 从知识、环境、需求到最小闭环，整理 Agent 开发前必须补齐的工程前置条件。
 keywords: [Function Calling:92, 最小闭环:86, 可观测性 Trace:82, Redis:72, 预算与安全:68]
 ---

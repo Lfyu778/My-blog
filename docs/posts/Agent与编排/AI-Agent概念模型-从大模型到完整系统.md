@@ -3,9 +3,9 @@ title: AI Agent 概念模型：从大模型到完整系统
 date: 2026-08-06
 tags: [Agent, AI, 概念模型, 系统设计]
 category: agent
-roadmap: false
-stage: 2
-order: 1
+roadmap: true
+stage: 1
+order: 2
 summary: 把 Agent 拆成感知、决策、记忆、工具、行动五层，理解状态如何流转与系统边界在哪里。
 keywords: [五层概念模型:92, ReAct:88, 长期记忆:84, Reflexion:78, 工具层:74]
 ---

@@ -2,10 +2,10 @@
 title: 提示词工程：让 AI 真正听懂你的话
 date: 2026-07-19
 tags: [Agent, Prompt, 技巧]
-category: agent
+category: rag
 roadmap: true
 stage: 1
-order: 2
+order: 1
 summary: 从角色设定、结构化指令到思维链与 Few-shot，系统梳理 Prompt Engineering 的工程原则。
 keywords: [Prompt 工程:95, 思维链 CoT:88, Few-shot:81, 角色设定:76, Tree of Thought:72]
 ---

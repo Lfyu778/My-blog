@@ -5,7 +5,7 @@ tags: [思考方法, 提示词, 论文阅读, 费曼学习法, AI协作]
 category: thinking
 roadmap: true
 stage: 1
-order: 2
+order: 1
 statusLabel: 知识库合辑
 summary: 抛弃一次性 Prompt 合集：用「获取信息×陪伴深度」四象限主动切换阅读姿态，并用费曼三轮、反向采访、盲点扫描与双重历史复盘升级思考结构。
 keywords: [读论文四象限:96, 八条母题提示词:94, 费曼三轮法:88, 苏格拉底追问:85, 反向采访与盲点:84]

@@ -5,7 +5,7 @@ tags: [项目, AI编程, UI设计, 鸿蒙, 工作流]
 category: projects
 roadmap: true
 stage: 2
-order: 2
+order: 1
 statusLabel: 知识库合辑
 summary: 整合本地知识库 3 篇实战笔记：串联 AI 编码五步工作流、5 个源码级去塑料味 UI 参数与鸿蒙 ArkTS 原型先行+双工具修错上架闭环。
 keywords: [五步工作流:95, 微对比色阶:91, ArkTS 鸿蒙开发:89, tabular-nums:86, 原型先行:83]
