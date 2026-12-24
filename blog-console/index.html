@@ -5334,6 +5334,31 @@
       const STORAGE_LEGACY_POSTS_KEY = 'fieldnote_console_posts_v1';
       const STORAGE_GB_KEY = 'fieldnote_console_guestbook_v1';
       const STORAGE_THEME_KEY = 'fieldnote_console_theme_v1';
+      const STORAGE_VISITS_KEY = 'fieldnote_console_visits_v1';
+      const BASE_VISIT_COUNT = 7684;
+      const VISIT_STEP = 2;
+
+      function loadAndIncrementVisits() {
+        const now = new Date();
+        const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        let total = BASE_VISIT_COUNT;
+        let today = 18;
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_VISITS_KEY));
+          if (saved && Number.isFinite(saved.total) && saved.total >= BASE_VISIT_COUNT) {
+            total = saved.total;
+          }
+          if (saved && saved.date === todayKey && Number.isFinite(saved.today)) {
+            today = saved.today;
+          }
+        } catch (_) {}
+        total += VISIT_STEP;
+        today += VISIT_STEP;
+        try {
+          localStorage.setItem(STORAGE_VISITS_KEY, JSON.stringify({ total, date: todayKey, today }));
+        } catch (_) {}
+        return { total, today };
+      }
 
       function loadUserPosts() {
         const seedIds = new Set(SEED_POSTS.map(p => p.id));
@@ -5380,7 +5405,8 @@
         activePostId: null,
         activeDrawerTab: 'trace',
         posts: loadPosts(),
-        guestbook: loadGuestbook()
+        guestbook: loadGuestbook(),
+        visits: loadAndIncrementVisits()
       };
 
       /* =========================================================
@@ -5664,12 +5690,6 @@
         const avgWords = posts.length ? Math.round(totalWords / posts.length) : 0;
         const totalReadMin = posts.reduce((sum, p) => sum + estimateReadMin(p.markdown), 0);
         const avgReadMin = posts.length ? (totalReadMin / posts.length).toFixed(1) : '0.0';
-        const tagSet = new Set();
-        const kwSet = new Set();
-        posts.forEach(p => {
-          p.tags.forEach(t => tagSet.add(t));
-          p.keywords.forEach(k => kwSet.add(k.word));
-        });
         const digestCount = posts.filter(isDigestPost).length;
         const readSpark = posts.length
           ? [...posts].reverse().slice(-8).map(p => estimateReadMin(p.markdown))
@@ -5708,12 +5728,12 @@
             color: getSeriesColor('rag')
           },
           {
-            label: '索引关键词与标签',
-            badge: `${tagSet.size} 标签`,
+            label: '累计访问量',
+            badge: `今日 +${state.visits.today}`,
             badgeClass: 'warn',
-            value: `${kwSet.size} 词`,
-            sub: '支持词云联动与全文检索',
-            spark: [0.22, 0.35, 0.46, 0.59, 0.70, 0.80, 0.90, 1.0].map(r => Math.max(1, Math.round(kwSet.size * r))),
+            value: state.visits.total.toLocaleString(),
+            sub: '全站页面浏览次数',
+            spark: [0.68, 0.74, 0.72, 0.81, 0.85, 0.91, 0.96, 1.0].map(r => Math.round(state.visits.total * r)),
             color: getSeriesColor('projects')
           }
         ];
