@@ -1,6 +1,6 @@
 const BASE_VISIT_COUNT = 7684;
 const BASE_TODAY_COUNT = 18;
-const VISIT_STEP = 2;
+const VISIT_STEP = 1;
 
 function resolveUpstashCredentials() {
   if (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) {
@@ -49,7 +49,7 @@ export default async function handler(req, res) {
   const totalRedisKey = 'fieldnote:visits:total';
   const dayRedisKey = `fieldnote:visits:day:${todayKey}`;
 
-  // POST 累加 +2；GET 仅读取当前值方便排查
+  // POST 累加 +1；GET 仅读取当前值方便排查
   const commands =
     req.method === 'POST'
       ? [
