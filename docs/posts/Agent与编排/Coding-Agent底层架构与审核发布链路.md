@@ -13,7 +13,7 @@ keywords: [Coding Agent:96, Claude Code 源码:92, 四阶段代码审核:90, Asy
 
 # Coding Agent 底层架构与审核发布链路：从 ReAct 源码机制到四阶段代码审核
 
-理解一个工业级 Coding Agent（如 Claude Code、Codex），要同时看透两面：一面是它内部 **Model + Harness** 如何把自然语言变成受控的多轮工具执行；另一面是当 90% 的代码都由 AI 产出后，团队如何用分层发布链路守住线上质量。
+看 Claude Code、Codex 这类 Coding Agent，通常要看两件事：一是外层 Harness 怎么把模型输出变成受控的多轮工具调用；二是当 90% 的代码都由 AI 产出后，团队怎么靠分层发布把住线上质量。
 
 ## 一、最小闭环：4 角色 JSON 报文与 Harness 五大职责
 
@@ -39,16 +39,16 @@ keywords: [Coding Agent:96, Claude Code 源码:92, 四阶段代码审核:90, Asy
 
 ## 二、工业级 Coding Agent 五层源码解剖
 
-拆解 Claude Code 一类成熟 Harness，其工程职责边界非常清晰：
+以 Claude Code 这类成熟 Harness 为例，模块分工比较清楚：
 
-1. **入口与界面层**：`main` 做进程级准备，`run` 加载配置、Git 状态、`CLAUDE.md`、`Skill` 与 `MCP Server` 组装工具池，再路由至 `REPL` 或非交互模式。核心循环用 **Async Generator（`async function*` + `yield`）** 向外持续吐出 `queryEvent` 事件流，使终端 UI、命令行和 SDK 彻底解耦。
+1. **入口与界面层**：`main` 做进程级准备，`run` 加载配置、Git 状态、`CLAUDE.md`、`Skill` 与 `MCP Server` 组装工具池，再路由至 `REPL` 或非交互模式。核心循环用 **Async Generator（`async function*` + `yield`）** 向外持续吐出 `queryEvent` 事件流，让终端 UI、命令行和 SDK 各自独立。
 2. **核心状态机（`queryLoop`）**：严格区分启动静态配置 `QueryParams` 与动态增长状态 `QueryLoopState`；并发工具执行器只允许标记 `concurrencySafe` 的只读工具并行，同文件写操作强制串行。
 3. **Tool 双面契约与安全边界**：面向模型提供 `name / description / inputSchema`；面向运行时提供权限校验、读写分类与 `call` 执行。例如 `Bash` 工具先做静态只读分析，**无法可靠解析的复合命令一律保守拦截或转人工审批**。
 4. **MCP 与渐进式上下文工程**：通过 **MCP** 把外部服务映射成统一内部工具；对大量 **Skill** 采用「先传 `name + description` 路由简介，命中后再按需读取正文」，并依靠 `/compact` 生成结构化摘要替换历史、保留最后一次输出以维持连贯。
 
 ## 三、90% 代码由 AI 产出后，如何审核与发布？
 
-面对 AI 极高的代码吞吐量，「逐行人工读」看不过来，「完全不看」风险失控，「挑重点看」又没人能事先保证漏掉的不是致命行。更务实的思路是把审核嵌进**四阶段分层发布链路**：
+AI 生成代码的速度很快，逐行人工看不过来，完全不看风险又太大，只挑重点看也没法事先保证漏掉的不是出问题的那几行。更务实的做法是把审核拆进四阶段发布链路：
 
 | 阶段 | 核心关卡 | 解决的痛点 |
 |------|------|------|
@@ -65,4 +65,4 @@ keywords: [Coding Agent:96, Claude Code 源码:92, 四阶段代码审核:90, Asy
 
 ## 四、人和 AI 的最终分工
 
-整条流水线背后的核心原则是 **Humans steer. Agents execute.**——把人的稀缺注意力集中到机器替代不了的五件事：**判断哪些需求该做、审核计费/安全等高风险代码、把关会被大量照抄的架构样板、核验机器产出的测试证据是否充分、以及为线上结果担责**。
+整条流程背后的原则是 Humans steer, Agents execute。人的精力有限，应该花在机器替代不了的五件事上：判断哪些需求该做、审核计费和安全这类高风险代码、把关后续会被大量照抄的架构样板、核验机器给出的测试证据够不够充分，以及为线上结果负责。

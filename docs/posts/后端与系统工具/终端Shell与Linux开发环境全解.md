@@ -13,7 +13,7 @@ keywords: [Go 手写 Shell:94, PowerShell 对象管道:90, WSL 与 SSH 免密:87
 
 # 终端、Shell 与 Linux 开发环境全解：从手写 Go Shell 到 PowerShell 与 WSL 远程链路
 
-每天在黑窗口里敲命令，但很多人一直把终端、Shell、CMD、PowerShell、WSL 和 SSH 混作一谈。把这一整套命令行基础设施理顺，既能避开跨平台脚本踩坑，也能彻底理解操作系统如何拉起并管理子进程。
+每天都在命令行窗口里敲命令，但很多人一直把终端、Shell、CMD、PowerShell、WSL 和 SSH 混在一起。把这几层概念理顺，写跨平台脚本时能少踩不少坑，也能明白操作系统是怎么启动和管理子进程的。
 
 ## 一、概念分层：命令到底敲给了谁？
 
@@ -28,7 +28,7 @@ keywords: [Go 手写 Shell:94, PowerShell 对象管道:90, WSL 与 SSH 免密:87
 
 ## 二、用 Go 手写一个最小 Shell 骨架：REPL 与踩坑复盘
 
-亲手实现一次 Shell（如 CodeCrafters Build Your Own Shell），会瞬间打通操作系统与 Go 标准库的几个关键节点：
+亲手写一个简易 Shell（比如 CodeCrafters 的 Build Your Own Shell），能把操作系统和 Go 标准库的几个关键点串起来：
 
 1. **REPL 主循环**：`Read`（`bufio.NewScanner(os.Stdin)` 逐行读入）→ `Evaluate`（拆出 `command` 与 `args`）→ `Print`（严格分离 `stdout` 与 `stderr`）→ 循环。
 2. **三类命令的分发优先级**：
@@ -43,12 +43,12 @@ keywords: [Go 手写 Shell:94, PowerShell 对象管道:90, WSL 与 SSH 免密:87
 
 | 维度 | CMD（传统命令提示符） | PowerShell（现代化外壳） |
 |------|------|------|
-| 血统与定位 | 源自 DOS 的**命令翻译官**，听不懂就报错 | 基于 `.NET` 的**完整脚本语言运行环境**（支持变量、运算、函数） |
+| 定位 | 源自 DOS 的命令解释器，扩展能力弱 | 基于 `.NET` 的脚本运行环境（支持变量、运算、函数） |
 | 命令体系 | 历史命令（`dir` / `cd`） | `动词-名词` 规范的 **cmdlet**（如 `Get-ChildItem`、`Set-Location`） |
 | 管道输出（核心差异） | **纯文本字符串**，提取字段全靠手切字符串 | **结构化 .NET 对象**，管道可直接按属性排序、过滤、导出 CSV |
 | 路径抽象 | 仅限文件系统 | 文件、注册表、证书存储、环境变量皆可视作路径 |
 | 兼容别名 | 无 | 通过 `Get-Alias` 同时兼容 CMD 与 `ls / pwd / cp / rm` 等 Linux 习惯 |
-| 批处理脚本 | `.bat`（不支持 `if` 嵌套，满屏 `goto`） | `.ps1`（现代块级语法，逻辑清晰、代码量减半） |
+| 批处理脚本 | `.bat`（不支持 `if` 嵌套，常用 `goto` 跳转） | `.ps1`（块级语法，结构清晰、代码量少得多） |
 
 **实践结论**：日常敲单条命令随意，但凡写 Windows 自动化脚本一律直接上 PowerShell；同时注意 PowerShell 5.1 不支持 bash 的 `&&` 链式语法，需用 `;` 并检查 `$LASTEXITCODE`。
 

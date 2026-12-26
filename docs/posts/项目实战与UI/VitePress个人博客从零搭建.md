@@ -14,7 +14,7 @@ keywords: [VitePress:95, Vercel 部署:88, Vue 3:81, Markdown:85, Field Notes:76
 
 ## 项目背景
 
-作为一个计算机专业学生，我需要一个地方记录学习笔记。对比了 WordPress、Hexo、Hugo 和 VitePress，最终选了 VitePress——它基于 Vue 3 + Vite，用 Markdown 写作，构建速度快到几乎不可感知，而且默认主题的审美过关。
+作为一个计算机专业学生，我需要一个地方记录学习笔记。对比了 WordPress、Hexo、Hugo 和 VitePress，最终选了 VitePress。它基于 Vue 3 + Vite，用 Markdown 写作，构建很快，默认主题看着也顺眼。
 
 ## 技术选型
 
@@ -50,7 +50,7 @@ npm install -D vitepress vue
 
 ### 2. 站点配置
 
-VitePress 的配置集中在 `docs/.vitepress/config.mts` 一个文件里：站点标题、导航栏、侧边栏、搜索、页脚——全在这里声明式配置，不需要写一行 HTML 模板。
+VitePress 的配置集中在 `docs/.vitepress/config.mts` 一个文件里：站点标题、导航栏、侧边栏、搜索和页脚都在这里声明式配置，不需要写 HTML 模板。
 
 例如导航栏的写法：
 
@@ -72,7 +72,7 @@ nav: [
 
 ### 3. 设计系统
 
-没有直接用默认主题外观。定义了一套叫 "Field Notes" 的 CSS 变量体系：暖纸底色、墨色文字、信号红 accent、技术蓝辅助。所有颜色通过 `:root` 和 `.dark` 两套变量切换，暗色模式自动生效。
+没有直接用默认主题外观，而是定义了一套叫“Field Notes”的 CSS 变量体系：暖纸底色、墨色文字、信号红 accent、技术蓝辅助。所有颜色通过 `:root` 和 `.dark` 两套变量切换，暗色模式自动生效。
 
 首页没有用默认的 `home` 布局，而是写了自定义组件 `HomeLayout.vue`：头像档案区 + 大标题 + 方向索引 + 最近文章。签名的交互是卡片 hover 时左边落下一道信号红竖线（像手稿里的红标尺），而不是常见的弹起+阴影扩散。
 
@@ -87,7 +87,7 @@ nav: [
 app.component('GiscusComment', GiscusComment)
 ```
 
-然后在任意 Markdown 里直接写 `<GiscusComment />` 就能渲染评论区，零后端、零数据库、零成本。
+然后在任意 Markdown 里直接写 `<GiscusComment />` 就能渲染评论区，不需要后端和数据库，也没额外费用。
 
 ### 5. 自动部署
 
@@ -110,4 +110,4 @@ app.component('GiscusComment', GiscusComment)
 | 月费 | ¥0（Vercel 免费额度完全够用） |
 | Lighthouse 得分 | 100 / 100 / 100 / 100 |
 
-这个博客本身就是一个完整的"前端入门到部署"项目——学了 Markdown、VitePress 配置、CSS 设计系统、Vue 组件基础、Git 工作流、Vercel 自动部署。搭建完不仅有了自己的内容平台，也走通了现代前端的完整链路。
+搭这个博客本身也是一次从前端入门到上线的练习，顺带用上了 Markdown、VitePress 配置、CSS 变量、Vue 组件、Git 工作流和 Vercel 自动部署。搭完之后既有了记笔记的地方，也走通了静态站点发布的完整流程。
